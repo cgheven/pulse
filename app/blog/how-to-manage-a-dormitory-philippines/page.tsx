@@ -227,7 +227,11 @@ export default function HowToManageADormitoryPhPost() {
             overview, or the{' '}
             <A href={postPath('best-dormitory-bedspace-software-philippines')}>best dormitory and bedspace software for the Philippines</A>.
             For the parts that trip operators up most, see how to{' '}
-            <A href={postPath('how-to-collect-rent-dormitory-philippines')}>collect rent</A> and set{' '}
+            <A href={postPath('electricity-bill-per-bedspacer-philippines')}>split the electricity bill per bedspacer</A>,{' '}
+            <A href={postPath('water-charges-per-resident-dormitory-philippines')}>charge water per resident</A>, run{' '}
+            <A href={postPath('paperless-admission-and-checkout-dormitory-philippines')}>paperless admission and checkout</A>,{' '}
+            <A href={postPath('how-to-collect-rent-dormitory-philippines')}>collect rent</A>, give residents a{' '}
+            <A href={postPath('resident-portal-dormitory-philippines')}>resident portal</A>, and set{' '}
             <A href={postPath('dormitory-house-rules-philippines')}>house rules</A>.
           </P>
 

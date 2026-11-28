@@ -30,24 +30,24 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: 'Why is there demand for BPO and worker dormitories?',
+    question: 'How do I handle workers who move in mid-month?',
     answer:
-      'Call centres and other shift-based workplaces draw staff who want to live close to the office, especially those on night shifts who cannot rely on late transport. A bedspace within easy reach of a BPO hub saves a worker time, fares and the risk of a long commute at odd hours. Demand tends to cluster around these hubs and transport lines, though you should judge it for your own location rather than rely on broad figures.',
+      'Pro-rate the first month so a worker who arrives mid-month pays only for the nights they stay, then bill a full month from the next cycle. In PulseHub each resident is tracked at the bed level with their own join date, and the metered electricity share is split by those join dates, so a late arrival is not charged for days before they moved in. This matters for worker dormitories because staff start jobs on their own schedule and often arrive between shifts rather than on a fixed calendar.',
   },
   {
-    question: 'What do shift workers look for in a dormitory?',
+    question: 'Does PulseHub collect rent or process GCash and Maya payments?',
     answer:
-      'Quiet conditions for daytime sleeping matter most to night-shift staff, along with reliable security at all hours, since people come and go around the clock. Flexible move-in dates help, because workers start jobs on their own schedules rather than a fixed academic calendar. Being near the office and public transport is usually the deciding factor. Air-conditioned rooms are often in demand for daytime rest.',
+      'No. PulseHub records payments; it is not a payment gateway and does not process GCash, Maya or card transactions. Workers pay you directly by whatever method you agree, and you mark each payment received, which produces a numbered receipt. Partial payments are allowed and any balance carries forward as dues, so an instalment payer always has a clear running total. WhatsApp-first reminders go out when rent is due, which suits shift workers who check messages between shifts rather than during office hours.',
   },
   {
-    question: 'How does PulseHub handle billing and collections for workers?',
+    question: 'Can one platform run dormitories near several different BPO hubs?',
     answer:
-      'Each worker gets one monthly bill that can combine bed rent, a metered share of electricity split by join dates, recurring water, and meals if included. PulseHub records payments; it is not a payment gateway and does not process GCash, Maya or card transactions, so workers pay you directly and you mark each payment received, which creates a numbered receipt. WhatsApp-first reminders go out when rent is due, and partial payments carry forward as dues.',
+      'Yes. If you operate more than one worker dormitory you can keep them all in a single multi-branch portfolio and switch to an All Branches view to see occupancy and collections across every site at once, or drill into one. Each property stays organized by floors, rooms and beds, so bed-level occupancy stays accurate at each location even as you add sites near new hubs.',
   },
   {
-    question: 'Can PulseHub manage dormitories across several sites?',
+    question: 'What should I expect when billing night-shift workers?',
     answer:
-      'Yes. If you run more than one worker dormitory, you can keep them in one multi-branch portfolio and see occupancy and collections per site. Each property is still organized by floors, rooms and beds, so bed-level occupancy stays accurate everywhere. PulseHub helps you run the business; it does not file taxes, secure permits, or replace a lawyer or accountant.',
+      'One monthly bill per worker keeps it manageable: bed rent, a metered share of electricity split by join dates, recurring water, and meals if you include them, all on a single statement. Quiet hours for daytime sleeping and security at all hours are part of the service, so expect check-ins and payments at odd times. PulseHub helps you run the operation; it does not file taxes, secure permits, or replace a lawyer or accountant, so confirm any requirements that apply to you.',
   },
 ]
 
@@ -77,7 +77,7 @@ const jsonLd = {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
         { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}${BLOG_BASE}` },
-        { '@type': 'ListItem', position: 3, name: 'BPO and worker dormitory in the Philippines', item: url },
+        { '@type': 'ListItem', position: 3, name: 'BPO worker dormitory in the Philippines', item: url },
       ],
     },
     {
@@ -152,69 +152,56 @@ export default function BpoWorkerDormitoryPhPost() {
         <div className="mx-auto mt-10 max-w-[50rem]">
           <P>
             <strong>
-              A BPO and worker dormitory in the Philippines sells one thing above all: a short, safe trip to work at any
-              hour. Shift workers, and night-shift staff in particular, want a bed near the office so they are not stuck with
-              a long commute when transport is thin.
+              If you already run a BPO or worker dormitory in the Philippines, the software you choose has to fit the shift,
+              not the semester. Workers move in mid-month, sleep by day and pay between shifts, so you need per-bed admission,
+              pro-rated first months and reminders that reach them on WhatsApp.
             </strong>{' '}
-            Meet that need and the rest is operations: the right rooms, a clear bill per worker, and reminders that land on
-            the channel they actually read. Here is how to set it up and run it.
+            This is a look at what changes when the job is housing shift workers, and how <A href={routes.philippines}>PulseHub</A>{' '}
+            handles the parts that eat your time: billing, collections and running more than one site.
           </P>
 
-          <H2 id="demand">The demand for worker and BPO housing</H2>
+          <H2 id="shift-work">Housing shift workers is a different job</H2>
           <P>
-            Call centres and other round-the-clock workplaces draw staff who would rather live close to the office than
-            commute across the city, especially those finishing a shift in the early hours. A bedspace within easy reach of a
-            BPO hub or a transport line saves a worker time, fares and the risk of travelling late at night. Demand tends to
-            gather around these hubs, so a dormitory placed near one, with reliable security and rooms built for daytime
-            rest, has a steady audience. Judge the demand for your own area rather than lean on broad numbers, since it
-            varies by city and by how many large employers sit nearby.
+            Worker housing is not student housing with a different sign on the door. Night-shift staff sleep while the rest of
+            the city is awake, so quiet hours and room placement matter as much as the rent, and security has to hold at every
+            hour because people arrive and leave around the clock. Check-ins happen at odd times, between shifts rather than on
+            a fixed calendar, and a worker who starts a new job next week expects to move in next week. The operation that
+            wins the bed is the one that can admit, bill and collect on the worker&rsquo;s schedule instead of its own.
           </P>
 
-          <H2 id="needs">What shift workers need</H2>
+          <H2 id="admission-billing">Flexible, per-bed admission and billing</H2>
           <P>
-            Worker housing is not student housing with a different sign on the door. The daily rhythm is different, so the
-            product has to be too.
-          </P>
-          <UL>
-            <li><strong>Quiet daytime sleeping</strong>, because night-shift staff sleep while the rest of the city is awake, so noise control and room placement matter.</li>
-            <li><strong>Security at all hours</strong>, since people arrive and leave around the clock rather than on a fixed timetable.</li>
-            <li><strong>Flexible move-in dates</strong>, as workers start jobs on their own schedule, not on an academic calendar.</li>
-            <li><strong>Nearness to the office and transport</strong>, usually the single biggest reason a worker picks one bedspace over another.</li>
-          </UL>
-
-          <H2 id="rooms">Rooms, beds and per-bed pricing</H2>
-          <P>
-            Let beds individually and price per bed per month. Double-deck beds fit more workers per room while keeping each
-            person a defined space, and a mix of room sizes lets you serve different budgets. Air-conditioned rooms are often
-            in demand for daytime rest and can carry a higher rate, for example a base of around P5,500 for a shared non-AC
-            bed with AC rooms priced above that; set your own rates to your costs and location. In{' '}
-            <A href={routes.philippines}>PulseHub</A> you can set pricing by seat count and by AC or non-AC, so each bed
-            carries the correct rate.
+            Admit at the bed level and bill per worker. Each resident has their own join date, so a worker who arrives on the
+            18th should pay only for the nights they stay that month, then a full month from the next cycle. PulseHub
+            pro-rates that first month for you and puts everything a worker owes on one monthly bill: bed rent, a metered
+            share of electricity split by join dates so a late arrival carries only their portion, recurring water, and meals
+            if you include them. Price per bed and by seater, with air-conditioned rooms set above non-AC, for example a
+            non-AC bed at P5,500 and an AC bed at P6,500; set your own rates to your costs and location. Deposits are recorded
+            per worker and settled at move-out.
           </P>
 
-          <H2 id="billing">Billing and collections for workers</H2>
+          <H2 id="collect">Collect without chasing</H2>
           <P>
-            One monthly bill per worker keeps things simple. It can combine bed rent, a metered share of electricity split by
-            join dates so a mid-month arrival pays only their share, recurring water, and meals if you include them. PulseHub
-            records payments; it is not a payment gateway and does not process GCash, Maya or card transactions, so workers
-            pay you directly and you mark each payment received, which produces a numbered receipt you can share. WhatsApp-first
-            reminders go out when rent is due, which suits workers who check messages between shifts, and partial payments
-            carry forward as dues so an instalment payer still has a clear running total. Deposits are recorded per worker and
-            settled at move-out.
+            Chasing rent by hand is where worker dormitories lose hours, because the people who owe you are asleep during your
+            office day. PulseHub sends WhatsApp-first reminders when rent is due, which lands with staff who check messages
+            between shifts, and any unpaid balance carries forward as dues so an instalment payer always has a clear running
+            total. One point to be clear on: PulseHub records payments, it is not a GCash, Maya or card gateway. Workers pay
+            you directly by whatever method you agree and you mark each payment received, which produces a numbered receipt you
+            can share. You keep control of the money; the software keeps the ledger straight.
           </P>
 
-          <H2 id="several-sites">Running several sites</H2>
+          <H2 id="several-sites">Run several sites at once</H2>
           <P>
-            As the business grows, many operators run more than one dormitory near different hubs, and some rent beds in
-            bulk to employers who house their own teams. PulseHub keeps every site in a single multi-branch portfolio, so
-            you can see occupancy and collections per site while each property stays organized by floors, rooms and beds.
-            PulseHub helps you run the operation; it does not secure permits or give legal advice, so confirm any local or
-            employer requirements that apply to you. For the full picture, see{' '}
+            As you add dormitories near different BPO hubs, PulseHub keeps every property in a single multi-branch portfolio.
+            Switch to the All Branches view to see occupancy and collections across all your sites at once, or drill into one,
+            while each property stays organized by floors, rooms and beds so bed-level occupancy stays accurate everywhere.
+            Some employers arrange staff housing in bulk, so it helps to run the whole portfolio from one place when a large
+            booking lands. A free listing website and a resident portal come with it. For the wider picture, see{' '}
             <A href={postPath('dormitory-bedspace-management-software')}>dormitory and bedspace management software</A> or the{' '}
-            <A href={postPath('worker-accommodation-management-software')}>worker accommodation management software</A> guide.
-            Just getting started? See how to{' '}
-            <A href={postPath('how-to-start-a-dormitory-business-philippines')}>start a dormitory business</A> and{' '}
-            <A href={postPath('how-to-price-a-dormitory-bedspace-philippines')}>price the beds</A>.
+            <A href={postPath('worker-accommodation-management-software')}>worker accommodation management software</A> guide,
+            and for day-to-day running, how to{' '}
+            <A href={postPath('how-to-manage-a-dormitory-philippines')}>manage a dormitory in the Philippines</A>. This is
+            general information, not legal advice, so confirm any requirements that apply to you.
           </P>
 
           <section className="mt-16">
