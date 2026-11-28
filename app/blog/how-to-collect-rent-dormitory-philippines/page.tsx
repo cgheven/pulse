@@ -214,6 +214,9 @@ export default function HowToCollectRentDormitoryPhPost() {
             <A href={postPath('dormitory-bedspace-management-software')}>dormitory and bedspace management software</A>{' '}
             overview, or the{' '}
             <A href={postPath('best-dormitory-bedspace-software-philippines')}>best dormitory and bedspace software for the Philippines</A>.
+            Collecting rent is one piece of the job: see the wider guide to{' '}
+            <A href={postPath('how-to-manage-a-dormitory-philippines')}>managing a dormitory</A> and setting{' '}
+            <A href={postPath('dormitory-house-rules-philippines')}>house rules</A>.
           </P>
 
           <section className="mt-16">

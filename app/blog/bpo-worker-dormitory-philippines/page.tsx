@@ -212,6 +212,9 @@ export default function BpoWorkerDormitoryPhPost() {
             employer requirements that apply to you. For the full picture, see{' '}
             <A href={postPath('dormitory-bedspace-management-software')}>dormitory and bedspace management software</A> or the{' '}
             <A href={postPath('worker-accommodation-management-software')}>worker accommodation management software</A> guide.
+            Just getting started? See how to{' '}
+            <A href={postPath('how-to-start-a-dormitory-business-philippines')}>start a dormitory business</A> and{' '}
+            <A href={postPath('how-to-price-a-dormitory-bedspace-philippines')}>price the beds</A>.
           </P>
 
           <section className="mt-16">
