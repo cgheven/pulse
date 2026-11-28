@@ -190,11 +190,12 @@ export default function HowToCollectRentDormitoryPhPost() {
 
           <H2 id="late">Handle late payers fairly</H2>
           <P>
-            A reasonable, clearly stated late fee encourages people to pay on time, and PulseHub lets you record it on the
-            resident&rsquo;s balance so it is not forgotten. As general information, not legal advice, it is worth knowing
-            that courts can treat excessive or punitive penalties as unenforceable, so keeping late fees modest and
-            transparent protects you more than a large number that may not hold up. For anything contentious, check with a
-            lawyer; PulseHub helps you run the business, it does not replace one.
+            A reasonable, clearly stated late fee encourages people to pay on time. PulseHub does not add late fees for you,
+            but it shows exactly who is overdue and by how much, so you can apply and communicate your own fee consistently.
+            As general information, not legal advice, it is worth knowing that courts can treat excessive or punitive
+            penalties as unenforceable, so keeping late fees modest and transparent protects you more than a large number
+            that may not hold up. For anything contentious, check with a lawyer; PulseHub helps you run the business, it
+            does not replace one.
           </P>
 
           <H2 id="deposits">Keep deposits and running dues straight</H2>

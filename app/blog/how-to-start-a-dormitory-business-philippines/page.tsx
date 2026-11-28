@@ -231,7 +231,10 @@ export default function HowToStartDormitoryBusinessPhPost() {
             <li><strong>WhatsApp-first reminders</strong> and a multi-branch view once you run more than one property.</li>
           </UL>
           <P>
-            See <A href={routes.philippines}>PulseHub for the Philippines</A>, or compare tools in our guide to the{' '}
+            See <A href={routes.philippines}>PulseHub for the Philippines</A>, or read on: starting a{' '}
+            <A href={postPath('how-to-start-a-bedspace-business-philippines')}>bedspace business</A>, building a{' '}
+            <A href={postPath('dormitory-business-plan-philippines')}>dormitory business plan</A>,{' '}
+            <A href={postPath('how-to-price-a-dormitory-bedspace-philippines')}>pricing your beds</A>, and the{' '}
             <A href={postPath('best-dormitory-bedspace-software-philippines')}>best dormitory and bedspace software</A>.
           </P>
 

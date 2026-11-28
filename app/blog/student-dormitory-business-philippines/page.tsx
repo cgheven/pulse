@@ -183,8 +183,9 @@ export default function StudentDormitoryBusinessPhPost() {
 
           <H2 id="leases">Academic-year leases and per-bed pricing</H2>
           <P>
-            Price per bed, not per room, because each bed is let on its own. Set a base monthly bed rent, for example around
-            P6,000 for a shared non-AC bed and more for air-conditioned rooms, then decide what sits on top of it. Many
+            Price per bed, not per room, because each bed is let on its own. Set a base monthly bed rent (as an illustration
+            only, something like P6,000 for a shared non-AC bed, with more for air-conditioned rooms), then decide what sits
+            on top of it. Local rates vary a lot by city and campus, so check what comparable beds nearby charge. Many
             operators run semester or full academic-year terms so beds empty together and refill before the next intake,
             which cuts the gaps between residents. In <A href={routes.philippines}>PulseHub</A> you can set pricing by seat
             count and by AC or non-AC, so every bed carries the right rate, and you can record each student&rsquo;s term

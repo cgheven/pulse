@@ -226,6 +226,9 @@ export default function HowToManageADormitoryPhPost() {
             <A href={postPath('dormitory-bedspace-management-software')}>dormitory and bedspace management software</A>{' '}
             overview, or the{' '}
             <A href={postPath('best-dormitory-bedspace-software-philippines')}>best dormitory and bedspace software for the Philippines</A>.
+            For the parts that trip operators up most, see how to{' '}
+            <A href={postPath('how-to-collect-rent-dormitory-philippines')}>collect rent</A> and set{' '}
+            <A href={postPath('dormitory-house-rules-philippines')}>house rules</A>.
           </P>
 
           <section className="mt-16">

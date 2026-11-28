@@ -221,6 +221,8 @@ export default function HowToPriceDormitoryBedspacePhPost() {
             <A href={postPath('dormitory-bedspace-management-software')}>dormitory and bedspace management software</A>{' '}
             handles this, or compare tools in the{' '}
             <A href={postPath('best-dormitory-bedspace-software-philippines')}>best dormitory and bedspace software in the Philippines</A> guide.
+            Pricing is one input to the bigger picture: see how to build a{' '}
+            <A href={postPath('dormitory-business-plan-philippines')}>dormitory business plan</A>.
           </P>
 
           <section className="mt-16">

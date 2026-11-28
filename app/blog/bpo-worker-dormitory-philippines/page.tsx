@@ -205,12 +205,11 @@ export default function BpoWorkerDormitoryPhPost() {
 
           <H2 id="several-sites">Running several sites</H2>
           <P>
-            As the business grows, many operators run more than one dormitory near different hubs. PulseHub keeps them in a
-            single multi-branch portfolio, so you can see occupancy and collections per site while each property stays
-            organized by floors, rooms and beds. It is worth noting that some employers arrange staff housing for their
-            teams, and that requirements such as PEZA staff-quarters rules have been reported in some settings; verify what
-            applies to your situation rather than treat it as settled law, since PulseHub helps you run the operation and does
-            not secure permits or give legal advice. For the full picture, see{' '}
+            As the business grows, many operators run more than one dormitory near different hubs, and some rent beds in
+            bulk to employers who house their own teams. PulseHub keeps every site in a single multi-branch portfolio, so
+            you can see occupancy and collections per site while each property stays organized by floors, rooms and beds.
+            PulseHub helps you run the operation; it does not secure permits or give legal advice, so confirm any local or
+            employer requirements that apply to you. For the full picture, see{' '}
             <A href={postPath('dormitory-bedspace-management-software')}>dormitory and bedspace management software</A> or the{' '}
             <A href={postPath('worker-accommodation-management-software')}>worker accommodation management software</A> guide.
           </P>

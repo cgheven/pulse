@@ -229,6 +229,9 @@ export default function DormitoryBusinessPlanPhPost() {
             <A href={postPath('dormitory-bedspace-management-software')}>dormitory and bedspace management software</A>{' '}
             works day to day, or compare options in the guide to the{' '}
             <A href={postPath('best-dormitory-bedspace-software-philippines')}>best dormitory and bedspace software in the Philippines</A>.
+            When the plan checks out, see how to{' '}
+            <A href={postPath('how-to-start-a-dormitory-business-philippines')}>start the dormitory</A> and{' '}
+            <A href={postPath('how-to-price-a-dormitory-bedspace-philippines')}>price the beds</A>.
           </P>
 
           <section className="mt-16">
