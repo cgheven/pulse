@@ -7,6 +7,7 @@ import { ProductScreenshot } from '@/components/feature-showcase'
 import SiteShell from '@/components/site-shell'
 import { BLOG_BASE, formatBlogDate, getBlogPost, postPath } from '@/lib/blog'
 import { routes } from '@/lib/navigation'
+import { philippinesScreenshots as shots } from '@/lib/screenshots'
 import { jsonLdScript, pageMetadata } from '@/lib/seo'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 
@@ -187,6 +188,20 @@ export default function HowToCollectRentDormitoryPhPost() {
             <li><strong>Remaining dues</strong> carry forward as one running balance.</li>
             <li><strong>Discounts</strong> can be applied where you choose, and every entry still produces a receipt.</li>
           </UL>
+
+          <figure className="mx-auto mt-10 max-w-xs">
+            <ProductScreenshot
+              src={shots.receipt.src}
+              alt={shots.receipt.alt}
+              width={shots.receipt.width}
+              height={shots.receipt.height}
+              label="PulseHub · numbered receipt, in pesos"
+              sizes="(max-width: 640px) calc(100vw - 2rem), 20rem"
+            />
+            <figcaption className="mt-3 text-center font-mono text-xs uppercase tracking-wide text-muted-foreground">
+              Every recorded payment produces a numbered receipt
+            </figcaption>
+          </figure>
 
           <H2 id="late">Handle late payers fairly</H2>
           <P>

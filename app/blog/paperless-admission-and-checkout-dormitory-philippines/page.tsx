@@ -7,6 +7,7 @@ import { ProductScreenshot } from '@/components/feature-showcase'
 import SiteShell from '@/components/site-shell'
 import { BLOG_BASE, formatBlogDate, getBlogPost, postPath } from '@/lib/blog'
 import { routes } from '@/lib/navigation'
+import { philippinesScreenshots as shots } from '@/lib/screenshots'
 import { jsonLdScript, pageMetadata } from '@/lib/seo'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 
@@ -195,6 +196,20 @@ export default function PaperlessAdmissionCheckoutPhPost() {
             PulseHub records the payment and issues a numbered receipt, and shows the refundable balance to hand back. You
             hand back the balance your way, and the figure and the receipt are already worked out and saved.
           </P>
+
+          <figure className="mx-auto mt-10 max-w-sm">
+            <ProductScreenshot
+              src={shots.checkout.src}
+              alt={shots.checkout.alt}
+              width={shots.checkout.width}
+              height={shots.checkout.height}
+              label="PulseHub · check-out settlement, in pesos"
+              sizes="(max-width: 640px) calc(100vw - 2rem), 24rem"
+            />
+            <figcaption className="mt-3 text-center font-mono text-xs uppercase tracking-wide text-muted-foreground">
+              Checkout settles the deposit against any dues and shows the refund due
+            </figcaption>
+          </figure>
 
           <H2 id="what-it-saves">What it saves you</H2>
           <UL>

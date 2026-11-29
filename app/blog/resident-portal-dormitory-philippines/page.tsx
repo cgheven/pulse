@@ -7,6 +7,7 @@ import { ProductScreenshot } from '@/components/feature-showcase'
 import SiteShell from '@/components/site-shell'
 import { BLOG_BASE, formatBlogDate, getBlogPost, postPath } from '@/lib/blog'
 import { routes } from '@/lib/navigation'
+import { philippinesScreenshots as shots } from '@/lib/screenshots'
 import { jsonLdScript, pageMetadata } from '@/lib/seo'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 
@@ -204,6 +205,20 @@ export default function ResidentPortalDormitoryPhPost() {
             the way they always have. PulseHub records each payment and issues a numbered receipt, and the portal keeps what
             is owed and when in front of the resident.
           </P>
+
+          <figure className="mx-auto mt-10 max-w-sm">
+            <ProductScreenshot
+              src={shots.invoice.src}
+              alt={shots.invoice.alt}
+              width={shots.invoice.width}
+              height={shots.invoice.height}
+              label="PulseHub · the monthly bill, in pesos"
+              sizes="(max-width: 640px) calc(100vw - 2rem), 24rem"
+            />
+            <figcaption className="mt-3 text-center font-mono text-xs uppercase tracking-wide text-muted-foreground">
+              A monthly bill a resident can view in their portal
+            </figcaption>
+          </figure>
 
           <H2 id="saves-hours">Why it saves you hours</H2>
           <P>

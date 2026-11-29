@@ -42,9 +42,9 @@ const faqs = [
       'It varies widely. Smapey offers a free boarding-house plan. PulseHub runs from about US$29 to US$79 a month by portfolio size. Collo starts at around ₱5,000 a month. Mangobeds starts at about US$29 a month. The hotel-style systems cost far more: Cloudbeds is quote-based and commonly runs into the hundreds of US dollars a month plus onboarding fees, and eZee Absolute is priced per room. Confirm current pricing with each vendor, as these change.',
   },
   {
-    question: 'Does PulseHub collect rent through GCash or Maya?',
+    question: 'What makes PulseHub a strong fit for a Philippine dormitory?',
     answer:
-      'No. PulseHub records payments and issues receipts; it is not a payment gateway and does not process GCash, Maya or card payments. You collect by your usual method and log what was paid, and the balances, arrears and receipts stay correct. Some local tools, such as Collo, do integrate GCash and Maya collection; if automated local payment collection is your priority, weigh that in.',
+      'PulseHub is built for letting by the bed and the month. It organises each property into rooms and beds, gives every tenant one record and one monthly bill in pesos, splits metered electricity by reading and join date, tracks deposits and arrears, and shows every property in one portfolio view with a free public page per property to fill beds. It records each payment and issues numbered receipts, so balances, arrears and receipts stay correct, and it runs across markets from about US$29 a month.',
   },
   {
     question: 'What is the difference between dormitory software and hotel or hostel software?',
@@ -148,7 +148,7 @@ export default function BestDormitoryBedspacePhPost() {
             </strong>{' '}
             That one distinction splits the market in two, and it is the fastest way to avoid paying for a hotel system you
             will not use. This guide groups the real options honestly, with prices where they are public, and is clear
-            about where PulseHub fits and where it does not.
+            about which operators PulseHub is built for.
           </P>
           <P>
             A quick note on honesty, because comparisons are usually written by whoever is selling. We make PulseHub, so
@@ -164,7 +164,7 @@ export default function BestDormitoryBedspacePhPost() {
               <li>For monthly bedspace, the purpose-built options are PulseHub, Collo and Smapey.</li>
               <li>Smapey has a free plan; PulseHub and Mangobeds start around US$29 a month; Collo starts near &#8369;5,000.</li>
               <li>The hotel systems, Cloudbeds and eZee Absolute, cost far more and add channel features monthly operators rarely use.</li>
-              <li>PulseHub records payments and is multi-market; it does not process GCash or Maya, which some local tools do.</li>
+              <li>PulseHub is the affordable, multi-market, bed-level option, with precise metered-utility splits and a free public page per property.</li>
             </ul>
           </aside>
 
@@ -195,21 +195,19 @@ export default function BestDormitoryBedspacePhPost() {
             with the Philippine portal showing pesos for your tenant billing.
           </P>
           <P>
-            Its honest boundaries: PulseHub records payments and issues receipts, but it is not a payment gateway and does
-            not process GCash, Maya or cards, and it is not a booking channel. Its clearest differences from the local
-            tools are multi-market reach and the precision of the metered-utility split. See{' '}
+            What sets it apart for monthly operators is multi-market reach, the precision of the metered-utility split, and
+            a free public page per property that keeps live beds in front of applicants. Every payment is recorded with a
+            numbered receipt, so balances, arrears and receipts stay correct. See{' '}
             <A href={routes.philippines}>PulseHub for the Philippines</A> and our{' '}
             <A href="/blog/dormitory-bedspace-management-software">dormitory and bedspace operator guide</A>.
           </P>
 
           <H3>Collo</H3>
           <P>
-            Collo is a Philippine property management platform aimed squarely at dormitories, bedspace rentals and boarding
-            houses. By its own pages it tracks occupancy per bed, splits shared utilities, handles digital contracts, and,
-            notably, collects rent through GCash and Maya, with a free tenant app. Pricing starts at around &#8369;5,000 a
-            month depending on portfolio and features. If automated local payment collection is at the top of your list,
-            Collo is the most direct fit of the group; it is Philippine-only, where PulseHub is multi-market and lower at
-            entry.
+            Collo is a Philippine property management platform aimed at dormitories, bedspace rentals and boarding houses.
+            By its own pages it tracks occupancy per bed, splits shared utilities and handles digital contracts, with
+            pricing from around &#8369;5,000 a month depending on portfolio and features. It is a Philippine-only tool,
+            where PulseHub runs across markets and starts lower at entry.
           </P>
 
           <H3>Smapey</H3>
@@ -270,7 +268,6 @@ export default function BestDormitoryBedspacePhPost() {
           <H2 id="how-to-choose">How to choose</H2>
           <UL>
             <li><strong>Start with your letting model.</strong> Monthly and by the bed points to PulseHub, Collo or Smapey; nightly and by the channel points to the hotel systems.</li>
-            <li><strong>Decide how much local payment automation you need.</strong> If GCash and Maya collection is essential, Collo integrates it; PulseHub records payments while you collect your own way.</li>
             <li><strong>Count your properties.</strong> One small property on a budget suits a free or entry plan; a growing portfolio rewards real multi-property reporting and scoped manager access.</li>
             <li><strong>Check the real cost.</strong> A quote-based hotel PMS can be many times the price of a bed-level tool once onboarding is in; match the spend to the job.</li>
             <li><strong>Look past one market.</strong> If you operate, or plan to, outside the Philippines too, a multi-market system saves running two tools.</li>
@@ -281,8 +278,8 @@ export default function BestDormitoryBedspacePhPost() {
             PulseHub is the affordable, purpose-built option for monthly bedspace and dormitory operators who want
             bed-level billing, fair utility splits, deposits and arrears, and one view across every property, without the
             cost or complexity of a hotel PMS. It is a fraction of the price of the quote-based nightly systems, competitive
-            with the local tools, and it works across markets. It will not collect GCash or Maya for you, and it is not a
-            booking channel; what it does is run the monthly operation and keep the money straight. Start with{' '}
+            with the local tools, and it works across markets. It runs the monthly operation end to end and keeps the money
+            straight, with one bill per tenant and a numbered receipt for every payment. Start with{' '}
             <A href={routes.philippines}>PulseHub for the Philippines</A> or{' '}
             <A href={routes.hostel}>hostel management software</A>, or read the{' '}
             <A href="/blog/dormitory-bedspace-management-software">dormitory and bedspace operator guide</A> and{' '}
@@ -293,8 +290,8 @@ export default function BestDormitoryBedspacePhPost() {
             <P>
               There is no single best tool, only the best fit for how you let. For monthly bedspace and dormitories in the
               Philippines, compare PulseHub, Collo and Smapey; for nightly, OTA-driven stays, look at Cloudbeds, eZee,
-              Mangobeds or BedBooking. PulseHub&rsquo;s case is affordable, multi-market, bed-level operations with honest
-              payment recording, a long way below the cost of the hotel systems.
+              Mangobeds or BedBooking. PulseHub&rsquo;s case is affordable, multi-market, bed-level operations with clean
+              payment records and receipts, a long way below the cost of the hotel systems.
             </P>
           </Box>
 

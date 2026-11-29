@@ -7,6 +7,7 @@ import { ProductScreenshot } from '@/components/feature-showcase'
 import SiteShell from '@/components/site-shell'
 import { BLOG_BASE, formatBlogDate, getBlogPost, postPath } from '@/lib/blog'
 import { routes } from '@/lib/navigation'
+import { philippinesScreenshots as shots } from '@/lib/screenshots'
 import { jsonLdScript, pageMetadata } from '@/lib/seo'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 
@@ -181,6 +182,20 @@ export default function FreeDormitoryWebsitePhPost() {
           <P>
             The page also carries schema.org data, which helps search engines read what you offer.
           </P>
+
+          <figure className="mx-auto mt-10 max-w-md">
+            <ProductScreenshot
+              src={shots.website.src}
+              alt={shots.website.alt}
+              width={shots.website.width}
+              height={shots.website.height}
+              label="PulseHub · your free public site, in pesos"
+              sizes="(max-width: 640px) calc(100vw - 2rem), 28rem"
+            />
+            <figcaption className="mt-3 text-center font-mono text-xs uppercase tracking-wide text-muted-foreground">
+              A free public page with live beds and real prices in pesos
+            </figcaption>
+          </figure>
 
           <H2 id="live-beds">Available beds update themselves</H2>
           <P>

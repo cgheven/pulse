@@ -827,16 +827,16 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'best-dormitory-bedspace-software-philippines',
-    title: 'Best Dormitory & Bedspace Management Software in the Philippines',
+    title: 'Best Dormitory & Bedspace Software (PH)',
     heading: 'Best Dormitory and Bedspace Management Software in the Philippines (2026)',
     description:
-      'An honest comparison of dormitory and bedspace management software in the Philippines: PulseHub, Collo, Smapey, Cloudbeds, eZee, Mangobeds and BedBooking, grouped by monthly bed-level vs nightly OTA, with prices where public.',
+      'Compare dormitory and bedspace software in the Philippines, grouped by how you let: monthly by the bed or nightly by the channel. See where PulseHub fits.',
     excerpt:
       'The market splits in two: monthly bed-level tools (PulseHub, Collo, Smapey) and nightly OTA hotel systems (Cloudbeds, eZee, Mangobeds, BedBooking). An honest, evidence-based comparison with prices, and where PulseHub fits.',
     category: 'Comparisons',
     primaryKeyword: 'dormitory management software philippines',
     datePublished: '2026-11-07',
-    dateModified: '2026-11-07',
+    dateModified: '2026-11-29',
     readingMinutes: 9,
     image: {
       src: '/screenshots/ph-dashboard.png',
