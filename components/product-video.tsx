@@ -10,6 +10,7 @@ export function ProductVideo({
   ariaLabel,
   className,
   label,
+  poster,
 }: {
   src: string
   width: number
@@ -17,8 +18,11 @@ export function ProductVideo({
   ariaLabel: string
   className?: string
   label?: string
+  /** Defaults to a first-frame poster next to the video (`<name>-poster.jpg`). */
+  poster?: string
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const posterSrc = poster ?? src.replace(/\.mp4$/, '-poster.jpg')
 
   useEffect(() => {
     const video = videoRef.current
@@ -49,7 +53,7 @@ export function ProductVideo({
           video.pause()
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.2, rootMargin: '300px 0px' },
     )
 
     observer.observe(video)
@@ -82,11 +86,11 @@ export function ProductVideo({
       </div>
       <video
         ref={videoRef}
-        autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
+        poster={posterSrc}
         controls={false}
         disablePictureInPicture
         width={width}

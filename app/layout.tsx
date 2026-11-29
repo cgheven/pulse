@@ -5,12 +5,12 @@ import './globals.css'
 import { CookieConsent } from '@/components/cookie-consent'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
 
+// Variable font: one file covers 400-700, so we drop the per-weight downloads
+// and the never-used italic axis. Keeps the critical path light for the LCP H1.
 const display = Fraunces({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-fraunces',
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
 })
 
 const sans = IBM_Plex_Sans({
@@ -20,11 +20,14 @@ const sans = IBM_Plex_Sans({
   weight: ['400', '500', '600', '700'],
 })
 
+// Mono is only small uppercase labels/eyebrows, never the LCP, so keep it off
+// the preload list to free critical-path bandwidth; it loads with swap on use.
 const mono = IBM_Plex_Mono({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-plex-mono',
   weight: ['400', '500', '600'],
+  preload: false,
 })
 
 export const metadata: Metadata = {
