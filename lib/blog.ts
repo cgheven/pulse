@@ -28,6 +28,237 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'student-dormitory-management-software-philippines',
+    title: 'Student Dormitory Management Software (PH)',
+    heading: 'Student Dormitory Management Software for the Philippines',
+    description:
+      'Student dormitory management software for the Philippines: one bill per resident, per-bed occupancy, semester cycles, guardian contacts, and a resident portal.',
+    excerpt:
+      'Software built for student dormitories in the Philippines: per-bed billing, semester turnover, guardian contacts, metered utilities, and a resident portal, in pesos.',
+    category: 'Philippines guide',
+    primaryKeyword: 'student dormitory management software philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 6,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub student dormitory dashboard in pesos showing per-bed occupancy and rent per resident',
+      label: 'PulseHub · student dormitories, in pesos',
+    },
+  },
+  {
+    slug: 'electricity-bill-per-bedspacer-philippines',
+    title: 'Electricity Bill per Bedspacer (Philippines)',
+    heading: 'How to Compute the Electricity Bill per Bedspacer in the Philippines',
+    description:
+      'How to compute and split the electricity bill per bedspacer in the Philippines: read the sub-meter, apply the tariff, and divide fairly by each resident’s days.',
+    excerpt:
+      'Splitting the kuryente fairly is the chore every dormitory operator dreads. How to compute each bedspacer’s electricity share from a sub-meter reading, by their days.',
+    category: 'Philippines guide',
+    primaryKeyword: 'electricity bill per bedspacer philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 6,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub dashboard in pesos showing metered electricity split per resident in a dormitory',
+      label: 'PulseHub · metered electricity, split fairly',
+    },
+  },
+  {
+    slug: 'water-charges-per-resident-dormitory-philippines',
+    title: 'Water Charges per Resident in a Dormitory (PH)',
+    heading: 'How to Charge Water per Resident in a Dormitory in the Philippines',
+    description:
+      'How to charge water fairly per resident in a Philippine dormitory: per-head versus sub-meter, and billing it as a recurring charge on one monthly bill.',
+    excerpt:
+      'Water is small per head but a headache to split. How to charge it fairly per resident in a Philippine dormitory and fold it into one clean monthly bill.',
+    category: 'Philippines guide',
+    primaryKeyword: 'water bill per resident dormitory philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 5,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub dashboard in pesos showing water and utility charges billed per resident in a dormitory',
+      label: 'PulseHub · utilities per resident',
+    },
+  },
+  {
+    slug: 'paperless-admission-and-checkout-dormitory-philippines',
+    title: 'Paperless Dormitory Admission & Checkout (PH)',
+    heading: 'Paperless Admission and Checkout for a Dormitory in the Philippines',
+    description:
+      'Run dormitory admission and checkout without paper in the Philippines: digital records, document upload, and a checkout that settles dues against the deposit.',
+    excerpt:
+      'Paper forms and notebooks lose money and time. How to run dormitory admission and checkout paperless in the Philippines, with the deposit settled cleanly at move-out.',
+    category: 'Philippines guide',
+    primaryKeyword: 'paperless dormitory admission checkout philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 5,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub dashboard in pesos showing a paperless dormitory admission and checkout flow',
+      label: 'PulseHub · paperless admission and checkout',
+    },
+  },
+  {
+    slug: 'free-dormitory-website-philippines',
+    title: 'Free Dormitory Website with Live Beds (PH)',
+    heading: 'A Free Dormitory Website That Shows Available Beds in Real Time',
+    description:
+      'A free dormitory website for your Philippine property that shows available beds in real time and takes applications, updating as residents move in and out.',
+    excerpt:
+      'Every dormitory needs a page that shows open beds. Get a free one with live availability and an application form, updating itself as residents move in and out.',
+    category: 'Philippines guide',
+    primaryKeyword: 'free dormitory website philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 5,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub dashboard in pesos behind the free public dormitory website that shows live bed availability',
+      label: 'PulseHub · a free site with live beds',
+    },
+  },
+  {
+    slug: 'resident-portal-dormitory-philippines',
+    title: 'Dormitory Resident Portal (Philippines)',
+    heading: 'A Resident Portal for Your Dormitory in the Philippines',
+    description:
+      'Give dormitory residents their own portal in the Philippines: view invoices, file complaints, give notice, add leaves, and see the WiFi password and mess menu.',
+    excerpt:
+      'Cut the endless chat messages. Give each resident a portal to see invoices, file complaints, give notice, add leaves, and check the WiFi password and mess menu.',
+    category: 'Philippines guide',
+    primaryKeyword: 'dormitory resident portal philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 5,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub dashboard in pesos for a dormitory that gives each resident a self-service portal login',
+      label: 'PulseHub · resident self-service portal',
+    },
+  },
+  {
+    slug: 'bpo-worker-dormitory-philippines',
+    title: 'Running a BPO Worker Dormitory (PH)',
+    heading: 'How to Run a BPO and Worker Dormitory in the Philippines',
+    description:
+      'How to run a BPO and worker dormitory in the Philippines: shift-friendly check-ins, per-bed billing, dues carried forward, and managing several sites.',
+    excerpt:
+      'Housing shift workers brings its own headaches. How to run a BPO and worker dormitory in the Philippines: flexible check-ins, per-bed billing and dues across several sites.',
+    category: 'Philippines guide',
+    primaryKeyword: 'bpo worker dormitory philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 6,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub dashboard in pesos for a worker dormitory, showing beds, residents and monthly rent',
+      label: 'PulseHub · worker dormitories',
+    },
+  },
+  {
+    slug: 'how-to-manage-a-dormitory-philippines',
+    title: 'How to Manage a Dormitory (Philippines)',
+    heading: 'How to Manage a Dormitory in the Philippines',
+    description:
+      'How to manage a dormitory in the Philippines: bed-level occupancy, one bill per bedspacer, metered electricity, collections, house rules, and reporting.',
+    excerpt:
+      'Managing a dormitory means tracking every bed, bill and bedspacer at once. A practical guide to running one in the Philippines without notebooks or spreadsheets.',
+    category: 'Philippines guide',
+    primaryKeyword: 'how to manage a dormitory philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 6,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub dormitory dashboard in pesos showing occupancy, rent collected, outstanding dues and costs',
+      label: 'PulseHub · running a dormitory',
+    },
+  },
+  {
+    slug: 'how-to-collect-rent-dormitory-philippines',
+    title: 'Collect Dormitory Rent in the Philippines',
+    heading: 'How to Collect Rent for a Dormitory in the Philippines',
+    description:
+      'How to collect dormitory rent in the Philippines reliably: clear bills, reminders, recording every payment, handling late payers, and tracking arrears.',
+    excerpt:
+      'Late rent is the quiet killer of a dormitory business. How to collect it reliably in the Philippines: clear bills, reminders, records, and fair handling of late payers.',
+    category: 'Philippines guide',
+    primaryKeyword: 'how to collect rent dormitory philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 5,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub dashboard in pesos showing rent collected, outstanding dues and arrears per resident',
+      label: 'PulseHub · collections, in pesos',
+    },
+  },
+  {
+    slug: 'how-to-price-a-dormitory-bedspace-philippines',
+    title: 'How to Price a Dormitory Bedspace (PH)',
+    heading: 'How to Price a Dormitory Bedspace in the Philippines',
+    description:
+      'How to price a dormitory bedspace in the Philippines: start from your costs, check the local market, price per bed with seater and AC rates, and adjust.',
+    excerpt:
+      'Price a bedspace too high and it sits empty; too low and you leave money on the table. How to price dormitory beds in the Philippines, from costs to seater rates.',
+    category: 'Philippines guide',
+    primaryKeyword: 'how to price a dormitory bedspace philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 5,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub payments view in pesos showing per-bed rent, seater pricing and metered electricity',
+      label: 'PulseHub · pricing per bed',
+    },
+  },
+  {
+    slug: 'dormitory-house-rules-philippines',
+    title: 'Dormitory House Rules in the Philippines',
+    heading: 'Dormitory House Rules in the Philippines',
+    description:
+      'The house rules most Philippine dormitories set and how to enforce them fairly, plus how to record each bedspacer’s acceptance. General info, not legal advice.',
+    excerpt:
+      'Good house rules keep a dormitory running and disputes rare. The rules most Philippine dormitories set, how to enforce them fairly, and how to record acceptance.',
+    category: 'Philippines guide',
+    primaryKeyword: 'dormitory house rules philippines',
+    datePublished: '2026-11-29',
+    dateModified: '2026-11-29',
+    readingMinutes: 5,
+    image: {
+      src: '/screenshots/ph-dashboard.png',
+      width: 3024,
+      height: 1600,
+      alt: 'A PulseHub dashboard in pesos for a dormitory where house-rule acceptance and complaints are recorded',
+      label: 'PulseHub · house rules on record',
+    },
+  },
+  {
     slug: 'innago-alternative',
     title: 'Innago Alternative for Renting by the Room',
     heading: 'An Innago Alternative for Renting by the Room',
