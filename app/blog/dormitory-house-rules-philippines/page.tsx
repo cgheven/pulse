@@ -212,9 +212,8 @@ export default function DormitoryHouseRulesPhPost() {
             residents an easy, low-friction way to raise them. PulseHub runs a complaints channel through a wall QR code or
             a short public code a resident can use from their phone, so issues reach you directly instead of turning into
             arguments in the hallway, and you can send announcements back out when a rule changes or a reminder is due. For
-            the agreement side, see our guide to the{' '}
-            <A href={postPath('dormitory-contract-philippines')}>dormitory contract in the Philippines</A>, and for the
-            wider operation, read about{' '}
+            putting rules into practice, see how to{' '}
+            <A href={postPath('how-to-manage-a-dormitory-philippines')}>manage a dormitory</A>, and read about{' '}
             <A href={postPath('dormitory-bedspace-management-software')}>dormitory and bedspace management software</A>.
           </P>
 
