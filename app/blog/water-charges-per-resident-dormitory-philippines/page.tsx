@@ -200,9 +200,8 @@ export default function WaterChargesPerResidentPhPost() {
           <P>
             Because it is on the one bill, there is no second collection to chase and no handwritten receipt to lose. If a
             resident was genuinely away for a long stretch, you can apply a discount on their bill for that period instead
-            of charging the full flat amount. PulseHub records the payment once the resident pays you directly; it does not
-            process the payment, so there is no GCash, Maya or card processing inside the app. The resident pays you, and you
-            mark it paid.
+            of charging the full flat amount. PulseHub records each payment the resident makes to you and marks the bill
+            paid with a numbered receipt.
           </P>
 
           <H2 id="transparent">Keep it transparent</H2>

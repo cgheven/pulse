@@ -30,9 +30,9 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: 'Does PulseHub collect the admission fee or deposit online?',
+    question: 'How does PulseHub handle the admission fee and deposit?',
     answer:
-      'No. PulseHub records payments, it is not a payment gateway, so it does not take GCash, Maya or card payments for you. You collect money the way you already do, then record it against the resident. At checkout the system still settles the final dues against the deposit you recorded and shows the refundable balance, and every payment carries a numbered receipt.',
+      'You collect the money the way you already do, then record it against the resident, and PulseHub keeps the deposit on their record. At checkout it settles the final dues against that deposit and shows the refundable balance, and every payment carries a numbered receipt, so the figures are worked out and saved for you.',
   },
   {
     question: 'Does paperless admission mean you verify a resident’s ID?',
@@ -192,9 +192,8 @@ export default function PaperlessAdmissionCheckoutPhPost() {
             freed, so a vacancy never hides in a notebook while a new applicant waits.
           </P>
           <P>
-            PulseHub records the payment and issues a numbered receipt. It does not process the refund for you, it is not a
-            payment gateway and does not move money through GCash, Maya or a card. You hand back the balance your way, and
-            the figure and the receipt are already worked out and saved.
+            PulseHub records the payment and issues a numbered receipt, and shows the refundable balance to hand back. You
+            hand back the balance your way, and the figure and the receipt are already worked out and saved.
           </P>
 
           <H2 id="what-it-saves">What it saves you</H2>

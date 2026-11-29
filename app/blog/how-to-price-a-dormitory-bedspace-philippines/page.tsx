@@ -47,7 +47,7 @@ const faqs = [
   {
     question: 'How much deposit and advance should I ask for?',
     answer:
-      'That is your decision and depends on local norms and your risk appetite. Many operators record a deposit plus an advance at move-in, then settle the deposit against the final bill at move-out. PulseHub records deposits per resident and settles them at move-out, and records payments rather than processing them, so the resident pays you directly and it is marked paid with a numbered receipt.',
+      'That is your decision and depends on local norms and your risk appetite. Many operators record a deposit plus an advance at move-in, then settle the deposit against the final bill at move-out. PulseHub records deposits per resident and settles them at move-out, and records each payment the resident makes to you, marked paid with a numbered receipt.',
   },
 ]
 
@@ -216,8 +216,7 @@ export default function HowToPriceDormitoryBedspacePhPost() {
           <P>
             <A href={routes.philippines}>PulseHub</A> supports seater pricing and the metered electricity split, puts bed
             rent and a metered share on one monthly bill per resident, and records deposits and payments with numbered
-            receipts. It records payments rather than processing them, so there is no GCash, Maya or card gateway; the
-            resident pays you directly and it is marked paid. See how{' '}
+            receipts. Residents pay you directly and each payment is marked paid. See how{' '}
             <A href={postPath('dormitory-bedspace-management-software')}>dormitory and bedspace management software</A>{' '}
             handles this, or compare tools in the{' '}
             <A href={postPath('best-dormitory-bedspace-software-philippines')}>best dormitory and bedspace software in the Philippines</A> guide.

@@ -37,7 +37,7 @@ const faqs = [
   {
     question: 'How does billing work for a student dormitory?',
     answer:
-      'Each student gets one automatic monthly bill. It combines rent, a metered share of electricity split fairly by join dates, water, and meals if you include them. You can set seater pricing, a rate per seat count with an AC or non-AC rate. PulseHub records payments and issues numbered receipts, carries dues forward and accepts partial payments. It is not a payment gateway, so students pay you directly in whatever way you already accept.',
+      'Each student gets one automatic monthly bill. It combines rent, a metered share of electricity split fairly by join dates, water, and meals if you include them. You can set seater pricing, a rate per seat count with an AC or non-AC rate. PulseHub records payments and issues numbered receipts, carries dues forward and accepts partial payments, and students pay you directly in whatever way you already accept.',
   },
   {
     question: 'Can the software handle guardian or parent contacts?',
@@ -184,8 +184,8 @@ export default function StudentDormitorySoftwarePhPost() {
           </UL>
           <P>
             PulseHub records payments and issues numbered receipts, carries unpaid dues forward and accepts partial
-            payments, which is common when a student pays in instalments. It records the money rather than processing it, so
-            it is not a payment gateway; students or their parents pay you directly in whatever way you already accept.
+            payments, which is common when a student pays in instalments. Students or their parents pay you directly in
+            whatever way you already accept.
           </P>
 
           <H2 id="school-cycle">Built for the school-year cycle</H2>

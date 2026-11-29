@@ -35,9 +35,9 @@ const faqs = [
       'Make the amount and due date clear with one monthly bill per resident, remind them before the due date, and record every payment the moment it lands. PulseHub automates the bill and the WhatsApp-first reminders, then lets you mark each payment received so a numbered receipt goes out. The bedspacer pays you directly in cash, by bank transfer or by e-wallet, and you keep a clean record of who has paid.',
   },
   {
-    question: 'Can PulseHub process GCash or Maya payments?',
+    question: 'How do bedspacers pay their rent?',
     answer:
-      'No. PulseHub records payments, it is not a payment gateway, and it does not process GCash, Maya or card payments inside the app. The resident pays you directly through whatever method you both use, and you mark the bill paid, which issues a numbered receipt. This keeps your records accurate without PulseHub ever touching the money itself.',
+      'The resident pays you directly through whatever method you both use, in cash, by bank transfer or by e-wallet, and you mark the bill paid, which issues a numbered receipt. That keeps a clean, accurate record of who has paid and when, with every receipt on file and a shareable link if the resident wants one on their phone.',
   },
   {
     question: 'How are partial payments handled?',
@@ -179,8 +179,8 @@ export default function HowToCollectRentDormitoryPhPost() {
           <H2 id="record">Record every payment, including partial ones</H2>
           <P>
             When a bedspacer pays, you mark the bill received and PulseHub issues a numbered receipt, with a single-use
-            shareable link if they want it on their phone. Crucially, PulseHub records payments, it is not a GCash gateway:
-            residents pay you directly in cash, by bank transfer or by e-wallet, and you log it.
+            shareable link if they want it on their phone. Residents pay you directly in cash, by bank transfer or by
+            e-wallet, and you log it.
           </P>
           <UL>
             <li><strong>Partial payments</strong> are kept as installments against the bill.</li>

@@ -47,7 +47,7 @@ const faqs = [
   {
     question: 'Does PulseHub calculate the electricity share automatically?',
     answer:
-      'Yes. You enter the sub-meter reading and your property tariff, and PulseHub works out the room total and splits it across residents by their join dates, with the meter photo kept on record. It lands the share on each resident&rsquo;s single monthly bill. It records the payment once the resident pays you directly; it does not process the payment itself, so there is no GCash or card processing inside the app.',
+      'Yes. You enter the sub-meter reading and your property tariff, and PulseHub works out the room total and splits it across residents by their join dates, with the meter photo kept on record. It lands the share on each resident&rsquo;s single monthly bill, and records the payment once the resident pays you, with a numbered receipt.',
   },
 ]
 
@@ -220,9 +220,8 @@ export default function ElectricityBillPerBedspacerPhPost() {
             with a numbered receipt and a shareable receipt link.
           </P>
           <P>
-            To be clear about what the software does and does not do: PulseHub computes and splits the electricity share and
-            records the payment once the resident pays you directly. It does not process the payment, so there is no GCash,
-            Maya or card processing inside the app; the resident pays you, and you mark it paid. For how water fits onto the
+            PulseHub computes and splits the electricity share, lands it on the monthly bill, and records each payment the
+            resident makes to you with a numbered receipt. For how water fits onto the
             same bill, see{' '}
             <A href={postPath('water-charges-per-resident-dormitory-philippines')}>water charges per resident</A>, and for
             setting your overall rate, read{' '}

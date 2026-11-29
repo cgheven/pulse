@@ -37,7 +37,7 @@ const faqs = [
   {
     question: 'Can PulseHub bill each bedspacer separately every month?',
     answer:
-      'Yes. Every resident gets one automatic monthly bill that can combine bed rent, a metered share of electricity split by join dates, recurring water, and meals when they are included. Marking a payment as received issues a numbered receipt. PulseHub records payments, it does not process them, so the bedspacer still pays you directly in cash, by bank transfer or by e-wallet, and you mark it paid.',
+      'Yes. Every resident gets one automatic monthly bill that can combine bed rent, a metered share of electricity split by join dates, recurring water, and meals when they are included. When the bedspacer pays you in cash, by bank transfer or by e-wallet, you mark it received and PulseHub issues a numbered receipt.',
   },
   {
     question: 'How does PulseHub handle house rules and complaints?',
@@ -183,8 +183,7 @@ export default function HowToManageADormitoryPhPost() {
           </P>
           <P>
             When a resident pays, you mark the bill paid and PulseHub issues a numbered receipt. You can share a single-use
-            receipt link if they want proof on their phone. It is worth being clear: PulseHub records payments, it is not a
-            payment gateway, so the money still comes to you directly.
+            receipt link if they want proof on their phone, so every payment has a record the moment it lands.
           </P>
 
           <H2 id="dues">Chase dues without the awkwardness</H2>
@@ -196,8 +195,7 @@ export default function HowToManageADormitoryPhPost() {
           </P>
           <P>
             Partial payments are kept as installments, and any remaining dues are carried forward as one running balance,
-            so a resident who pays half now and half next week still shows a single, accurate figure owed. The reminders
-            record the payment story; they do not process the payment.
+            so a resident who pays half now and half next week still shows a single, accurate figure owed.
           </P>
 
           <H2 id="rules">Set and enforce house rules</H2>

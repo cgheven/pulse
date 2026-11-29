@@ -35,9 +35,9 @@ const faqs = [
       'Pro-rate the first month so a worker who arrives mid-month pays only for the nights they stay, then bill a full month from the next cycle. In PulseHub each resident is tracked at the bed level with their own join date, and the metered electricity share is split by those join dates, so a late arrival is not charged for days before they moved in. This matters for worker dormitories because staff start jobs on their own schedule and often arrive between shifts rather than on a fixed calendar.',
   },
   {
-    question: 'Does PulseHub collect rent or process GCash and Maya payments?',
+    question: 'How do workers pay their rent?',
     answer:
-      'No. PulseHub records payments; it is not a payment gateway and does not process GCash, Maya or card transactions. Workers pay you directly by whatever method you agree, and you mark each payment received, which produces a numbered receipt. Partial payments are allowed and any balance carries forward as dues, so an instalment payer always has a clear running total. WhatsApp-first reminders go out when rent is due, which suits shift workers who check messages between shifts rather than during office hours.',
+      'Workers pay you directly by whatever method you agree, and you mark each payment received, which produces a numbered receipt. Partial payments are allowed and any balance carries forward as dues, so an instalment payer always has a clear running total. WhatsApp-first reminders go out when rent is due, which suits shift workers who check messages between shifts rather than during office hours.',
   },
   {
     question: 'Can one platform run dormitories near several different BPO hubs?',
@@ -185,9 +185,8 @@ export default function BpoWorkerDormitoryPhPost() {
             Chasing rent by hand is where worker dormitories lose hours, because the people who owe you are asleep during your
             office day. PulseHub sends WhatsApp-first reminders when rent is due, which lands with staff who check messages
             between shifts, and any unpaid balance carries forward as dues so an instalment payer always has a clear running
-            total. One point to be clear on: PulseHub records payments, it is not a GCash, Maya or card gateway. Workers pay
-            you directly by whatever method you agree and you mark each payment received, which produces a numbered receipt you
-            can share. You keep control of the money; the software keeps the ledger straight.
+            total. Workers pay you directly by whatever method you agree and you mark each payment received, which produces a
+            numbered receipt you can share, so you keep control of the money and the ledger stays straight.
           </P>
 
           <H2 id="several-sites">Run several sites at once</H2>

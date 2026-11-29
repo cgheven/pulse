@@ -40,9 +40,9 @@ const faqs = [
       'Automatically. The moment you add a resident to PulseHub, the system issues their own login credentials. There is no separate invite step, no extra setup, and nothing for your staff to configure per person. Add the resident, and their account-based login is ready, so they can sign in and see their invoices and the WiFi password straight away.',
   },
   {
-    question: 'Can residents pay their rent inside the portal?',
+    question: 'Can residents see what they owe in the portal?',
     answer:
-      'No. Residents can view their invoices in the portal, but they pay you directly the way they already do. PulseHub records payments and issues numbered receipts; it is not a payment gateway, so it does not process GCash, Maya or card transactions. The portal makes the amount owed and the due date clear, which usually means you chase fewer people, but the money still comes to you, not through the software.',
+      'Yes. Residents can view their invoices and the amount owed, with the due date, so it is clear what to pay and when. They pay you directly the way they already do, and you record it, which issues a numbered receipt. Making the balance visible in the portal usually means you chase fewer people.',
   },
   {
     question: 'Is there a separate app or an extra cost for the portal?',
@@ -200,10 +200,9 @@ export default function ResidentPortalDormitoryPhPost() {
             <li><strong>See the mess menu</strong>, where you serve meals, so &ldquo;what&rsquo;s for dinner&rdquo; answers itself.</li>
           </UL>
           <P>
-            That is the full list. Residents can view their invoices in the portal, but they still pay you directly.
-            PulseHub records payments and issues numbered receipts rather than processing them, so it is not a payment
-            gateway and does not take GCash, Maya or card payments for you. The portal shows what is owed and when; the
-            money still comes to you the way it always has.
+            That is the full list. Residents can view their invoices and what they owe in the portal, and pay you directly
+            the way they always have. PulseHub records each payment and issues a numbered receipt, and the portal keeps what
+            is owed and when in front of the resident.
           </P>
 
           <H2 id="saves-hours">Why it saves you hours</H2>
