@@ -524,7 +524,7 @@ export default function HmoCompliancePost() {
             <A href={postPath('hmo-management-software')}>what HMO management software is and how to choose</A>.
           </P>
 
-          <H2 id="checklist">HMO compliance tracking checklist</H2>
+          <H2 id="checklist">The HMO compliance checklist</H2>
           <P>
             Use this to sense-check how organised your records are. It is an organisation aid, not a statement of
             what the law requires for your specific property; confirm that with your local authority.

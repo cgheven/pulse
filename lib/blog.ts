@@ -742,27 +742,6 @@ export const blogPosts: BlogPost[] = [
     },
   },
   {
-    slug: 'hmo-compliance-checklist',
-    title: 'HMO Compliance Checklist for Landlords (England)',
-    heading: 'HMO Compliance Checklist: What to Track and Keep',
-    description:
-      'A practical HMO compliance checklist for England: licence, gas, EICR, fire, EPC and room standards, the record to keep for each, and renewal dates to track.',
-    excerpt:
-      'A practical HMO compliance checklist for landlords and managers in England: the licence, gas, EICR, fire safety, EPC and amenity standards, what record to keep for each, and how to track renewal dates before they lapse.',
-    category: 'HMO management',
-    primaryKeyword: 'hmo compliance checklist',
-    datePublished: '2026-11-22',
-    dateModified: '2026-11-22',
-    readingMinutes: 8,
-    image: {
-      src: '/screenshots/dashboard.png',
-      width: 3020,
-      height: 1612,
-      alt: 'A PulseHub dashboard for an HMO portfolio in pounds, where certificate and licence renewal dates are tracked',
-      label: 'PulseHub · HMO portfolio',
-    },
-  },
-  {
     slug: 'bedspace-management-software-dubai',
     title: 'Bedspace Management Software for Dubai & the UAE',
     heading: 'Bedspace and Partition Room Management Software for Dubai and the UAE',
@@ -1520,16 +1499,16 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'hmo-compliance',
-    title: 'HMO Compliance in England: Rules & Records',
-    heading: 'HMO Compliance in England: Rules, Records and Responsibilities',
+    title: 'HMO Compliance Checklist & Rules (England)',
+    heading: 'HMO Compliance in England: The Checklist, Rules and Records',
     description:
-      'Understand HMO compliance in England, the records landlords need to track, local authority requirements and how software can simplify compliance management.',
+      'An HMO compliance checklist for England: the licence, gas, EICR, fire and EPC records to track, renewal dates, and how software keeps every property compliant.',
     excerpt:
       'A practical, England-focused guide to HMO compliance: whether you need a licence, the records and certificates to track, local authority requirements, and how to stay organised.',
     category: 'HMO management',
-    primaryKeyword: 'HMO compliance England',
+    primaryKeyword: 'HMO compliance checklist',
     datePublished: '2026-09-30',
-    dateModified: '2026-09-30',
+    dateModified: '2026-11-30',
     readingMinutes: 13,
     image: {
       src: '/screenshots/complaints.png',

@@ -26,6 +26,8 @@ const nextConfig = {
       // Social images moved from dynamic routes to static .png files.
       { source: '/opengraph-image', destination: '/opengraph-image.png', permanent: true },
       { source: '/twitter-image', destination: '/twitter-image.png', permanent: true },
+      // Consolidated duplicate blog pages (merged to end keyword cannibalization).
+      { source: '/blog/hmo-compliance-checklist', destination: '/blog/hmo-compliance', permanent: true },
     ]
   },
   // Baseline security headers (safe set; CSP intentionally omitted until tested).
