@@ -239,6 +239,9 @@ export default function HowToRunAHostelPost() {
             <strong>management system</strong> runs the operation behind the beds: occupancy, one bill per resident,
             part-payments and receipts, electricity and kitchen costs, staff and reporting. Most hostels need the
             management side first, because that is where the money is kept straight, and can add distribution later.
+            New to it? Our guide to{' '}
+            <A href={postPath('how-to-set-up-a-hostel')}>setting up a hostel in software</A> covers that first
+            configuration.
           </P>
           <P>
             <A href={routes.hostel}>PulseHub</A> is the management side. It bills by the night or by the month, keeps

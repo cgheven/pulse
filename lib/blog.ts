@@ -1456,6 +1456,27 @@ export const blogPosts: BlogPost[] = [
     },
   },
   {
+    slug: 'how-to-set-up-a-hostel',
+    title: 'How to Set Up a Hostel in Management Software',
+    heading: 'How to Set Up and Configure a Hostel in Management Software',
+    description:
+      'How to set up a hostel in management software: map floors, rooms and beds, build packages, set your billing day and deposits, and open for residents.',
+    excerpt:
+      'A step-by-step guide to setting up a hostel in management software: mapping floors, rooms and beds, building packages, billing days and deposits, admissions, and your public page.',
+    category: 'Hostel management',
+    primaryKeyword: 'how to set up a hostel',
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    readingMinutes: 8,
+    image: {
+      src: '/screenshots/residents.png',
+      width: 3024,
+      height: 1582,
+      alt: 'PulseHub residents screen showing bed allocation, deposits, the waiting list and check-outs while setting up a hostel',
+      label: 'Residents · beds, deposits & admissions',
+    },
+  },
+  {
     slug: 'hostel-management-software',
     title: 'Hostel Management Software Features & How to Choose',
     heading: 'Hostel Management Software: Features and How to Choose',

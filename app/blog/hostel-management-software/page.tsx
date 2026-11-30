@@ -555,7 +555,9 @@ export default function HostelManagementSoftwarePost() {
             utilities, occupancy and maintenance into one account, with a view across every hostel. Browse the{' '}
             <A href={routes.features}>platform features</A>, compare plans
             on the <A href={routes.pricing}>pricing page</A>, or start a free trial and set up your first hostel
-            in minutes.
+            in minutes. New to the software? Our guide to{' '}
+            <A href={postPath('how-to-set-up-a-hostel')}>setting up a hostel step by step</A> walks the whole
+            configuration.
           </P>
           <div className="mt-6">
             <StartTrialButton
