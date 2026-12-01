@@ -20,10 +20,10 @@ import { SITE_URL } from '@/lib/site'
 const PATH = routes.uk
 
 export const metadata = pageMetadata({
-  title: 'HMO Management Software for the UK',
+  title: 'Accommodation Management Software for the UK',
   languages: marketHreflang,
   description:
-    'HMO management software for UK landlords and operators. Manage rooms, tenants, rent, arrears, deposits and multiple HMOs in GBP with PulseHub.',
+    'Accommodation management software for UK operators: run HMOs, student housing, co-living and hostels, with rooms, tenants, rent, arrears and deposits in GBP.',
   path: PATH,
 })
 
@@ -92,7 +92,7 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'WebPage',
-      name: 'HMO Management Software for the UK',
+      name: 'Accommodation Management Software for the UK',
       url: `${SITE_URL}${PATH}`,
       isPartOf: { '@id': `${SITE_URL}/#website` },
     },
@@ -136,8 +136,8 @@ export default function UkPage() {
 
       <PageHero
         eyebrow="HMO & accommodation management · United Kingdom"
-        heading="HMO Management Software for the UK"
-        text="PulseHub is HMO management software for UK landlords and operators: manage rooms, tenants, rent, arrears, deposits and multiple HMOs from one platform. It also runs student accommodation, co-living and hostels."
+        heading="Accommodation Management Software for the UK"
+        text="PulseHub runs UK accommodation from one platform: HMOs, student housing, co-living and hostels. Manage rooms, tenants, rent, arrears, deposits and multiple properties in GBP, and keep HMO certificates on track."
         visual={<DashboardImage priority sizes="(max-width: 1023px) calc(100vw - 2rem), 42rem" />}
         split
         secondaryCta="watch"
