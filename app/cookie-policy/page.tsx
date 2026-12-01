@@ -5,7 +5,8 @@ import { routes } from '@/lib/navigation'
 
 export const metadata = pageMetadata({
   title: 'Cookie Policy',
-  description: 'How PulseHub uses cookies on the marketing website.',
+  description:
+    'How PulseHub uses cookies on its marketing website at yourpulse.io: the categories we set, why, and how to control or decline non-essential cookies.',
   path: routes.cookies,
 })
 
