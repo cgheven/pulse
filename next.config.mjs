@@ -28,6 +28,8 @@ const nextConfig = {
       { source: '/twitter-image', destination: '/twitter-image.png', permanent: true },
       // Consolidated duplicate blog pages (merged to end keyword cannibalization).
       { source: '/blog/hmo-compliance-checklist', destination: '/blog/hmo-compliance', permanent: true },
+      // Dead "best X" roundup (0 impressions, competitor scorecard we don't publish) -> money page.
+      { source: '/blog/best-student-accommodation-management-software', destination: '/student-accommodation-management-software', permanent: true },
     ]
   },
   // Baseline security headers (safe set; CSP intentionally omitted until tested).

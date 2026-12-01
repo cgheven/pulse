@@ -467,29 +467,7 @@ export const blogPosts: BlogPost[] = [
       alt: 'A PulseHub dashboard for a student house showing room-level occupancy, rent collected and outstanding dues',
       label: 'PulseHub · student rooms, by the room',
     },
-  },
-  {
-    slug: 'best-student-accommodation-management-software',
-    title: 'Best Student Accommodation Software, Compared',
-    heading: 'The Best Student Accommodation Management Software, Compared',
-    description:
-      'A practical guide to the best student accommodation management software: enterprise PBSA systems, landlord tools, and room-by-room operator platforms.',
-    excerpt:
-      'There is no single best student accommodation software; it depends on what you run. A segment-by-segment guide to PBSA systems, landlord tools and room-by-room platforms.',
-    category: 'Buyer guide',
-    primaryKeyword: 'best student accommodation software',
-    datePublished: '2026-11-27',
-    dateModified: '2026-11-27',
-    readingMinutes: 5,
-    image: {
-      src: '/screenshots/dashboard.png',
-      width: 3020,
-      height: 1612,
-      alt: 'A PulseHub dashboard for an operator renting student rooms by the room, showing occupancy and rent',
-      label: 'PulseHub · student rooms, by the room',
-    },
-  },
-  {
+  },  {
     slug: 'best-hostel-management-software',
     title: 'Best Hostel Management Software, Compared',
     heading: 'The Best Hostel Management Software: Nightly vs Long-Stay',
