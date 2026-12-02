@@ -249,7 +249,8 @@ export default function HowToRunAHostelPost() {
             hostel into one view. One honest boundary: it is not a channel manager and does not push your rooms to
             Hostelworld or Booking.com, and it records payments rather than collecting them as a gateway. If OTA
             distribution is central to how you fill beds, pair a channel manager with PulseHub for the operations and the
-            money. New to the category? Read{' '}
+            money. New to the category? Read our guide to{' '}
+            <A href={postPath('hostel-management-software')}>hostel management software</A> and{' '}
             <A href="/blog/what-is-a-property-management-system">what a property management system is</A>, or see the
             product for a single market, such as{' '}
             <A href="/blog/hostel-management-software-nigeria">Nigeria</A> or{' '}
