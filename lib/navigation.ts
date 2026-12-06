@@ -40,10 +40,12 @@ export const solutionLinks = [
   { href: routes.hmoBilling, label: 'Utility Billing', menuLabel: 'HMO Bills & Utility Splitting' },
 ] as const
 
-// About and Contact live in the footer to keep the top nav breathable.
+// About lives in the footer to keep the top nav breathable; Contact is also
+// in the top nav so visitors can always reach us in one click.
 // `highlight` items get a sparkle + "New" badge in the header to draw attention.
 export const primaryNav: { href: string; label: string; highlight?: boolean }[] = [
   { href: routes.askPulse, label: 'Ask Pulse AI', highlight: true },
-  { href: routes.features, label: 'Platform' },
+  { href: routes.features, label: 'Features' },
   { href: routes.pricing, label: 'Pricing' },
+  { href: routes.contact, label: 'Contact' },
 ]
