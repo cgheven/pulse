@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { ChevronDown, Menu, Sparkles, X } from 'lucide-react'
-import { BookDemoButton, SignInButton, StartTrialButton } from '@/components/tracked-cta'
+import { BookDemoButton, StartTrialButton } from '@/components/tracked-cta'
 import { primaryNav, solutionLinks } from '@/lib/navigation'
 
 export default function Header() {
@@ -102,11 +102,6 @@ export default function Header() {
           </div>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <SignInButton
-              location="header"
-              size="sm"
-              className="min-h-9 border-border px-3 text-foreground/70 hover:bg-muted"
-            />
             <BookDemoButton
               location="header"
               size="sm"
@@ -169,10 +164,6 @@ export default function Header() {
                 className="min-h-11 border-primary text-primary hover:bg-primary/10"
               />
               <StartTrialButton location="header" className="min-h-11 bg-primary hover:bg-primary/90" />
-              <SignInButton
-                location="header"
-                className="min-h-11 border-border text-foreground/70 hover:bg-muted"
-              />
             </div>
           </div>
         ) : null}
