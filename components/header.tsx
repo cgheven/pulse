@@ -97,30 +97,53 @@ export default function Header() {
         </div>
 
         {isOpen ? (
-          <div
-            id="mobile-navigation"
-            className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-var(--promo-h)-3.5rem)] space-y-1 overflow-y-auto overscroll-contain border-b border-border bg-background px-4 py-4 shadow-lg sm:max-h-[calc(100dvh-var(--promo-h)-4rem)] sm:px-6 lg:hidden"
-          >
-            {primaryNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={close}
-                className={item.highlight ? 'flex min-h-11 items-center gap-1.5 py-2 text-[15px] font-semibold text-primary' : 'block min-h-11 py-2 text-sm font-medium text-foreground/80'}
-              >
-                {item.highlight ? <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> : null}
-                {item.label}
-                {item.highlight ? <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">New</span> : null}
-              </Link>
-            ))}
-            <div className="flex flex-col gap-2 pt-3">
-              <BookDemoButton
-                location="header"
-                className="min-h-11 border-primary text-primary hover:bg-primary/10"
-              />
-              <StartTrialButton location="header" className="min-h-11 bg-primary hover:bg-primary/90" />
+          <>
+            <button
+              type="button"
+              aria-label="Close menu"
+              tabIndex={-1}
+              onClick={close}
+              className="absolute inset-x-0 top-full z-40 h-[100dvh] bg-foreground/60 lg:hidden"
+            />
+            <div
+              id="mobile-navigation"
+              className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-var(--promo-h)-3.5rem)] overflow-y-auto overscroll-contain rounded-b-2xl border-b border-border bg-background px-5 pb-5 pt-1 shadow-xl sm:max-h-[calc(100dvh-var(--promo-h)-4rem)] sm:px-6 lg:hidden"
+            >
+              <ul className="divide-y divide-border/60">
+                {primaryNav.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={close}
+                      className={
+                        item.highlight
+                          ? 'flex min-h-12 items-center gap-2 text-base font-semibold text-primary'
+                          : 'flex min-h-12 items-center text-base font-medium text-foreground/90 transition-colors hover:text-primary'
+                      }
+                    >
+                      {item.highlight ? <Sparkles className="h-4 w-4" aria-hidden="true" /> : null}
+                      {item.label}
+                      {item.highlight ? (
+                        <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                          New
+                        </span>
+                      ) : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-col gap-2.5">
+                <BookDemoButton
+                  location="header"
+                  className="min-h-12 border-primary text-primary hover:bg-primary/10"
+                />
+                <StartTrialButton location="header" className="min-h-12 bg-primary hover:bg-primary/90" />
+              </div>
+              <p className="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                14-day free trial · no card required
+              </p>
             </div>
-          </div>
+          </>
         ) : null}
       </nav>
     </header>
