@@ -3,17 +3,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
-import { ChevronDown, Menu, Sparkles, X } from 'lucide-react'
+import { Menu, Sparkles, X } from 'lucide-react'
 import { BookDemoButton, StartTrialButton } from '@/components/tracked-cta'
-import { primaryNav, solutionLinks } from '@/lib/navigation'
+import { primaryNav } from '@/lib/navigation'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
-  const [solutionsOpen, setSolutionsOpen] = useState(false)
 
   function close() {
     setIsOpen(false)
-    setSolutionsOpen(false)
   }
 
   return (
@@ -41,43 +39,6 @@ export default function Header() {
           </Link>
 
           <div className="hidden items-center gap-6 lg:flex">
-            <div className="relative">
-              <button
-                type="button"
-                className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                aria-expanded={solutionsOpen}
-                aria-controls="solutions-menu"
-                onClick={() => setSolutionsOpen((open) => !open)}
-                onBlur={(event) => {
-                  if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node)) {
-                    setSolutionsOpen(false)
-                  }
-                }}
-              >
-                Solutions
-                <ChevronDown className={`h-4 w-4 transition-transform ${solutionsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-              </button>
-              {solutionsOpen && (
-                <div
-                  id="solutions-menu"
-                  className="absolute left-0 top-full z-50 mt-2 w-72 rounded-xl border border-border bg-card p-2 shadow-lg"
-                >
-                  <p className="px-3 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    One platform · by use case
-                  </p>
-                  {solutionLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
-                      onClick={close}
-                    >
-                      {item.menuLabel}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
             {primaryNav.map((item) =>
               item.highlight ? (
                 <Link
@@ -140,12 +101,6 @@ export default function Header() {
             id="mobile-navigation"
             className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-var(--promo-h)-3.5rem)] space-y-1 overflow-y-auto overscroll-contain border-b border-border bg-background px-4 py-4 shadow-lg sm:max-h-[calc(100dvh-var(--promo-h)-4rem)] sm:px-6 lg:hidden"
           >
-            <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">One platform · by use case</p>
-            {solutionLinks.map((item) => (
-              <Link key={item.href} href={item.href} onClick={close} className="block min-h-11 py-2 text-[15px] font-medium text-foreground/80">
-                {item.menuLabel}
-              </Link>
-            ))}
             {primaryNav.map((item) => (
               <Link
                 key={item.href}
