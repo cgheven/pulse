@@ -3,17 +3,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
-import { ChevronDown, Menu, Sparkles, X } from 'lucide-react'
+import { Menu, Sparkles, X } from 'lucide-react'
 import { BookDemoButton, StartTrialButton } from '@/components/tracked-cta'
-import { primaryNav, solutionLinks } from '@/lib/navigation'
+import { primaryNav } from '@/lib/navigation'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
-  const [solutionsOpen, setSolutionsOpen] = useState(false)
 
   function close() {
     setIsOpen(false)
-    setSolutionsOpen(false)
   }
 
   return (
@@ -41,43 +39,6 @@ export default function Header() {
           </Link>
 
           <div className="hidden items-center gap-6 lg:flex">
-            <div className="relative">
-              <button
-                type="button"
-                className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                aria-expanded={solutionsOpen}
-                aria-controls="solutions-menu"
-                onClick={() => setSolutionsOpen((open) => !open)}
-                onBlur={(event) => {
-                  if (!event.currentTarget.parentElement?.contains(event.relatedTarget as Node)) {
-                    setSolutionsOpen(false)
-                  }
-                }}
-              >
-                Solutions
-                <ChevronDown className={`h-4 w-4 transition-transform ${solutionsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
-              </button>
-              {solutionsOpen && (
-                <div
-                  id="solutions-menu"
-                  className="absolute left-0 top-full z-50 mt-2 w-72 rounded-xl border border-border bg-card p-2 shadow-lg"
-                >
-                  <p className="px-3 pb-2 pt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    One platform · by use case
-                  </p>
-                  {solutionLinks.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:bg-muted focus-visible:outline-none"
-                      onClick={close}
-                    >
-                      {item.menuLabel}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
             {primaryNav.map((item) =>
               item.highlight ? (
                 <Link
@@ -136,36 +97,53 @@ export default function Header() {
         </div>
 
         {isOpen ? (
-          <div
-            id="mobile-navigation"
-            className="absolute inset-x-0 top-full z-50 space-y-1 border-b border-border bg-background px-4 py-4 shadow-lg sm:px-6 lg:hidden"
-          >
-            <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">One platform · by use case</p>
-            {solutionLinks.map((item) => (
-              <Link key={item.href} href={item.href} onClick={close} className="block min-h-11 py-2 text-[15px] font-medium text-foreground/80">
-                {item.menuLabel}
-              </Link>
-            ))}
-            {primaryNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={close}
-                className={item.highlight ? 'flex min-h-11 items-center gap-1.5 py-2 text-[15px] font-semibold text-primary' : 'block min-h-11 py-2 text-sm font-medium text-foreground/80'}
-              >
-                {item.highlight ? <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> : null}
-                {item.label}
-                {item.highlight ? <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">New</span> : null}
-              </Link>
-            ))}
-            <div className="flex flex-col gap-2 pt-3">
-              <BookDemoButton
-                location="header"
-                className="min-h-11 border-primary text-primary hover:bg-primary/10"
-              />
-              <StartTrialButton location="header" className="min-h-11 bg-primary hover:bg-primary/90" />
+          <>
+            <button
+              type="button"
+              aria-label="Close menu"
+              tabIndex={-1}
+              onClick={close}
+              className="absolute inset-x-0 top-full z-40 h-[100dvh] bg-foreground/60 lg:hidden"
+            />
+            <div
+              id="mobile-navigation"
+              className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-var(--promo-h)-3.5rem)] overflow-y-auto overscroll-contain rounded-b-2xl border-b border-border bg-background px-5 pb-5 pt-1 shadow-xl sm:max-h-[calc(100dvh-var(--promo-h)-4rem)] sm:px-6 lg:hidden"
+            >
+              <ul className="divide-y divide-border/60">
+                {primaryNav.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={close}
+                      className={
+                        item.highlight
+                          ? 'flex min-h-12 items-center gap-2 text-base font-semibold text-primary'
+                          : 'flex min-h-12 items-center text-base font-medium text-foreground/90 transition-colors hover:text-primary'
+                      }
+                    >
+                      {item.highlight ? <Sparkles className="h-4 w-4" aria-hidden="true" /> : null}
+                      {item.label}
+                      {item.highlight ? (
+                        <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                          New
+                        </span>
+                      ) : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-4 flex flex-col gap-2.5">
+                <BookDemoButton
+                  location="header"
+                  className="min-h-12 border-primary text-primary hover:bg-primary/10"
+                />
+                <StartTrialButton location="header" className="min-h-12 bg-primary hover:bg-primary/90" />
+              </div>
+              <p className="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                14-day free trial · no card required
+              </p>
             </div>
-          </div>
+          </>
         ) : null}
       </nav>
     </header>
