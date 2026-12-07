@@ -138,7 +138,7 @@ export default function Header() {
         {isOpen ? (
           <div
             id="mobile-navigation"
-            className="absolute inset-x-0 top-full z-50 space-y-1 border-b border-border bg-background px-4 py-4 shadow-lg sm:px-6 lg:hidden"
+            className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-var(--promo-h)-3.5rem)] space-y-1 overflow-y-auto overscroll-contain border-b border-border bg-background px-4 py-4 shadow-lg sm:max-h-[calc(100dvh-var(--promo-h)-4rem)] sm:px-6 lg:hidden"
           >
             <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">One platform · by use case</p>
             {solutionLinks.map((item) => (
