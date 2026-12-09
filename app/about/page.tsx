@@ -82,7 +82,7 @@ export default function AboutPage() {
               alt={`${FOUNDER_NAME}, founder of ${SITE_NAME}`}
               width={96}
               height={96}
-              className="h-24 w-24 shrink-0 rounded-full object-cover"
+              className="h-24 w-24 shrink-0 rounded-full object-cover object-[center_15%]"
             />
             <div className="space-y-2">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
