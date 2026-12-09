@@ -37,6 +37,53 @@ export const FACEBOOK_URL = 'https://www.facebook.com/getpulsehub'
 export const SOCIAL_LINKS = [LINKEDIN_URL, YOUTUBE_URL, FACEBOOK_URL]
 
 /**
+ * Real company and founder identity. Powers Organization + Person schema for
+ * E-E-A-T (entity verification, physical location, author attribution). Every
+ * value here must stay true to the registered business and real people.
+ */
+export const LEGAL_NAME = 'PULSEHUB (SMC-PRIVATE) LIMITED'
+export const FOUNDING_YEAR = '2026'
+export const TEAM_SIZE = 3
+export const ORG_CITY = 'Karachi'
+export const ORG_COUNTRY = 'Pakistan'
+export const ORG_COUNTRY_CODE = 'PK'
+
+/** Founder and primary content author. Byline shows "Musab"; schema carries the full name. */
+export const FOUNDER_NAME = 'Musab Khan'
+export const AUTHOR_BYLINE = 'Musab'
+export const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/musab1995'
+export const AUTHOR_IMAGE_PATH = '/team/musab-khan.jpg'
+/** Stable @id for the author/founder Person entity, anchored on the About page. */
+export const AUTHOR_ID = `${SITE_URL}${'/about'}#musab-khan`
+
+/** Topics the brand and founder demonstrably cover. Feeds Organization/Person knowsAbout. */
+export const KNOWS_ABOUT = [
+  'HMO management',
+  'Student accommodation management',
+  'Co-living management',
+  'Hostel management',
+  'PG and paying-guest management',
+  'Rent collection',
+  'Property and occupancy management',
+]
+
+/**
+ * Canonical author Person entity, referenced by @id from blog posts and defined
+ * in full on the About page. worksFor is inlined so each page's graph is self-contained.
+ */
+export const BLOG_AUTHOR = {
+  '@type': 'Person',
+  '@id': AUTHOR_ID,
+  name: FOUNDER_NAME,
+  url: AUTHOR_ID,
+  image: `${SITE_URL}${AUTHOR_IMAGE_PATH}`,
+  jobTitle: 'Founder',
+  sameAs: [FOUNDER_LINKEDIN],
+  knowsAbout: KNOWS_ABOUT,
+  worksFor: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+} as const
+
+/**
  * Paid Marketplace add-ons. Each is a separate subscription and is NOT part of the
  * lifetime deal, which covers the core platform only. Keep this in step with the
  * in-app Marketplace so the lifetime page stays honest about what is excluded.

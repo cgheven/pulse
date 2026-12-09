@@ -10,7 +10,7 @@ import { StartTrialButton } from '@/components/tracked-cta'
 import { BLOG_BASE, formatBlogDate, getBlogPost, postPath } from '@/lib/blog'
 import { routes } from '@/lib/navigation'
 import { jsonLdScript, pageMetadata } from '@/lib/seo'
-import { SITE_NAME, SITE_URL } from '@/lib/site'
+import { BLOG_AUTHOR, SITE_NAME, SITE_URL } from '@/lib/site'
 
 const post = getBlogPost('manage-multiple-hmo-properties-without-spreadsheets')!
 const url = `${SITE_URL}${postPath(post.slug)}`
@@ -81,7 +81,7 @@ const jsonLd = {
       image: [imageUrl],
       datePublished: post.datePublished,
       dateModified: post.dateModified,
-      author: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+      author: BLOG_AUTHOR,
       publisher: {
         '@type': 'Organization',
         name: SITE_NAME,
