@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Check } from 'lucide-react'
+import { Check, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { trackDemoSubmitted } from '@/lib/analytics'
 import { BOOK_DEMO_CALENDAR_URL, BOOK_DEMO_ENDPOINT, CONTACT_EMAIL } from '@/lib/site'
@@ -10,6 +10,9 @@ type Status = 'idle' | 'submitting' | 'success' | 'error'
 
 const fieldClass =
   'w-full rounded-lg border border-border bg-card px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+// Native select with the browser arrow suppressed; a custom chevron is overlaid (see below).
+const selectClass =
+  'w-full appearance-none rounded-lg border border-border bg-card py-2.5 pl-3.5 pr-10 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const labelClass = 'mb-1.5 block text-sm font-medium text-foreground/80'
 
 // Server only stores propertyType/role values matching these exact strings; anything else is dropped.
@@ -96,37 +99,43 @@ export function BookDemoForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contactName" className={labelClass}>Your name <span className="text-primary">*</span></label>
-          <input id="contactName" name="contactName" type="text" required maxLength={100} autoComplete="name" className={fieldClass} placeholder="e.g. Ahmed Khan" />
+          <input id="contactName" name="contactName" type="text" required maxLength={100} autoComplete="name" className={fieldClass} placeholder="e.g. James Smith" />
         </div>
         <div>
           <label htmlFor="businessName" className={labelClass}>Business or property name <span className="text-primary">*</span></label>
-          <input id="businessName" name="businessName" type="text" required maxLength={150} autoComplete="organization" className={fieldClass} placeholder="e.g. Al-Noor Hostel" />
+          <input id="businessName" name="businessName" type="text" required maxLength={150} autoComplete="organization" className={fieldClass} placeholder="e.g. Oakwood House" />
         </div>
         <div>
           <label htmlFor="propertyType" className={labelClass}>What are you running? <span className="text-primary">*</span></label>
-          <select id="propertyType" name="propertyType" required defaultValue="" className={fieldClass}>
-            <option value="" disabled>Select one</option>
-            {PROPERTY_TYPES.map((type) => (
-              <option key={type} value={type}>{type}</option>
-            ))}
-          </select>
+          <div className="relative">
+            <select id="propertyType" name="propertyType" required defaultValue="" className={selectClass}>
+              <option value="" disabled>Select one</option>
+              {PROPERTY_TYPES.map((type) => (
+                <option key={type} value={type}>{type}</option>
+              ))}
+            </select>
+            <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          </div>
         </div>
         <div>
           <label htmlFor="role" className={labelClass}>Your role <span className="text-primary">*</span></label>
-          <select id="role" name="role" required defaultValue="" className={fieldClass}>
-            <option value="" disabled>Select one</option>
-            {ROLES.map((role) => (
-              <option key={role} value={role}>{role}</option>
-            ))}
-          </select>
+          <div className="relative">
+            <select id="role" name="role" required defaultValue="" className={selectClass}>
+              <option value="" disabled>Select one</option>
+              {ROLES.map((role) => (
+                <option key={role} value={role}>{role}</option>
+              ))}
+            </select>
+            <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          </div>
         </div>
         <div>
           <label htmlFor="city" className={labelClass}>City or country</label>
-          <input id="city" name="city" type="text" maxLength={100} className={fieldClass} placeholder="e.g. Lahore, Pakistan" />
+          <input id="city" name="city" type="text" maxLength={100} className={fieldClass} placeholder="e.g. Manchester, UK" />
         </div>
         <div>
           <label htmlFor="phone" className={labelClass}>Phone or WhatsApp <span className="text-primary">*</span></label>
-          <input id="phone" name="phone" type="tel" required autoComplete="tel" className={fieldClass} placeholder="e.g. 0300 1234567" />
+          <input id="phone" name="phone" type="tel" required autoComplete="tel" className={fieldClass} placeholder="e.g. 07700 900123" />
         </div>
         <div>
           <label htmlFor="email" className={labelClass}>Email</label>
@@ -140,7 +149,7 @@ export function BookDemoForm() {
 
       <div>
         <label htmlFor="message" className={labelClass}>Anything you would like us to know?</label>
-        <textarea id="message" name="message" rows={4} maxLength={1000} className={fieldClass} placeholder="e.g. Managing 3 branches, around 60 rooms." />
+        <textarea id="message" name="message" rows={4} maxLength={1000} className={fieldClass} placeholder="e.g. Managing 3 HMOs, around 24 rooms." />
       </div>
 
       {/* Honeypot: hidden and off-screen, must stay empty. */}
