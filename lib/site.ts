@@ -17,6 +17,12 @@ export const TERMS_URL = `${APP_ORIGIN}/terms`
  */
 export const BOOK_DEMO_ENDPOINT = `${APP_ORIGIN}/api/book-demo`
 
+/**
+ * Google Calendar Appointment Schedule. Shown in the demo-form success state so
+ * leads self-book a slot (both parties get an automatic calendar invite).
+ */
+export const BOOK_DEMO_CALENDAR_URL = 'https://calendar.app.google/YuHA1aZFPmEarjhF9'
+
 /** Optional done-for-you data migration / setup service, offered via Upwork. */
 export const UPWORK_SETUP_URL =
   'https://www.upwork.com/services/product/admin-customer-support-i-will-set-up-your-hmo-or-accommodation-management-system-2105597103667895891'

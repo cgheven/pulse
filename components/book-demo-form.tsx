@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Check } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { trackDemoSubmitted } from '@/lib/analytics'
-import { BOOK_DEMO_ENDPOINT } from '@/lib/site'
+import { BOOK_DEMO_CALENDAR_URL, BOOK_DEMO_ENDPOINT, CONTACT_EMAIL } from '@/lib/site'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
 
@@ -12,15 +12,13 @@ const fieldClass =
   'w-full rounded-lg border border-border bg-card px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const labelClass = 'mb-1.5 block text-sm font-medium text-foreground/80'
 
+// Server only stores propertyType/role values matching these exact strings; anything else is dropped.
+const PROPERTY_TYPES = ['HMO', 'Dormitory', 'PG', 'Hostel', 'Guesthouse', 'Other'] as const
+const ROLES = ['Owner', 'Manager', 'Employee', 'Other'] as const
+
 export function BookDemoForm() {
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState<string | null>(null)
-  const [minDate, setMinDate] = useState('')
-
-  // Set the date floor on the client to avoid an SSR/CSR hydration mismatch.
-  useEffect(() => {
-    setMinDate(new Date().toISOString().slice(0, 10))
-  }, [])
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -31,14 +29,14 @@ export function BookDemoForm() {
     const payload = {
       contactName: String(data.get('contactName') ?? '').trim(),
       businessName: String(data.get('businessName') ?? '').trim(),
+      propertyType: String(data.get('propertyType') ?? '').trim(),
+      role: String(data.get('role') ?? '').trim(),
+      city: String(data.get('city') ?? '').trim(),
       phone: String(data.get('phone') ?? '').trim(),
       email: String(data.get('email') ?? '').trim(),
-      city: String(data.get('city') ?? '').trim(),
       propertyCount: String(data.get('propertyCount') ?? '').trim(),
-      preferredDate: String(data.get('preferredDate') ?? '').trim(),
-      preferredTime: String(data.get('preferredTime') ?? '').trim(),
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       message: String(data.get('message') ?? '').trim(),
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       contactRef2: String(data.get('contactRef2') ?? ''), // honeypot, must stay empty
     }
 
@@ -61,7 +59,7 @@ export function BookDemoForm() {
       setError(typeof result?.error === 'string' ? result.error : 'Something went wrong. Please try again.')
       setStatus('error')
     } catch {
-      setError('Something went wrong. Please try again, or email musab.khan@yourpulse.io.')
+      setError(`Something went wrong. Please try again, or email ${CONTACT_EMAIL}.`)
       setStatus('error')
     }
   }
@@ -74,8 +72,20 @@ export function BookDemoForm() {
         </div>
         <h2 className="font-display text-2xl font-medium tracking-tight">Thanks, your demo request is in.</h2>
         <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-muted-foreground">
-          We will be in touch to confirm a time that works for you. If you included a preferred date and time,
-          we will do our best to match it.
+          Pick a slot that suits you and we will both get a calendar invite automatically.
+        </p>
+        <div className="mt-6">
+          <Button
+            size="lg"
+            className="min-h-12 bg-primary px-6 text-base hover:bg-primary/90"
+            nativeButton={false}
+            render={<a href={BOOK_DEMO_CALENDAR_URL} target="_blank" rel="noopener noreferrer" />}
+          >
+            Book a slot on our calendar
+          </Button>
+        </div>
+        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+          Prefer we reach out? Our team will contact you shortly too.
         </p>
       </div>
     )
@@ -93,6 +103,28 @@ export function BookDemoForm() {
           <input id="businessName" name="businessName" type="text" required maxLength={150} autoComplete="organization" className={fieldClass} placeholder="e.g. Al-Noor Hostel" />
         </div>
         <div>
+          <label htmlFor="propertyType" className={labelClass}>What are you running? <span className="text-primary">*</span></label>
+          <select id="propertyType" name="propertyType" required defaultValue="" className={fieldClass}>
+            <option value="" disabled>Select one</option>
+            {PROPERTY_TYPES.map((type) => (
+              <option key={type} value={type}>{type}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="role" className={labelClass}>Your role <span className="text-primary">*</span></label>
+          <select id="role" name="role" required defaultValue="" className={fieldClass}>
+            <option value="" disabled>Select one</option>
+            {ROLES.map((role) => (
+              <option key={role} value={role}>{role}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label htmlFor="city" className={labelClass}>City or country</label>
+          <input id="city" name="city" type="text" maxLength={100} className={fieldClass} placeholder="e.g. Lahore, Pakistan" />
+        </div>
+        <div>
           <label htmlFor="phone" className={labelClass}>Phone or WhatsApp <span className="text-primary">*</span></label>
           <input id="phone" name="phone" type="tel" required autoComplete="tel" className={fieldClass} placeholder="e.g. 0300 1234567" />
         </div>
@@ -101,20 +133,8 @@ export function BookDemoForm() {
           <input id="email" name="email" type="email" maxLength={254} autoComplete="email" className={fieldClass} placeholder="you@example.com" />
         </div>
         <div>
-          <label htmlFor="city" className={labelClass}>City or country</label>
-          <input id="city" name="city" type="text" maxLength={100} className={fieldClass} placeholder="e.g. Lahore, Pakistan" />
-        </div>
-        <div>
           <label htmlFor="propertyCount" className={labelClass}>Number of properties</label>
           <input id="propertyCount" name="propertyCount" type="number" min={1} max={999} className={fieldClass} placeholder="e.g. 3" />
-        </div>
-        <div>
-          <label htmlFor="preferredDate" className={labelClass}>Preferred date</label>
-          <input id="preferredDate" name="preferredDate" type="date" min={minDate} className={fieldClass} />
-        </div>
-        <div>
-          <label htmlFor="preferredTime" className={labelClass}>Preferred time</label>
-          <input id="preferredTime" name="preferredTime" type="time" className={fieldClass} />
         </div>
       </div>
 
