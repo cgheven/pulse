@@ -28,6 +28,48 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'lodger-management-software',
+    title: 'Lodger Management Software (UK)',
+    heading: 'Lodger Management Software for Live-in Landlords',
+    description:
+      'Lodger management software for live-in landlords: track each lodger’s room, rent, deposit and bills, send reminders and keep receipts, whether you let one spare room or several.',
+    excerpt:
+      'Letting a room in your own home? Track each lodger’s rent, deposit and bills, chase late payments and keep clean receipts, without a spreadsheet or a full HMO system.',
+    category: 'UK guide',
+    primaryKeyword: 'lodger management software',
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+    readingMinutes: 6,
+    image: {
+      src: '/screenshots/residents.png',
+      width: 3024,
+      height: 1582,
+      alt: 'A PulseHub residents screen showing each lodger with their room, deposit, notice period and status',
+      label: 'PulseHub · lodger records, rent & deposits',
+    },
+  },
+  {
+    slug: 'rent-collection-software',
+    title: 'Rent Collection Software for Shared Housing',
+    heading: 'Rent Collection Software for Shared Accommodation',
+    description:
+      'Rent collection software for shared accommodation: one bill per resident, part-payments and arrears tracked per room, automatic reminders and receipts, across every property.',
+    excerpt:
+      'Collecting rent from several residents under one roof, each paying their own share in pieces? How purpose-built rent collection software keeps every balance, arrear and receipt straight.',
+    category: 'Guide',
+    primaryKeyword: 'rent collection software',
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+    readingMinutes: 7,
+    image: {
+      src: '/screenshots/payments.png',
+      width: 3024,
+      height: 1570,
+      alt: 'A PulseHub payments screen showing each resident’s rent, part-payments, arrears and receipt status',
+      label: 'PulseHub · rent, arrears & receipts per resident',
+    },
+  },
+  {
     slug: 'student-dormitory-management-software-philippines',
     title: 'Student Dormitory Management Software (PH)',
     heading: 'Student Dormitory Management Software for the Philippines',
