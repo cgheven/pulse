@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { trackDemoSubmitted } from '@/lib/analytics'
@@ -22,6 +22,15 @@ const ROLES = ['Owner', 'Manager', 'Employee', 'Other'] as const
 export function BookDemoForm() {
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState<string | null>(null)
+  const successRef = useRef<HTMLDivElement>(null)
+
+  // On success the form is replaced by the thank-you panel; the scroll position
+  // stays where the submit button was, so pull the panel into view automatically.
+  useEffect(() => {
+    if (status === 'success') {
+      successRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }, [status])
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -69,7 +78,7 @@ export function BookDemoForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-2xl border border-primary/30 bg-card p-8 text-center sm:p-10">
+      <div ref={successRef} className="scroll-mt-28 rounded-2xl border border-primary/30 bg-card p-8 text-center sm:p-10">
         <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-primary/10">
           <Check className="h-6 w-6 text-primary" aria-hidden="true" />
         </div>
