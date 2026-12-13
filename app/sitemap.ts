@@ -16,6 +16,7 @@ const highPriority = new Set<string>([
   routes.pg,
   routes.residentPortal,
   routes.whatsappReminders,
+  routes.mess,
 ])
 
 const paths = [
@@ -48,6 +49,7 @@ const paths = [
   routes.pg,
   routes.residentPortal,
   routes.whatsappReminders,
+  routes.mess,
   routes.cookies,
 ]
 
