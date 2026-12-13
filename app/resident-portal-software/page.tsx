@@ -79,6 +79,17 @@ export default function ResidentPortalPage() {
             'The resident portal is part of the PulseHub platform. Start a 14-day free trial with no card required, or book a demo and we will walk you through it with your own operation in mind.',
         },
       ]}
+      demo={{
+        videoId: 'oh9SI6RSbUQ',
+        videoTitle: 'PulseHub resident portal demo',
+        heading: 'See the resident portal in action',
+        subtitle:
+          'A short walkthrough of what a resident sees when they log in: invoices, complaints, notice, leaves, the WiFi password and the mess menu.',
+        name: 'How to use your PulseHub resident portal: student and tenant guide',
+        description:
+          'A walkthrough of the PulseHub resident portal, where a resident logs in to view their invoices, file complaints, give notice, log leaves, and find the WiFi password and mess menu.',
+        uploadDate: '2026-12-05',
+      }}
       ctaHeading="Give your residents a portal, and give your team fewer repeat questions."
       ctaText="Start a free trial, or book a demonstration to see the resident portal with your own operation in mind."
       relatedGuide={{

@@ -28,6 +28,7 @@ export function SolutionPage({
   ctaText,
   relatedGuide,
   sections,
+  demo,
 }: {
   path: string
   title: string
@@ -47,6 +48,21 @@ export function SolutionPage({
   relatedGuide?: { href: string; label: string }
   /** Optional extra content rendered between the outcomes and the FAQ. */
   sections?: ReactNode
+  /**
+   * Optional feature-specific demo video. When set, the shared DemoSection
+   * shows this video (instead of the general product demo) and a VideoObject
+   * is added to the page schema.
+   */
+  demo?: {
+    videoId: string
+    videoTitle: string
+    heading?: string
+    subtitle?: string
+    /** VideoObject schema fields. */
+    name: string
+    description: string
+    uploadDate: string
+  }
 }) {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -82,6 +98,20 @@ export function SolutionPage({
           acceptedAnswer: { '@type': 'Answer', text: item.answer },
         })),
       },
+      ...(demo
+        ? [
+            {
+              '@type': 'VideoObject',
+              name: demo.name,
+              description: demo.description,
+              thumbnailUrl: [`https://i.ytimg.com/vi/${demo.videoId}/hqdefault.jpg`],
+              uploadDate: demo.uploadDate,
+              contentUrl: `https://www.youtube.com/watch?v=${demo.videoId}`,
+              embedUrl: `https://www.youtube.com/embed/${demo.videoId}`,
+              publisher: { '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
+            },
+          ]
+        : []),
     ],
   }
 
@@ -99,7 +129,16 @@ export function SolutionPage({
         secondaryCta="watch"
       />
 
-      <DemoSection />
+      {demo ? (
+        <DemoSection
+          heading={demo.heading ?? 'See PulseHub in Action'}
+          subtitle={demo.subtitle ?? undefined}
+          videoId={demo.videoId}
+          videoTitle={demo.videoTitle}
+        />
+      ) : (
+        <DemoSection />
+      )}
 
       <section className="px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="mx-auto max-w-3xl border-l-2 border-primary pl-6 sm:pl-8">
