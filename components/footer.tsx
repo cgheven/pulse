@@ -25,7 +25,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-border bg-muted/50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-7 lg:gap-x-6 lg:gap-y-10 lg:py-16">
+        <div className="grid grid-cols-2 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-8 lg:gap-x-6 lg:gap-y-10 lg:py-16">
           <div className="col-span-2">
             <Link href="/" className="mb-3 flex items-center gap-3">
               <Image src="/logo.png" alt="" width={44} height={44} className="h-10 w-10 rounded-xl sm:h-11 sm:w-11" />
@@ -59,13 +59,20 @@ export default function Footer() {
             <p className="mb-3 text-sm font-semibold">Product</p>
             <ul className="space-y-1 text-[15px] text-muted-foreground">
               <li><Link href={routes.features} className="inline-flex min-h-10 items-center hover:text-primary">Features</Link></li>
+              <li><Link href={routes.pricing} className="inline-flex min-h-10 items-center hover:text-primary">Pricing</Link></li>
+              <li><Link href={routes.bookDemo} className="inline-flex min-h-10 items-center hover:text-primary">Book a Demo</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="mb-3 text-sm font-semibold">Capabilities</p>
+            <ul className="space-y-1 text-[15px] text-muted-foreground">
               <li><Link href={routes.askPulse} className="inline-flex min-h-10 items-center hover:text-primary">Ask Pulse AI</Link></li>
               <li><Link href={routes.residentPortal} className="inline-flex min-h-10 items-center hover:text-primary">Resident Portal</Link></li>
               <li><Link href={routes.whatsappReminders} className="inline-flex min-h-10 items-center hover:text-primary">WhatsApp Reminders</Link></li>
               <li><Link href={routes.mess} className="inline-flex min-h-10 items-center hover:text-primary">Mess Management</Link></li>
-              <li><Link href={routes.accounts} className="inline-flex min-h-10 items-center hover:text-primary">Accounts and Cash Book</Link></li>
-              <li><Link href={routes.attendance} className="inline-flex min-h-10 items-center hover:text-primary">Biometric Attendance</Link></li>
-              <li><Link href={routes.pricing} className="inline-flex min-h-10 items-center hover:text-primary">Pricing</Link></li>
+              <li><Link href={routes.accounts} className="inline-flex min-h-10 items-center hover:text-primary">Cash Book</Link></li>
+              <li><Link href={routes.attendance} className="inline-flex min-h-10 items-center hover:text-primary">Attendance</Link></li>
             </ul>
           </div>
 

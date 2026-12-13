@@ -1,4 +1,4 @@
-import { BarChart3, BedDouble, Bell, Building2, CreditCard, FileText, Landmark, LayoutGrid, Receipt, Shield, Smartphone, Users, Wrench } from 'lucide-react'
+import { Banknote, BarChart3, BedDouble, Bell, Building2, CreditCard, EyeOff, FileText, Landmark, LayoutGrid, Receipt, ScrollText, Shield, Smartphone, Users, Wallet, Wrench, Zap } from 'lucide-react'
 
 /**
  * Capability groups used by the /features page. The homepage no longer renders a
@@ -81,9 +81,32 @@ export const featureGroups = [
         description: 'Complaints and maintenance requests, with progress and history.',
       },
       {
+        icon: Zap,
+        title: 'Utility Metering and Bill Allocation',
+        description: 'Record per-room electricity readings, split charges between residents by their join dates, and allocate recurring bills like water, gas and broadband.',
+      },
+    ],
+  },
+  {
+    id: 'money',
+    heading: 'Accounts, Expenses and Staff Pay',
+    subtitle: 'The money side of the operation, kept next to the rent you collect.',
+    columns: 'three' as const,
+    items: [
+      {
+        icon: Wallet,
+        title: 'Accounts and Cash Book',
+        description: 'Bank, cash and wallet accounts with running balances, transfers between them and a ledger per account.',
+      },
+      {
         icon: Receipt,
-        title: 'Utility and Bill Allocation',
-        description: 'Shared utility and other bills across rooms or residents.',
+        title: 'Expenses and Receipts',
+        description: 'Expenses recorded by category with receipts, shown against income on your reports.',
+      },
+      {
+        icon: Banknote,
+        title: 'Staff and Salary',
+        description: 'Staff records with salaries and salary advances, where an advance is paid now and recovered from later pay.',
       },
     ],
   },
@@ -91,7 +114,7 @@ export const featureGroups = [
     id: 'portfolio',
     heading: 'Reporting and Multiple Properties',
     subtitle: 'The dashboard shows the selected property. Switch site from the header, or compare sites in All Properties.',
-    columns: 'three' as const,
+    columns: 'two' as const,
     items: [
       {
         icon: BarChart3,
@@ -103,10 +126,28 @@ export const featureGroups = [
         title: 'Property Switcher and All Properties',
         description: 'Switch the selected site, or compare occupancy, collections, costs and profit. Plans allow 1, 3 or 10 properties.',
       },
+    ],
+  },
+  {
+    id: 'security',
+    heading: 'Security, Access and Control',
+    subtitle: 'Who can reach what, and a record of what changed.',
+    columns: 'three' as const,
+    items: [
       {
         icon: Shield,
-        title: 'Team Access',
-        description: 'Role-based access for property managers.',
+        title: 'Role-Based Team Access',
+        description: 'Managers and partners get access scoped to the right property, checked on the server for every action.',
+      },
+      {
+        icon: ScrollText,
+        title: 'Audit Trail',
+        description: 'A record of changes across the account, part of the platform data-protection and data-rights tools.',
+      },
+      {
+        icon: EyeOff,
+        title: 'Private Mode',
+        description: 'Hide every amount on screen with one tap, for when you are not the only one looking.',
       },
     ],
   },
