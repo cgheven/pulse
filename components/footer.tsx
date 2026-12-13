@@ -59,6 +59,8 @@ export default function Footer() {
             <p className="mb-3 text-sm font-semibold">Product</p>
             <ul className="space-y-1 text-[15px] text-muted-foreground">
               <li><Link href={routes.features} className="inline-flex min-h-10 items-center hover:text-primary">Features</Link></li>
+              <li><Link href={routes.askPulse} className="inline-flex min-h-10 items-center hover:text-primary">Ask Pulse AI</Link></li>
+              <li><Link href={routes.residentPortal} className="inline-flex min-h-10 items-center hover:text-primary">Resident Portal</Link></li>
               <li><Link href={routes.pricing} className="inline-flex min-h-10 items-center hover:text-primary">Pricing</Link></li>
             </ul>
           </div>

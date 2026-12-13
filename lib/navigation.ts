@@ -2,6 +2,7 @@ export const routes = {
   home: '/',
   features: '/features',
   askPulse: '/ask-pulse',
+  residentPortal: '/resident-portal-software',
   pricing: '/pricing',
   lifetime: '/lifetime',
   about: '/about',

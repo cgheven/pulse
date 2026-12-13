@@ -14,6 +14,7 @@ const highPriority = new Set<string>([
   routes.sharedHousing,
   routes.hostel,
   routes.pg,
+  routes.residentPortal,
 ])
 
 const paths = [
@@ -44,6 +45,7 @@ const paths = [
   routes.coliving,
   routes.hostel,
   routes.pg,
+  routes.residentPortal,
   routes.cookies,
 ]
 

@@ -177,8 +177,8 @@ export default function ResidentPortalDormitoryPhPost() {
 
           <H2 id="every-resident-login">Every resident gets a login</H2>
           <P>
-            In <A href={routes.philippines}>PulseHub</A>, the resident portal is account-based, and the account is created
-            for you. The moment you add a resident to the system, PulseHub issues their own login credentials
+            In <A href={routes.philippines}>PulseHub</A>, the <A href={routes.residentPortal}>resident portal</A> is
+            account-based, and the account is created for you. The moment you add a resident to the system, PulseHub issues their own login credentials
             automatically. There is no separate invitation to send, no per-person setup, and nothing extra for your staff to
             switch on. Add the resident, and they can sign in that day.
           </P>
