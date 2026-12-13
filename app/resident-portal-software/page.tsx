@@ -4,9 +4,9 @@ import { routes } from '@/lib/navigation'
 import { CalendarDays, KeyRound, MessagesSquare, Receipt, Wifi } from 'lucide-react'
 
 export const metadata = pageMetadata({
-  title: 'Resident Portal Software',
+  title: 'Resident Portal Software for Shared Housing',
   description:
-    'Give every resident their own login to view invoices, file complaints, give notice, log leaves, and see the WiFi password and mess menu, all in one self-service portal.',
+    'Give every resident a login to view invoices, file complaints, give notice, log leaves and see the WiFi password and mess menu, in one self-service portal.',
   path: routes.residentPortal,
 })
 
