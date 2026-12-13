@@ -5,6 +5,7 @@ export const routes = {
   residentPortal: '/resident-portal-software',
   whatsappReminders: '/whatsapp-rent-reminders',
   mess: '/mess-management-software',
+  accounts: '/accounts-cash-book-software',
   pricing: '/pricing',
   lifetime: '/lifetime',
   about: '/about',
