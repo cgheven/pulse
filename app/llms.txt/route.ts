@@ -22,6 +22,7 @@ const primaryPages = [
   link('Platform', routes.features, 'The full product: rooms, residents, rent, payments, occupancy, maintenance, utilities and multi-property management.'),
   link('Resident portal', routes.residentPortal, 'A self-service login for each resident: view invoices, file complaints, give notice, log leaves, and see the WiFi password and mess menu.'),
   link('WhatsApp rent reminders', routes.whatsappReminders, 'Optional Marketplace add-on that sends residents automatic rent reminders on WhatsApp before and after rent is due. Records payments, not a gateway.'),
+  link('Mess management', routes.mess, 'Run the mess from one platform: weekly menu, meal packages, meal billing on the monthly invoice, and kitchen cost per person per meal.'),
   link('Pricing', routes.pricing, 'GBP plans with a 14-day free trial and no card required. Annual billing saves two months.'),
   link('Book a demo', routes.bookDemo, 'Request a guided walkthrough of rooms, residents, rent and daily operations.'),
   link('About', routes.about, 'What PulseHub is and the team behind it.'),

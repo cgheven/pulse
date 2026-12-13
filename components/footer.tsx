@@ -62,6 +62,7 @@ export default function Footer() {
               <li><Link href={routes.askPulse} className="inline-flex min-h-10 items-center hover:text-primary">Ask Pulse AI</Link></li>
               <li><Link href={routes.residentPortal} className="inline-flex min-h-10 items-center hover:text-primary">Resident Portal</Link></li>
               <li><Link href={routes.whatsappReminders} className="inline-flex min-h-10 items-center hover:text-primary">WhatsApp Reminders</Link></li>
+              <li><Link href={routes.mess} className="inline-flex min-h-10 items-center hover:text-primary">Mess Management</Link></li>
               <li><Link href={routes.pricing} className="inline-flex min-h-10 items-center hover:text-primary">Pricing</Link></li>
             </ul>
           </div>
