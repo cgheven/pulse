@@ -24,6 +24,7 @@ const primaryPages = [
   link('WhatsApp rent reminders', routes.whatsappReminders, 'Optional Marketplace add-on that sends residents automatic rent reminders on WhatsApp before and after rent is due. Records payments, not a gateway.'),
   link('Mess management', routes.mess, 'Run the mess from one platform: weekly menu, meal packages, meal billing on the monthly invoice, and kitchen cost per person per meal.'),
   link('Accounts and cash book', routes.accounts, 'A cash book for your properties: bank, cash and wallet accounts with running balances, transfers between them, a ledger per account, and profit across sites.'),
+  link('Biometric attendance', routes.attendance, 'Optional Marketplace add-on: log resident check-ins by fingerprint or face at a biometric terminal, with optional late-return alerts to an emergency contact.'),
   link('Pricing', routes.pricing, 'GBP plans with a 14-day free trial and no card required. Annual billing saves two months.'),
   link('Book a demo', routes.bookDemo, 'Request a guided walkthrough of rooms, residents, rent and daily operations.'),
   link('About', routes.about, 'What PulseHub is and the team behind it.'),
