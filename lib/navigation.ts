@@ -3,6 +3,7 @@ export const routes = {
   features: '/features',
   askPulse: '/ask-pulse',
   residentPortal: '/resident-portal-software',
+  whatsappReminders: '/whatsapp-rent-reminders',
   pricing: '/pricing',
   lifetime: '/lifetime',
   about: '/about',
