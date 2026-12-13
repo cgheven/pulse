@@ -6,6 +6,7 @@ export const routes = {
   whatsappReminders: '/whatsapp-rent-reminders',
   mess: '/mess-management-software',
   accounts: '/accounts-cash-book-software',
+  attendance: '/biometric-attendance-software',
   pricing: '/pricing',
   lifetime: '/lifetime',
   about: '/about',
