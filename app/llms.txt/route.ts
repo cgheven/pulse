@@ -20,6 +20,7 @@ const externalLink = (label: string, url: string, description: string) =>
 // from the post registry so new articles appear automatically.
 const primaryPages = [
   link('Platform', routes.features, 'The full product: rooms, residents, rent, payments, occupancy, maintenance, utilities and multi-property management.'),
+  link('Resident portal', routes.residentPortal, 'A self-service login for each resident: view invoices, file complaints, give notice, log leaves, and see the WiFi password and mess menu.'),
   link('Pricing', routes.pricing, 'GBP plans with a 14-day free trial and no card required. Annual billing saves two months.'),
   link('Book a demo', routes.bookDemo, 'Request a guided walkthrough of rooms, residents, rent and daily operations.'),
   link('About', routes.about, 'What PulseHub is and the team behind it.'),

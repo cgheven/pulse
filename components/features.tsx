@@ -1,4 +1,4 @@
-import { BarChart3, BedDouble, Bell, Building2, CreditCard, FileText, Landmark, LayoutGrid, Receipt, Shield, Users, Wrench } from 'lucide-react'
+import { BarChart3, BedDouble, Bell, Building2, CreditCard, FileText, Landmark, LayoutGrid, Receipt, Shield, Smartphone, Users, Wrench } from 'lucide-react'
 
 /**
  * Capability groups used by the /features page. The homepage no longer renders a
@@ -27,7 +27,7 @@ export const featureGroups = [
     id: 'residents',
     heading: 'Resident Records and Member History',
     subtitle: 'Each person’s profile, documents and history, separate from property rent collection.',
-    columns: 'two' as const,
+    columns: 'three' as const,
     items: [
       {
         icon: Users,
@@ -38,6 +38,11 @@ export const featureGroups = [
         icon: FileText,
         title: 'Documents and Tenancy Details',
         description: 'Tenancy information stored with the resident record.',
+      },
+      {
+        icon: Smartphone,
+        title: 'Resident Portal',
+        description: 'Each resident gets a login to view invoices, file complaints, give notice, and see the WiFi password and mess menu.',
       },
     ],
   },
