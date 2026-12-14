@@ -4,7 +4,7 @@ import { routes } from '@/lib/navigation'
 import { BellRing, Clock, Home, UserPlus } from 'lucide-react'
 
 export const metadata = pageMetadata({
-  title: 'AI Receptionist for Hostels and Student Housing',
+  title: 'AI Receptionist for Hostels, HMOs and Hotels',
   description:
     'A 24/7 WhatsApp AI receptionist that answers prospect enquiries with live availability and pricing, captures and qualifies leads, and hands off to your team.',
   path: routes.aiReceptionist,
@@ -14,10 +14,10 @@ export default function AiReceptionistPage() {
   return (
     <SolutionPage
       path={routes.aiReceptionist}
-      title="AI Receptionist for Hostels and Student Housing"
+      title="AI Receptionist for Hostels, HMOs and Hotels"
       eyebrow="AI Receptionist"
       heading="A 24/7 AI Receptionist That Answers Every Enquiry"
-      text="When a prospect messages about a room, the AI receptionist replies on WhatsApp day or night with your live availability and real prices, captures them as a lead, and tells them when a bed frees up. It is an optional add-on to your PulseHub plan."
+      text="When a prospect messages about a room, the AI receptionist replies on WhatsApp day or night with your live availability and real prices, captures them as a lead, and tells them when a bed frees up. Built for hostels, PGs, HMOs, guesthouses and hotels, it is an optional add-on to your PulseHub plan."
       problemHeading="Enquiries arrive at all hours, then go cold"
       problem="A prospect messages at eleven at night asking whether you have a bed and what it costs. If no one replies until the morning, they have usually messaged the next place already. A receptionist that answers instantly, around the clock, from your live data turns those enquiries into leads instead of losing them."
       outcomesHeading="Every enquiry answered, captured and followed up"
@@ -52,6 +52,11 @@ export default function AiReceptionistPage() {
           question: 'Is the AI receptionist included in my plan?',
           answer:
             'No. The AI receptionist is an optional add-on from the PulseHub Marketplace, billed separately from the core plan. You can see current plans on the pricing page.',
+        },
+        {
+          question: 'Which kinds of property is the AI receptionist for?',
+          answer:
+            'It is built for accommodation operators of several kinds: hostels, PGs, HMOs, guesthouses and hotels. Wherever prospects message to ask about a room or bed, the receptionist can answer, capture the lead and hand off to your team.',
         },
         {
           question: 'How is this different from Ask Pulse?',
