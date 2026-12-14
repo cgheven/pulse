@@ -20,6 +20,7 @@ const externalLink = (label: string, url: string, description: string) =>
 // from the post registry so new articles appear automatically.
 const primaryPages = [
   link('Platform', routes.features, 'The full product: rooms, residents, rent, payments, occupancy, maintenance, utilities and multi-property management.'),
+  link('AI receptionist', routes.aiReceptionist, 'Optional Marketplace add-on: a 24/7 WhatsApp AI that answers prospect enquiries with live availability and pricing, captures and qualifies leads, and hands off to your team.'),
   link('Resident portal', routes.residentPortal, 'A self-service login for each resident: view invoices, file complaints, give notice, log leaves, and see the WiFi password and mess menu.'),
   link('WhatsApp rent reminders', routes.whatsappReminders, 'Optional Marketplace add-on that sends residents automatic rent reminders on WhatsApp before and after rent is due. Records payments, not a gateway.'),
   link('Mess management', routes.mess, 'Run the mess from one platform: weekly menu, meal packages, meal billing on the monthly invoice, and kitchen cost per person per meal.'),
