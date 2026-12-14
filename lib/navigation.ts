@@ -2,6 +2,7 @@ export const routes = {
   home: '/',
   features: '/features',
   askPulse: '/ask-pulse',
+  aiReceptionist: '/ai-receptionist',
   residentPortal: '/resident-portal-software',
   whatsappReminders: '/whatsapp-rent-reminders',
   mess: '/mess-management-software',
