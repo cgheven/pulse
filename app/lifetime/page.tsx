@@ -38,7 +38,7 @@ const faqs = [
   {
     question: 'Are the Marketplace add-ons included in the lifetime deal?',
     answer:
-      'No. The Marketplace add-ons are Ask Pulse, WhatsApp Reminders, Custom Email Domain, Late Return Alerts and Attendance Terminals. Each has its own running costs and stays a separate paid subscription. The lifetime deal covers the core platform; you can add any of these whenever you want them.',
+      'No. The Marketplace add-ons are the AI Receptionist, Ask Pulse, WhatsApp Reminders, Custom Email Domain, Late Return Alerts and Attendance Terminals. Each has its own running costs and stays a separate paid subscription. The lifetime deal covers the core platform; you can add any of these whenever you want them.',
   },
   {
     question: 'Will I ever pay anything else?',
@@ -207,9 +207,10 @@ export default async function LifetimePage() {
           <H2 className="mt-14">What you are and are not getting</H2>
           <P>
             You get your plan, at its property tier, with every future update to the core platform and support, for the
-            life of the product. What you are not getting is unlimited everything forever: the Marketplace add-ons (Ask
-            Pulse, WhatsApp Reminders, Custom Email Domain, Late Return Alerts and Attendance Terminals) each run on real
-            costs and stay separate paid subscriptions, and the deal is tied to your plan&rsquo;s property allowance. No
+            life of the product. What you are not getting is unlimited everything forever: the Marketplace add-ons (the AI
+            Receptionist, Ask Pulse, WhatsApp Reminders, Custom Email Domain, Late Return Alerts and Attendance
+            Terminals) each run on real costs and stay separate paid subscriptions, and the deal is tied to your
+            plan&rsquo;s property allowance. No
             hidden renewal, no asterisks beyond those.
           </P>
           <P>

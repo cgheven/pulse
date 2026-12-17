@@ -19,6 +19,7 @@ export const metadata = pageMetadata({
 const content: DollarMarketContent = {
   country: 'UAE',
   path: PATH,
+  regionCode: 'ae',
   eyebrow: 'Co-living & bedspace · UAE',
   heading: 'Co-Living and Bedspace Management Software for the UAE',
   heroText:

@@ -56,7 +56,7 @@ const faqs = [
   {
     question: 'Can it manage multiple hostels or branches?',
     answer:
-      'Yes. The point of good software is to run every hostel from one login, switch between them quickly, and compare them on occupancy and collections. PulseHub does this with a site switcher and an all-sites view, and its plans cover 1, 3 or 10 properties.',
+      'Yes. The point of good software is to run every hostel from one login, switch between them quickly, and compare them on occupancy and collections. PulseHub does this with a site switcher and an all-sites view, and its plans cover 1, 3 or 5 properties.',
   },
   {
     question: 'Does hostel management software handle meals and utility bills?',
@@ -71,7 +71,7 @@ const faqs = [
   {
     question: 'How much does hostel management software cost?',
     answer:
-      'It usually scales with the number of hostels or beds. PulseHub is priced per property, with plans for 1, 3 or 10 and a 14-day free trial that needs no card. The pricing page shows current figures for your region.',
+      'It usually scales with the number of hostels or beds. PulseHub is priced per property, with plans for 1, 3 or 5 and a 14-day free trial that needs no card. The pricing page shows current figures for your region.',
   },
 ]
 
@@ -491,7 +491,7 @@ export default function HostelManagementSoftwarePost() {
             <li><strong>Pricing that fits your size,</strong> with a trial so you can test it on your own beds first.</li>
           </UL>
           <P>
-            PulseHub charges by the number of properties, with plans for 1, 3 or 10 and a 14-day free trial that
+            PulseHub charges by the number of properties, with plans for 1, 3 or 5 and a 14-day free trial that
             needs no card. Compare them on the <A href={routes.pricing}>pricing page</A>, or{' '}
             <A href={routes.contact}>talk to the team</A> if you run a larger group of hostels.
           </P>

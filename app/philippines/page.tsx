@@ -63,7 +63,7 @@ const faqs = [
   {
     question: 'Is pricing shown in USD?',
     answer:
-      'Yes. Philippines plans are billed in USD: Basic (1 branch), Standard (up to 3) and Business (up to 10), with a 14-day free trial and no card required.',
+      'Yes. Philippines plans are billed in USD: Basic (1 branch), Standard (up to 3) and Business (up to 5), with a 14-day free trial and no card required.',
   },
   {
     question: 'Can I manage multiple branches across the Philippines?',
@@ -291,7 +291,7 @@ export default function PhilippinesPage() {
 
       <PricingGrid
         heading="Philippines pricing"
-        subtitle="Billed in USD. Every plan includes the full PulseHub platform, for 1, 3 or 10 branches."
+        subtitle="Billed in USD. Every plan includes the full PulseHub platform, for 1, 3 or 5 branches."
         initialRegionCode="ph"
         showSelector={false}
         unitLabel={{ singular: 'branch', plural: 'branches' }}

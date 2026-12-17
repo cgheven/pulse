@@ -8,6 +8,7 @@ import { FaqList } from '@/components/faq-list'
 import { ProductScreenshot } from '@/components/feature-showcase'
 import { PageHero } from '@/components/page-hero'
 import PricingGrid from '@/components/pricing-grid'
+import { getRegion, type RegionCode } from '@/lib/pricing'
 import { PublicWebsiteSection } from '@/components/public-website-section'
 import { routes } from '@/lib/navigation'
 import { usScreenshots } from '@/lib/screenshots'
@@ -42,6 +43,8 @@ export type DollarMarketContent = {
   ctaText: string
   /** Market screenshot set; defaults to the US dollar set. */
   screenshots?: MarketScreenshots
+  /** Pricing region to show in the grid. Defaults to the generic USD ('default') schedule. */
+  regionCode?: RegionCode
 }
 
 /** Builds the WebPage + Breadcrumb + FAQ JSON-LD graph for a dollar-market page. */
@@ -92,6 +95,7 @@ function A({ href, children }: { href: string; children: ReactNode }) {
 export function DollarMarketPage({ content }: { content: DollarMarketContent }) {
   const { country } = content
   const screenshots = content.screenshots ?? usScreenshots
+  const billingCurrency = getRegion(content.regionCode ?? 'default').currency
   return (
     <>
       <PageHero
@@ -265,8 +269,8 @@ export function DollarMarketPage({ content }: { content: DollarMarketContent }) 
 
       <PricingGrid
         heading={content.pricingHeading}
-        subtitle="Billed in USD. Every plan includes the full PulseHub platform, for 1, 3 or 10 properties. 14-day free trial, no card required."
-        initialRegionCode="default"
+        subtitle={`Billed in ${billingCurrency}. Every plan includes the full PulseHub platform, for 1, 3 or 5 properties. 14-day free trial, no card required.`}
+        initialRegionCode={content.regionCode ?? 'default'}
         showSelector={false}
         unitLabel={{ singular: 'property', plural: 'properties' }}
       />

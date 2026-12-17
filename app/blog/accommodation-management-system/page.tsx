@@ -61,7 +61,7 @@ const faqs = [
   {
     question: 'Can accommodation management software manage multiple properties?',
     answer:
-      'Yes. A capable system runs every property or branch from one account, with an easy way to switch between them and a portfolio view that compares them. PulseHub includes a property switcher and an all-properties view, and its plans cover 1, 3 or 10 properties.',
+      'Yes. A capable system runs every property or branch from one account, with an easy way to switch between them and a portfolio view that compares them. PulseHub includes a property switcher and an all-properties view, and its plans cover 1, 3 or 5 properties.',
   },
   {
     question: 'Does accommodation management software work in different countries?',
@@ -71,7 +71,7 @@ const faqs = [
   {
     question: 'How much does accommodation management software cost?',
     answer:
-      'Pricing varies by provider and usually scales with the number of properties or rooms. PulseHub is priced by the number of properties, with plans for 1, 3 or 10, and a 14-day free trial with no card required. See the pricing page for current figures in your region.',
+      'Pricing varies by provider and usually scales with the number of properties or rooms. PulseHub is priced by the number of properties, with plans for 1, 3 or 5, and a 14-day free trial with no card required. See the pricing page for current figures in your region.',
   },
 ]
 
@@ -342,7 +342,7 @@ export default function AccommodationManagementSystemPost() {
             </li>
             <li>
               <strong>Small and mid-sized portfolios</strong> that have outgrown a spreadsheet but do not need
-              heavyweight enterprise software. A typical fit is a portfolio of 1 to 10 properties.
+              heavyweight enterprise software. A typical fit is a portfolio of 1 to 5 properties.
             </li>
           </UL>
 

@@ -50,7 +50,7 @@ const faqs = [
   {
     question: 'Can HMO software manage multiple properties?',
     answer:
-      'Yes. A capable system runs every property from one account, with an easy way to switch between them and compare them. PulseHub includes a property switcher and an All Properties view, and its plans cover 1, 3 or 10 properties.',
+      'Yes. A capable system runs every property from one account, with an easy way to switch between them and compare them. PulseHub includes a property switcher and an All Properties view, and its plans cover 1, 3 or 5 properties.',
   },
   {
     question: 'Can HMO software track rooms and tenants?',
@@ -60,7 +60,7 @@ const faqs = [
   {
     question: 'How much does HMO management software cost?',
     answer:
-      'Pricing varies by provider and usually scales with the number of properties or rooms. PulseHub publishes GBP plans for 1, 3 or 10 properties with a 14-day free trial and no card required; see the pricing page for current figures.',
+      'Pricing varies by provider and usually scales with the number of properties or rooms. PulseHub publishes GBP plans for 1, 3 or 5 properties with a 14-day free trial and no card required; see the pricing page for current figures.',
   },
   {
     question: 'Is HMO software suitable for small landlords?',
@@ -495,7 +495,7 @@ export default function HmoBlogPost() {
             </li>
           </UL>
           <P>
-            PulseHub is priced by the number of properties, with plans for 1, 3 or 10. There’s a 14-day free
+            PulseHub is priced by the number of properties, with plans for 1, 3 or 5. There’s a 14-day free
             trial with no card, so you can test it against your own rooms and rents before deciding. You can
             compare plans on the <A href={routes.pricing}>pricing page</A>, or{' '}
             <A href={routes.contact}>contact the team</A> if you run a larger portfolio.

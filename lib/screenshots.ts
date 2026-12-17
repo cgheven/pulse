@@ -5,6 +5,18 @@ export const screenshots = {
     height: 1612,
     alt: 'PulseHub accommodation management dashboard showing rent collection and business performance',
   },
+  aiReceptionistChat: {
+    src: '/screenshots/ai-receptionist-guest.png',
+    width: 736,
+    height: 1200,
+    alt: 'WhatsApp chat where the PulseHub AI Receptionist for Maple House Guesthouse answers a guest about room availability and nightly rates and sends a booking link',
+  },
+  aiPropertyAssistantChat: {
+    src: '/screenshots/ai-property-assistant.png',
+    width: 744,
+    height: 1200,
+    alt: 'WhatsApp chat where the PulseHub AI Property Assistant lists today\u2019s guest checkouts and sends checkout reminders to the front desk',
+  },
   payments: {
     src: '/screenshots/payments.png',
     width: 3024,

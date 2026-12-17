@@ -119,7 +119,7 @@ export default function LifetimeGrid({ allClaimed = false }: { allClaimed?: bool
         <div className="mx-auto mt-8 max-w-3xl sm:mt-10">
           <h3 className="text-center text-base font-semibold sm:text-lg">Every lifetime plan includes</h3>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {[...corePlanFeatures, ...lifetimeExtras].map((feature) => (
+            {[...corePlanFeatures.filter((feature) => !feature.startsWith('AI Receptionist')), ...lifetimeExtras].map((feature) => (
               <li key={feature} className="flex items-start gap-2.5 text-base text-foreground/80">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                 {feature}

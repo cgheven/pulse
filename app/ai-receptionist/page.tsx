@@ -17,7 +17,7 @@ export default function AiReceptionistPage() {
       title="AI Receptionist for Hostels, HMOs and Hotels"
       eyebrow="AI Receptionist"
       heading="A 24/7 AI Receptionist That Answers Every Enquiry"
-      text="When a prospect messages about a room, the AI receptionist replies on WhatsApp day or night with your live availability and real prices, captures them as a lead, and tells them when a bed frees up. Built for hostels, PGs, HMOs, guesthouses and hotels, it is an optional add-on to your PulseHub plan."
+      text="When a prospect messages about a room, the AI receptionist replies on WhatsApp day or night with your live availability and real prices, captures them as a lead, and tells them when a bed frees up. Built for hostels, PGs, HMOs, guesthouses and hotels, it comes two ways: as its own plan if answering leads is all you need, or built into every Full PMS plan at no extra cost."
       problemHeading="Enquiries arrive at all hours, then go cold"
       problem="A prospect messages at eleven at night asking whether you have a bed and what it costs. If no one replies until the morning, they have usually messaged the next place already. A receptionist that answers instantly, around the clock, from your live data turns those enquiries into leads instead of losing them."
       outcomesHeading="Every enquiry answered, captured and followed up"
@@ -51,7 +51,7 @@ export default function AiReceptionistPage() {
         {
           question: 'Is the AI receptionist included in my plan?',
           answer:
-            'No. The AI receptionist is an optional add-on from the PulseHub Marketplace, billed separately from the core plan. You can see current plans on the pricing page.',
+            'It depends on the plan. The AI receptionist is available on its own as a dedicated plan if answering WhatsApp leads is all you need, and it is also built into every Full PMS plan at no extra cost. You can see both on the pricing page.',
         },
         {
           question: 'Which kinds of property is the AI receptionist for?',
@@ -81,11 +81,11 @@ export default function AiReceptionistPage() {
         {
           question: 'How do I start using it?',
           answer:
-            'Start a 14-day free trial of PulseHub with no card required, then add the AI receptionist from the in-app Marketplace. You can also book a demo to see it first.',
+            'Start a 14-day free trial of PulseHub with no card required. Choose the AI Receptionist plan if you only want the WhatsApp receptionist, or any Full PMS plan to get it built in alongside the full platform. You can also book a demo to see it first.',
         },
       ]}
       ctaHeading="Answer every enquiry, day or night, and turn it into a lead."
-      ctaText="Start a free trial of PulseHub, then add the AI receptionist from the Marketplace, or book a demonstration first."
+      ctaText="Start a free trial of PulseHub on the AI Receptionist plan, or choose a Full PMS plan that includes it. You can also book a demonstration first."
       relatedGuide={{
         href: routes.askPulse,
         label: 'Ask Pulse: the WhatsApp assistant for owners and managers',

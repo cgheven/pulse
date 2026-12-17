@@ -64,7 +64,7 @@ export default function ColivingPage() {
         {
           question: 'Can I manage multiple properties?',
           answer:
-            'Yes. Each plan has a published property allowance: 1, 3 or 10 properties. If your portfolio grows, move to the next plan. Contact us if you need a larger allowance.',
+            'Yes. Each plan has a published property allowance: 1, 3 or 5 properties. If your portfolio grows, move to the next plan. Contact us if you need a larger allowance.',
         },
         {
           question: 'Can I track rent and overdue payments?',

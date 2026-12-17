@@ -18,6 +18,7 @@ export const metadata = pageMetadata({
 const content: DollarMarketContent = {
   country: 'Singapore',
   path: PATH,
+  regionCode: 'sg',
   eyebrow: 'Co-living & room rental · Singapore',
   heading: 'Co-Living and Room Rental Management Software for Singapore',
   heroText:
@@ -53,7 +54,7 @@ const content: DollarMarketContent = {
     {
       question: 'Is pricing in Singapore dollars?',
       answer:
-        'Your PulseHub subscription is billed in USD, with a 14-day free trial and no card required. Inside the app you bill your own residents in your local currency.',
+        'Yes. Your PulseHub subscription is billed in Singapore dollars (SGD), with a 14-day free trial and no card required. Inside the app you bill your own residents in your local currency.',
     },
     {
       question: 'Can I try it before subscribing?',

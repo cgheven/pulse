@@ -64,7 +64,7 @@ const faqs = [
   {
     question: 'Is pricing shown in GBP?',
     answer:
-      'Yes. UK plans are billed in GBP: Basic (1 property), Standard (up to 3) and Business (up to 10), with a 14-day free trial and no card required.',
+      'Yes. UK plans are billed in GBP: Basic (1 property), Standard (up to 3) and Business (up to 5), with a 14-day free trial and no card required.',
   },
   {
     question: 'Can I manage multiple properties across the UK?',
@@ -283,7 +283,7 @@ export default function UkPage() {
 
       <PricingGrid
         heading="UK pricing"
-        subtitle="Billed in GBP. Every plan includes the full PulseHub platform, for 1, 3 or 10 properties."
+        subtitle="Billed in GBP. Every plan includes the full PulseHub platform, for 1, 3 or 5 properties."
         initialRegionCode="gb"
         showSelector={false}
       />

@@ -124,7 +124,7 @@ export const featureGroups = [
       {
         icon: Building2,
         title: 'Property Switcher and All Properties',
-        description: 'Switch the selected site, or compare occupancy, collections, costs and profit. Plans allow 1, 3 or 10 properties.',
+        description: 'Switch the selected site, or compare occupancy, collections, costs and profit. Plans allow 1, 3 or 5 properties.',
       },
     ],
   },

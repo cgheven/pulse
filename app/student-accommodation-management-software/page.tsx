@@ -94,7 +94,7 @@ const faqs = [
   {
     question: 'How much does student accommodation management software cost?',
     answer:
-      'PulseHub is priced by the number of properties, not per bed: Basic (1 property), Standard (up to 3) and Business (up to 10), with custom plans for larger portfolios. There is a 14-day free trial with no card required. See the pricing page for current figures in your currency.',
+      'PulseHub is priced by the number of properties, not per bed: Basic (1 property), Standard (up to 3) and Business (up to 5), with custom plans for larger portfolios. There is a 14-day free trial with no card required. See the pricing page for current figures in your currency.',
   },
   {
     question: 'Who is PulseHub built for?',
@@ -533,7 +533,7 @@ export default function StudentPage() {
       {/* Pricing */}
       <PricingGrid
         heading="Plans and pricing"
-        subtitle="Property-based plans for 1, 3 or 10 properties, with custom plans for larger portfolios. 14-day free trial, no card required. Annual billing saves two months."
+        subtitle="Property-based plans for 1, 3 or 5 properties, with custom plans for larger portfolios. 14-day free trial, no card required. Annual billing saves two months."
         geoAware
       />
 

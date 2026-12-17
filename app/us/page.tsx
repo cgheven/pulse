@@ -387,7 +387,7 @@ export default function UsPage() {
 
       <PricingGrid
         heading="United States pricing"
-        subtitle="Billed in USD. Every plan includes the full PulseHub platform, for 1, 3 or 10 properties. 14-day free trial, no card required."
+        subtitle="Billed in USD. Every plan includes the full PulseHub platform, for 1, 3 or 5 properties. 14-day free trial, no card required."
         initialRegionCode="default"
         showSelector={false}
         unitLabel={{ singular: 'property', plural: 'properties' }}

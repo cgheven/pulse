@@ -18,6 +18,7 @@ export const metadata = pageMetadata({
 const content: DollarMarketContent = {
   country: 'Australia',
   path: PATH,
+  regionCode: 'au',
   eyebrow: 'Rooming house & co-living · Australia',
   heading: 'Rooming House and Co-Living Management Software for Australia',
   heroText:
@@ -53,7 +54,7 @@ const content: DollarMarketContent = {
     {
       question: 'Is pricing in Australian dollars?',
       answer:
-        'Your PulseHub subscription is billed in USD, with a 14-day free trial and no card required. Inside the app you bill your own residents in your local currency.',
+        'Yes. Your PulseHub subscription is billed in Australian dollars (AUD), with a 14-day free trial and no card required. Inside the app you bill your own residents in your local currency.',
     },
     {
       question: 'Can I try it before subscribing?',

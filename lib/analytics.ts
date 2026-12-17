@@ -16,6 +16,7 @@ export const analyticsEvents = {
   signInClicked: 'sign_in_clicked',
   demoRequested: 'demo_requested',
   demoSubmitted: 'demo_submitted',
+  whatsappDemoStarted: 'whatsapp_demo_started',
   checkoutStarted: 'checkout_started',
   countrySelected: 'country_selected',
   pricingViewed: 'pricing_viewed',
@@ -194,6 +195,13 @@ export function trackDemoRequested(ctaLocation: CtaLocation) {
   trackEvent(analyticsEvents.demoRequested, contextParams({
     cta_location: ctaLocation,
     destination: 'contact',
+  }))
+}
+
+/** Fires when a visitor clicks "Try it on WhatsApp" to start the live AI Receptionist demo. */
+export function trackWhatsappDemo(ctaLocation: CtaLocation) {
+  trackEvent(analyticsEvents.whatsappDemoStarted, contextParams({
+    cta_location: ctaLocation,
   }))
 }
 

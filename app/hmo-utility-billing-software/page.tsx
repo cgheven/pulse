@@ -328,7 +328,7 @@ export default function HmoUtilityBillingPage() {
       {/* Pricing */}
       <PricingGrid
         heading="Plans and pricing"
-        subtitle="Property-based plans for 1, 3 or 10 properties, with custom plans for larger portfolios. Utility billing is included on every plan. 14-day free trial, no card required."
+        subtitle="Property-based plans for 1, 3 or 5 properties, with custom plans for larger portfolios. Utility billing is included on every plan. 14-day free trial, no card required."
         geoAware
       />
 

@@ -19,6 +19,7 @@ export const metadata = pageMetadata({
 const content: DollarMarketContent = {
   country: 'Malaysia',
   path: PATH,
+  regionCode: 'my',
   eyebrow: 'Room rental & co-living · Malaysia',
   heading: 'Room Rental and Co-Living Management Software for Malaysia',
   heroText:

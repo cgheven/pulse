@@ -28,7 +28,7 @@ export default function Portfolio() {
             collections, costs and profit across your portfolio, with no separate logins per building.
           </p>
           <p className="mt-6 font-mono text-sm text-foreground/80">
-            <span className="text-primary">Plans:</span> 1, 3 or 10 properties.
+            <span className="text-primary">Plans:</span> 1, 3 or 5 properties.
           </p>
         </div>
       </div>
