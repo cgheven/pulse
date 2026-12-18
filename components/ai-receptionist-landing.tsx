@@ -1,8 +1,9 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { Check, Clock, Link2, MessageSquare, Mic, PlayCircle, X } from 'lucide-react'
-import { StartTrialButton } from '@/components/tracked-cta'
+import { SignInButton, StartTrialButton } from '@/components/tracked-cta'
 import { FaqList } from '@/components/faq-list'
 import { trackSolutionPageViewed } from '@/lib/analytics'
 import { routes } from '@/lib/navigation'
@@ -91,6 +92,48 @@ function InboxShots() {
   )
 }
 
+/**
+ * Thin ad-landing header: brand anchor on the left, one compact trial CTA on the
+ * right (plus Sign in on desktop). Deliberately no nav links or promo bar, so it
+ * stays a brand anchor without leaking ad clicks off the page.
+ */
+function LandingHeader() {
+  return (
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          <Image
+            src="/logo.png"
+            alt="PulseHub"
+            width={44}
+            height={44}
+            priority
+            className="h-8 w-8 rounded-lg sm:h-9 sm:w-9"
+          />
+          <span className="text-base font-bold text-foreground sm:text-lg">PulseHub</span>
+        </div>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <SignInButton
+            location="header"
+            size="sm"
+            variant="outline"
+            className="hidden min-h-9 border-transparent bg-transparent px-3 text-sm text-foreground/70 hover:bg-muted hover:text-foreground sm:inline-flex"
+          />
+          <StartTrialButton
+            location="header"
+            size="sm"
+            signupParams={SIGNUP_PARAMS}
+            className="min-h-9 whitespace-nowrap bg-primary px-3 text-sm hover:bg-primary/90"
+          >
+            <span className="sm:hidden">Free Trial</span>
+            <span className="hidden sm:inline">Start 7-Day Free Trial</span>
+          </StartTrialButton>
+        </div>
+      </div>
+    </header>
+  )
+}
+
 export function AiReceptionistLanding({ faqs }: { faqs: { question: string; answer: string }[] }) {
   const [eyebrow, setEyebrow] = useState(DEFAULT_EYEBROW)
   const [tab, setTab] = useState<'chat' | 'inbox'>('chat')
@@ -125,9 +168,10 @@ export function AiReceptionistLanding({ faqs }: { faqs: { question: string; answ
 
   return (
     <>
+      <LandingHeader />
       {/* Hero. On mobile: intro, then the CTAs (kept above the fold), then the phone peeking
           below. On desktop: text stacked in the left column, phone beside it in the right. */}
-      <section className="relative overflow-hidden px-4 pb-10 pt-16 sm:px-6 sm:pb-14 sm:pt-24 lg:px-8">
+      <section className="relative overflow-hidden px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-16 lg:px-8">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:items-center lg:gap-x-12 lg:gap-y-6">
           <div className="max-w-xl text-center lg:col-start-1 lg:row-start-1 lg:text-left">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
