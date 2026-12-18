@@ -8,6 +8,29 @@ export const APP_ORIGIN = 'https://app.yourpulse.io'
 export const SIGN_IN_URL = `${APP_ORIGIN}/login`
 export const SIGN_UP_URL = `${APP_ORIGIN}/signup`
 
+/**
+ * Build the signup URL, optionally carrying the chosen plan state so app.yourpulse.io/signup
+ * can preselect it. Keys are the agreed contract: track (ai_only | full_pms),
+ * plan (ai_receptionist | basic | standard | business), billing (monthly | annual),
+ * region (region code, e.g. gb). Any omitted key is simply left off. With no params this
+ * returns the plain SIGN_UP_URL, so existing callers are unchanged.
+ */
+export function buildSignupUrl(params?: {
+  track?: string
+  plan?: string
+  billing?: string
+  region?: string
+}): string {
+  if (!params) return SIGN_UP_URL
+  const query = new URLSearchParams()
+  if (params.track) query.set('track', params.track)
+  if (params.plan) query.set('plan', params.plan)
+  if (params.billing) query.set('billing', params.billing)
+  if (params.region) query.set('region', params.region)
+  const qs = query.toString()
+  return qs ? `${SIGN_UP_URL}?${qs}` : SIGN_UP_URL
+}
+
 export const PRIVACY_URL = `${APP_ORIGIN}/privacy`
 export const TERMS_URL = `${APP_ORIGIN}/terms`
 
@@ -32,9 +55,20 @@ export const CONTACT_EMAIL = 'musab.khan@yourpulse.io'
 /** Official WhatsApp business line for direct enquiries (click-to-chat). */
 export const WHATSAPP_NUMBER = '923327857333'
 export const WHATSAPP_DISPLAY = '+92 332 7857333'
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  'Hi PulseHub, I would like to know more about PulseHub.',
-)}`
+
+/** Build a WhatsApp click-to-chat URL with a pre-filled first message. */
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+}
+
+export const WHATSAPP_URL = buildWhatsAppUrl('Hi PulseHub, I would like to know more about PulseHub.')
+
+/**
+ * Pre-filled guest-style opener for the hero "Try it on WhatsApp" live demo, so a
+ * visitor instantly sees the AI Receptionist reply with availability and rates.
+ */
+export const WHATSAPP_DEMO_MESSAGE = 'Do you have a room this weekend?'
+export const WHATSAPP_DEMO_URL = buildWhatsAppUrl(WHATSAPP_DEMO_MESSAGE)
 
 /** Official brand profiles. Used for Organization sameAs (entity disambiguation) and the footer. */
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/yourpulse-io'
@@ -95,6 +129,7 @@ export const BLOG_AUTHOR = {
  * in-app Marketplace so the lifetime page stays honest about what is excluded.
  */
 export const MARKETPLACE_ADDONS: { name: string; description: string }[] = [
+  { name: 'AI Receptionist', description: '24/7 WhatsApp auto-replies to guest enquiries' },
   { name: 'Ask Pulse', description: 'WhatsApp AI assistant for your business' },
   { name: 'WhatsApp Reminders', description: 'automatic rent reminders to residents' },
   { name: 'Custom Email Domain', description: 'resident emails from your own verified domain' },

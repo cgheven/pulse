@@ -8,17 +8,24 @@ import { trackCountrySelected, trackPricingViewed, trackUpworkSetupClicked } fro
 import { routes } from '@/lib/navigation'
 import { UPWORK_SETUP_URL } from '@/lib/site'
 import {
+  aiOnlyPlan,
+  aiReceptionistFeatures,
   ANNUAL_MONTHS_SAVED,
+  annualFor,
   annualSaving,
   corePlanFeatures,
   DEFAULT_REGION_CODE,
+  ENTERPRISE_FROM_PROPERTIES,
   formatPrice,
   getRegion,
+  META_FREE_REPLIES_NOTE,
   MONTHS_INCLUDED_ANNUALLY,
   MONTHS_PAID_ANNUALLY,
   regionPlans,
   regions,
+  TRIAL_DAYS,
   type RegionCode,
+  type TrackId,
 } from '@/lib/pricing'
 
 /**
@@ -53,9 +60,9 @@ export default function PricingGrid({
   /** When this grid is the first section on a page, add top padding to clear the fixed header. */
   topPadded?: boolean
   /**
-   * Homepage-only: start with a "Choose your country" prompt instead of a hardcoded
-   * currency, then default the selector to the visitor's region from GEO-IP. It only
-   * changes which currency is shown; it never redirects.
+   * Show a price immediately in a sensible default currency, then auto-refine the
+   * selector to the visitor's region from GEO-IP (never an empty "choose a country"
+   * state). It only changes which currency is shown; it never redirects.
    */
   geoAware?: boolean
   /**
@@ -65,16 +72,25 @@ export default function PricingGrid({
    */
   unitLabel?: { singular: string; plural: string }
 }) {
+  const [track, setTrack] = useState<TrackId>('full_pms')
   const [cycle, setCycle] = useState<'monthly' | 'yearly'>('monthly')
-  const [regionCode, setRegionCode] = useState<RegionCode | ''>(geoAware ? '' : initialRegionCode)
+  // geoAware grids show a real price immediately (default market), then refine to the
+  // visitor's region from GEO-IP. They never show an empty "choose a country" state.
+  const [regionCode, setRegionCode] = useState<RegionCode | ''>(geoAware ? DEFAULT_REGION_CODE : initialRegionCode)
   const isAnnual = cycle === 'yearly'
+  const billing = isAnnual ? 'annual' : 'monthly'
   const pathname = usePathname()
   const sectionRef = useRef<HTMLElement>(null)
+  // Once the visitor picks a country, GEO-IP must not override their choice.
+  const userPickedRef = useRef(false)
 
   const chosen = regionCode !== ''
   const region = getRegion(regionCode)
   const plans = regionPlans(region)
+  const ai = aiOnlyPlan(region)
   const branchTiers = region.branchTiers ?? []
+  const isBranchTiered = region.model === 'branch-tiered'
+  const unitPlural = unitLabel?.plural ?? 'properties'
 
   useEffect(() => {
     const node = sectionRef.current
@@ -97,11 +113,12 @@ export default function PricingGrid({
     fetch('/api/geo')
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { country?: string | null } | null) => {
-        if (cancelled || !data?.country) return
+        if (cancelled || !data?.country || userPickedRef.current) return
         const code = data.country.toLowerCase()
         // Region codes are ISO country codes; only auto-select a market we actually price.
+        // Refine the default currency to the visitor's region unless they already picked one.
         if (regions.some((item) => item.code === code)) {
-          setRegionCode((prev) => (prev === '' ? (code as RegionCode) : prev))
+          setRegionCode(code as RegionCode)
         }
       })
       .catch(() => {
@@ -113,9 +130,15 @@ export default function PricingGrid({
   }, [geoAware])
 
   function onRegionChange(code: RegionCode | '') {
+    userPickedRef.current = true
     setRegionCode(code)
     if (code !== '') trackCountrySelected(code)
   }
+
+  // The two-track toggle only applies to tiered markets. Pakistan keeps its bespoke
+  // branch-tiered table and the Full PMS track implicitly.
+  const showTrackToggle = chosen && !isBranchTiered && ai !== null
+  const aiActive = track === 'ai_only' && !isBranchTiered
 
   return (
     <section
@@ -145,7 +168,6 @@ export default function PricingGrid({
                 className="min-h-9 rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Choose your country or region for pricing"
               >
-                {geoAware ? <option value="">Choose your country</option> : null}
                 {regions.map((item) => (
                   <option key={item.code} value={item.code}>
                     {item.label} ({item.currency})
@@ -153,6 +175,27 @@ export default function PricingGrid({
                 ))}
               </select>
             </label>
+          ) : null}
+
+          {showTrackToggle ? (
+            <div className="grid w-full max-w-md grid-cols-2 rounded-full border border-border bg-card p-1" role="group" aria-label="Pricing track">
+              <button
+                type="button"
+                aria-pressed={!aiActive}
+                onClick={() => setTrack('full_pms')}
+                className={`min-h-11 rounded-full px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${!aiActive ? 'bg-primary text-primary-foreground' : 'text-foreground/65 hover:text-foreground'}`}
+              >
+                Full PMS + AI
+              </button>
+              <button
+                type="button"
+                aria-pressed={aiActive}
+                onClick={() => setTrack('ai_only')}
+                className={`min-h-11 rounded-full px-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${aiActive ? 'bg-primary text-primary-foreground' : 'text-foreground/65 hover:text-foreground'}`}
+              >
+                AI Receptionist
+              </button>
+            </div>
           ) : null}
 
           {chosen ? (
@@ -191,7 +234,7 @@ export default function PricingGrid({
               PulseHub is priced in your local currency. Select your country above to see the plans available to you.
             </p>
           </div>
-        ) : region.model === 'branch-tiered' ? (
+        ) : isBranchTiered ? (
           <div className="mx-auto max-w-3xl">
             <div className="overflow-hidden rounded-2xl border-2 border-primary bg-card shadow-lg shadow-primary/15">
               <div className="border-b border-border bg-primary/5 px-5 py-4 sm:px-6">
@@ -255,7 +298,62 @@ export default function PricingGrid({
                     </ul>
                   </div>
                 ) : null}
-                <StartTrialButton location="pricing" size="lg" className="min-h-11 w-full whitespace-normal bg-primary hover:bg-primary/90" />
+                <StartTrialButton
+                  location="pricing"
+                  size="lg"
+                  className="min-h-11 w-full whitespace-normal bg-primary hover:bg-primary/90"
+                  signupParams={{ region: region.code, billing }}
+                />
+                <p className="mt-3 text-center text-[13px] text-muted-foreground">
+                  {TRIAL_DAYS.full_pms}-day free trial, no card required
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : aiActive && ai ? (
+          <div className="mx-auto max-w-md">
+            <div className="relative flex flex-col rounded-2xl border-2 border-primary bg-card shadow-lg shadow-primary/15">
+              <div className="flex flex-1 flex-col p-5 sm:p-8">
+                <p className="mb-2 text-sm font-semibold text-primary">Just answer WhatsApp leads</p>
+                <h3 className="text-xl font-bold sm:text-2xl">AI Receptionist</h3>
+                <p className="mt-1 text-base text-muted-foreground sm:mt-2">
+                  A 24/7 WhatsApp receptionist that answers, quotes and books, on its own.
+                </p>
+                <p className="mt-3 inline-flex w-fit rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">
+                  {relabelUnit('1 property', unitLabel)}
+                </p>
+                <div className="my-5 sm:my-6">
+                  <div className="font-mono text-3xl font-semibold tabular-nums sm:text-4xl">
+                    {formatPrice(isAnnual ? ai.annualBase : ai.base, region)}
+                  </div>
+                  <p className="mt-1 text-[15px] text-muted-foreground">{isAnnual ? 'per year, billed annually' : 'per month'}</p>
+                  {isAnnual ? (
+                    <p className="mt-1 text-[15px] text-muted-foreground">
+                      Save {formatPrice(annualSaving(ai.base), region)} ({ANNUAL_MONTHS_SAVED} months included free).
+                    </p>
+                  ) : null}
+                  <p className="mt-2 text-[15px] text-muted-foreground">
+                    {`+ ${formatPrice(isAnnual ? ai.annualExtra : ai.extra, region)} ${isAnnual ? 'per year' : 'per month'} `}
+                    {relabelUnit('per extra property', unitLabel)}
+                  </p>
+                </div>
+                <ul className="mb-6 space-y-2">
+                  {aiReceptionistFeatures.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-[15px] text-foreground/80">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <StartTrialButton
+                  location="pricing"
+                  size="lg"
+                  className="min-h-11 w-full whitespace-normal bg-primary hover:bg-primary/90"
+                  signupParams={{ track: 'ai_only', plan: 'ai_receptionist', billing, region: region.code }}
+                />
+                <p className="mt-3 text-center text-[13px] text-muted-foreground">
+                  {TRIAL_DAYS.ai_only}-day free trial, no card required
+                </p>
               </div>
             </div>
           </div>
@@ -289,6 +387,7 @@ export default function PricingGrid({
                       size="lg"
                       variant={plan.highlight ? 'default' : 'outline'}
                       className={`min-h-11 w-full whitespace-normal ${plan.highlight ? 'bg-primary hover:bg-primary/90' : 'border-primary text-primary hover:bg-primary/10'}`}
+                      signupParams={{ track: 'full_pms', plan: plan.id, billing, region: region.code }}
                     />
                   </div>
                 </div>
@@ -296,6 +395,28 @@ export default function PricingGrid({
             })}
           </div>
         )}
+
+        {chosen && !isBranchTiered ? (
+          <>
+            {!aiActive ? (
+              <p className="mx-auto mt-5 max-w-3xl text-center text-[15px] text-muted-foreground">
+                Every Full PMS plan includes a {TRIAL_DAYS.full_pms}-day free trial, no card required.
+              </p>
+            ) : null}
+            {!aiActive && region.fullPmsExtra ? (
+              <p className="mx-auto mt-5 max-w-3xl text-center text-[15px] text-muted-foreground">
+                {relabelUnit(`Need more than ${plans[plans.length - 1]?.properties ?? 5} properties?`, unitLabel)}{' '}
+                {`Add each extra ${unitLabel?.singular ?? 'property'} at ${formatPrice(
+                  isAnnual ? annualFor(region.fullPmsExtra) : region.fullPmsExtra,
+                  region,
+                )} ${isAnnual ? 'per year' : 'per month'}.`}
+              </p>
+            ) : null}
+            <p className="mx-auto mt-4 max-w-2xl rounded-xl border border-border bg-card/60 px-5 py-3 text-center text-sm text-muted-foreground">
+              {META_FREE_REPLIES_NOTE}
+            </p>
+          </>
+        ) : null}
 
         <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-border bg-muted/30 px-5 py-4 sm:mt-8">
           <div className="flex flex-col items-center gap-x-4 gap-y-1 text-center sm:flex-row sm:justify-center">
@@ -312,27 +433,30 @@ export default function PricingGrid({
           </div>
         </div>
 
-        <div className="mx-auto mt-8 max-w-3xl sm:mt-10">
-          <h3 className="text-center text-base font-semibold sm:text-lg">Every plan includes</h3>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {corePlanFeatures.map((feature) => (
-              <li key={feature} className="flex items-start gap-2.5 text-base text-foreground/80">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                {relabelUnit(feature, unitLabel)}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 text-center text-base text-muted-foreground">
-            <p>
-              {region.model === 'branch-tiered'
-                ? `Running ${region.enterpriseFrom ?? 20} or more branches?`
-                : relabelUnit('Need more than 10 properties?', unitLabel)}{' '}
-              <a href={routes.contact} className="font-medium text-primary hover:underline">
-                Contact us
-              </a>{' '}
-              for an Enterprise quote.
-            </p>
+        {chosen && !aiActive && !isBranchTiered ? (
+          <div className="mx-auto mt-8 max-w-3xl sm:mt-10">
+            <h3 className="text-center text-base font-semibold sm:text-lg">Every Full PMS plan includes</h3>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              {corePlanFeatures.map((feature) => (
+                <li key={feature} className="flex items-start gap-2.5 text-base text-foreground/80">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  {relabelUnit(feature, unitLabel)}
+                </li>
+              ))}
+            </ul>
           </div>
+        ) : null}
+
+        <div className="mx-auto mt-6 max-w-3xl text-center text-base text-muted-foreground sm:mt-8">
+          <p>
+            {isBranchTiered
+              ? `Running ${region.enterpriseFrom ?? 20} or more branches?`
+              : relabelUnit(`Running ${ENTERPRISE_FROM_PROPERTIES} or more ${unitPlural}?`, unitLabel)}{' '}
+            <a href={routes.contact} className="font-medium text-primary hover:underline">
+              Contact us
+            </a>{' '}
+            for an Enterprise quote.
+          </p>
         </div>
       </div>
     </section>

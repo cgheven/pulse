@@ -8,6 +8,7 @@ import Portfolio from '@/components/portfolio'
 import PricingGrid from '@/components/pricing-grid'
 import { RegionSuggestion } from '@/components/region-suggestion'
 import SiteShell from '@/components/site-shell'
+import { ThreePillars, TwoWaysToStart } from '@/components/three-pillars'
 import UseCases from '@/components/use-cases'
 import { getRegion, regionPlans } from '@/lib/pricing'
 import { jsonLdScript, marketHreflang, pageMetadata } from '@/lib/seo'
@@ -125,6 +126,7 @@ export default function Page() {
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <Hero />
+      <ThreePillars />
       <DemoSection />
       <UseCases />
       <MemberLedgerShowcase />
@@ -132,9 +134,10 @@ export default function Page() {
       <Portfolio />
       <PricingGrid
         heading="Pricing that grows with your portfolio"
-        subtitle="Plans by property allowance: 1, 3 or 10 properties. 14-day free trial, no card. Annual billing saves 2 months."
+        subtitle="Two ways to buy: the AI Receptionist on its own, or the full PMS with it built in. Free trial, no card required. Annual billing saves 2 months."
         geoAware
       />
+      <TwoWaysToStart />
       <HomeFaq />
       <Cta />
       <RegionSuggestion />

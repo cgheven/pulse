@@ -572,7 +572,7 @@ export default function IndiaPage() {
       {/* Pricing (India tiered INR model) */}
       <PricingGrid
         heading="India pricing"
-        subtitle="Billed in INR. Every plan includes the full PulseHub platform, for 1, 3 or 10 branches. Two months free on annual billing."
+        subtitle="Billed in INR. Every plan includes the full PulseHub platform, for 1, 3 or 5 branches. Two months free on annual billing."
         initialRegionCode="in"
         showSelector={false}
         unitLabel={{ singular: 'branch', plural: 'branches' }}

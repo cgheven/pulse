@@ -68,12 +68,12 @@ const faqs = [
   {
     question: 'Can it run several dormitory branches from one account?',
     answer:
-      'Yes. One login covers every branch, you switch between them from the top of the screen, and an all-branches view lines them up on occupancy, collections, dues, costs and profit. PulseHub’s plans are sized for 1, 3 or 10 properties, so a growing operator adds a branch without changing systems.',
+      'Yes. One login covers every branch, you switch between them from the top of the screen, and an all-branches view lines them up on occupancy, collections, dues, costs and profit. PulseHub’s plans are sized for 1, 3 or 5 properties, so a growing operator adds a branch without changing systems.',
   },
   {
     question: 'How much does dormitory and bedspace software cost?',
     answer:
-      'Most tools charge by the number of buildings or beds. PulseHub charges by the number of properties, with tiers for 1, 3 or 10 and a 14-day free trial that needs no card. The Philippines page and the pricing page carry the current figures.',
+      'Most tools charge by the number of buildings or beds. PulseHub charges by the number of properties, with tiers for 1, 3 or 5 and a 14-day free trial that needs no card. The Philippines page and the pricing page carry the current figures.',
   },
 ]
 
@@ -435,7 +435,7 @@ export default function DormitoryBedspaceManagementSoftwarePost() {
             <li><strong>It is priced for the Philippines and has a trial,</strong> with an interface the desk can use untrained.</li>
           </UL>
           <P>
-            PulseHub is priced by the number of properties, with tiers for 1, 3 or 10 and a 14-day free trial that
+            PulseHub is priced by the number of properties, with tiers for 1, 3 or 5 and a 14-day free trial that
             needs no card. See <A href={routes.philippines}>PulseHub for the Philippines</A>, compare plans on the{' '}
             <A href={routes.pricing}>pricing page</A>, or <A href={routes.contact}>talk to the team</A> if you run
             several branches.

@@ -18,6 +18,7 @@ export const metadata = pageMetadata({
 const content: DollarMarketContent = {
   country: 'New Zealand',
   path: PATH,
+  regionCode: 'nz',
   eyebrow: 'Boarding house & student accommodation · New Zealand',
   heading: 'Boarding House and Student Accommodation Software for New Zealand',
   heroText:
@@ -53,7 +54,7 @@ const content: DollarMarketContent = {
     {
       question: 'Is pricing in New Zealand dollars?',
       answer:
-        'Your PulseHub subscription is billed in USD, with a 14-day free trial and no card required. Inside the app you bill your own residents in your local currency.',
+        'Yes. Your PulseHub subscription is billed in New Zealand dollars (NZD), with a 14-day free trial and no card required. Inside the app you bill your own residents in your local currency.',
     },
     {
       question: 'Can I try it before subscribing?',

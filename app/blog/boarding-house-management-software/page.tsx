@@ -68,12 +68,12 @@ const faqs = [
   {
     question: 'Can it run more than one boarding house from one account?',
     answer:
-      'Yes. An owner with several houses runs them under one login and opens any of them from a dropdown, while a combined view puts each house on its own line: how full it is, what it collected, what is still owed, what the kitchen cost and what it cleared that month. Billing is sized by the number of properties, 1, 3 or 10, so a third house is one more line here, not another system to learn.',
+      'Yes. An owner with several houses runs them under one login and opens any of them from a dropdown, while a combined view puts each house on its own line: how full it is, what it collected, what is still owed, what the kitchen cost and what it cleared that month. Billing is sized by the number of properties, 1, 3 or 5, so a third house is one more line here, not another system to learn.',
   },
   {
     question: 'How much does boarding house software cost in the Philippines?',
     answer:
-      'PulseHub does not charge per boarder or per room. It charges by the number of properties, with tiers for 1, 3 or 10 and a 14-day free trial that needs no card. Philippine plans are billed in USD while the portal itself runs in pesos; the Philippines page and the pricing page carry the current figures.',
+      'PulseHub does not charge per boarder or per room. It charges by the number of properties, with tiers for 1, 3 or 5 and a 14-day free trial that needs no card. Philippine plans are billed in USD while the portal itself runs in pesos; the Philippines page and the pricing page carry the current figures.',
   },
 ]
 
@@ -440,7 +440,7 @@ export default function BoardingHouseManagementSoftwarePost() {
             <li><strong>It is built for Philippine prices and offers a trial,</strong> and is simple enough to run without training.</li>
           </UL>
           <P>
-            PulseHub is priced by the number of properties, with tiers for 1, 3 or 10 and a 14-day free trial that
+            PulseHub is priced by the number of properties, with tiers for 1, 3 or 5 and a 14-day free trial that
             needs no card. See <A href={routes.philippines}>PulseHub for the Philippines</A>, compare plans on the{' '}
             <A href={routes.pricing}>pricing page</A>, or <A href={routes.contact}>talk to the team</A> if you run
             more than one house.

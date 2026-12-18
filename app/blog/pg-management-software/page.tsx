@@ -68,12 +68,12 @@ const faqs = [
   {
     question: 'Can it manage multiple PGs or branches?',
     answer:
-      'Yes. You can run every PG from one account, switch between them, and compare them on occupancy, collections, dues and costs. PulseHub includes a branch switcher and an all-branches view, and its plans cover 1, 3 or 10 properties.',
+      'Yes. You can run every PG from one account, switch between them, and compare them on occupancy, collections, dues and costs. PulseHub includes a branch switcher and an all-branches view, and its plans cover 1, 3 or 5 properties.',
   },
   {
     question: 'How much does PG management software cost in India?',
     answer:
-      'Pricing usually scales with the number of PGs or beds. PulseHub is priced in rupees by the number of properties, with plans for 1, 3 or 10 and a 14-day free trial that needs no card. See the India page or the pricing page for current figures.',
+      'Pricing usually scales with the number of PGs or beds. PulseHub is priced in rupees by the number of properties, with plans for 1, 3 or 5 and a 14-day free trial that needs no card. See the India page or the pricing page for current figures.',
   },
 ]
 
@@ -427,7 +427,7 @@ export default function PgManagementSoftwarePost() {
             <li><strong>Rupee pricing and a trial,</strong> plus an interface your staff can use without training.</li>
           </UL>
           <P>
-            PulseHub is priced in rupees by the number of properties, with plans for 1, 3 or 10 and a 14-day free
+            PulseHub is priced in rupees by the number of properties, with plans for 1, 3 or 5 and a 14-day free
             trial that needs no card. See <A href={routes.india}>PulseHub for India</A>, compare plans on the{' '}
             <A href={routes.pricing}>pricing page</A>, or <A href={routes.contact}>talk to the team</A> if you run
             a larger group of PGs.

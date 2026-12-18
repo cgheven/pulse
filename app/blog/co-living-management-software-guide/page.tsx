@@ -61,7 +61,7 @@ const faqs = [
   {
     question: 'Can it manage rooms and occupancy across several buildings?',
     answer:
-      'Yes. You run every building under one login and switch between them, with a roll-up that stacks them for comparison on occupancy and collections. PulseHub ships a building switcher and a combined all-properties view, and plans scale across 1, 3 and 10 properties.',
+      'Yes. You run every building under one login and switch between them, with a roll-up that stacks them for comparison on occupancy and collections. PulseHub ships a building switcher and a combined all-properties view, and plans scale across 1, 3 and 5 properties.',
   },
   {
     question: 'How is co-living software different from a hotel or hostel booking system?',
@@ -71,7 +71,7 @@ const faqs = [
   {
     question: 'How much does co-living management software cost?',
     answer:
-      'Pricing usually scales with the number of properties or rooms. PulseHub is priced by the number of properties, with plans for 1, 3 or 10 and a 14-day free trial that needs no card. See the pricing page for current figures in your region.',
+      'Pricing usually scales with the number of properties or rooms. PulseHub is priced by the number of properties, with plans for 1, 3 or 5 and a 14-day free trial that needs no card. See the pricing page for current figures in your region.',
   },
 ]
 
@@ -420,7 +420,7 @@ export default function CoLivingManagementSoftwarePost() {
           </UL>
           <P>
             PulseHub is built for the operational side of co-living and is priced by the number of properties,
-            with plans for 1, 3 or 10 and a 14-day free trial with no card. See{' '}
+            with plans for 1, 3 or 5 and a 14-day free trial with no card. See{' '}
             <A href={routes.coliving}>PulseHub for co-living operators</A>, compare plans on the{' '}
             <A href={routes.pricing}>pricing page</A>, or <A href={routes.contact}>talk to the team</A> if you
             run a larger portfolio.

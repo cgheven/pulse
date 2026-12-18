@@ -18,6 +18,7 @@ export const metadata = pageMetadata({
 const content: DollarMarketContent = {
   country: 'Canada',
   path: PATH,
+  regionCode: 'ca',
   eyebrow: 'Rooming house & student housing · Canada',
   heading: 'Rooming House and Student Housing Management Software for Canada',
   heroText:
@@ -53,7 +54,7 @@ const content: DollarMarketContent = {
     {
       question: 'Is pricing in Canadian dollars?',
       answer:
-        'Your PulseHub subscription is billed in USD, with a 14-day free trial and no card required. Inside the app you bill your own residents in your local currency.',
+        'Yes. Your PulseHub subscription is billed in Canadian dollars (CAD), with a 14-day free trial and no card required. Inside the app you bill your own residents in your local currency.',
     },
     {
       question: 'Can I try it before subscribing?',

@@ -60,7 +60,7 @@ export function DemoSection({
               size="lg"
               className="min-h-12 whitespace-normal bg-primary px-6 text-base hover:bg-primary/90"
             >
-              Start Your Free Trial
+              Start Free Trial
             </StartTrialButton>
           </div>
         </div>
