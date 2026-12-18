@@ -12,6 +12,8 @@ export type SignupParams = {
   plan?: string
   billing?: string
   region?: string
+  /** Sets the trial conversion's content_name in the app (receptionist | hms). */
+  product?: string
 }
 
 type ButtonSize = 'sm' | 'lg' | 'default'

@@ -13,7 +13,9 @@ import { aiOnlyPlan, getRegion, TRIAL_DAYS } from '@/lib/pricing'
 const aeRegion = getRegion('ae')
 const aeAiOnly = aiOnlyPlan(aeRegion)
 const PRICE = aeAiOnly ? `${aeRegion.symbol}${aeAiOnly.base}` : '$27'
-const SIGNUP_PARAMS = { track: 'ai_only', plan: 'ai_receptionist' } as const
+// product=receptionist sets the app trial's conversion content_name so Meta attributes
+// this page's ad traffic to the receptionist campaign (not the default hms).
+const SIGNUP_PARAMS = { track: 'ai_only', plan: 'ai_receptionist', product: 'receptionist' } as const
 
 /** Eyebrow label by `?segment=` (UTM override); defaults to guesthouses. */
 const SEGMENT_EYEBROW: Record<string, string> = {
