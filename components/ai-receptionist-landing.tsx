@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Check, Clock, Link2, MessageSquare, Mic, PlayCircle } from 'lucide-react'
+import { Check, Clock, Link2, MessageSquare, Mic, PlayCircle, X } from 'lucide-react'
 import { StartTrialButton } from '@/components/tracked-cta'
 import { FaqList } from '@/components/faq-list'
 import { trackSolutionPageViewed } from '@/lib/analytics'
@@ -95,6 +95,7 @@ export function AiReceptionistLanding({ faqs }: { faqs: { question: string; answ
   const [eyebrow, setEyebrow] = useState(DEFAULT_EYEBROW)
   const [tab, setTab] = useState<'chat' | 'inbox'>('chat')
   const [showBar, setShowBar] = useState(false)
+  const [demoOpen, setDemoOpen] = useState(false)
 
   useEffect(() => {
     trackSolutionPageViewed(routes.aiReceptionist)
@@ -108,12 +109,24 @@ export function AiReceptionistLanding({ faqs }: { faqs: { question: string; answ
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const scrollToDemo = () => document.getElementById('demo')?.scrollIntoView({ behavior: 'smooth' })
+  // Lock scroll and close the demo video on Escape while the modal is open.
+  useEffect(() => {
+    if (!demoOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDemoOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [demoOpen])
 
   return (
     <>
-      {/* Hero. On mobile: intro, then the chat (voice note peeks under the subcopy), then the
-          CTAs. On desktop: text stacked in the left column, chat beside it in the right. */}
+      {/* Hero. On mobile: intro, then the CTAs (kept above the fold), then the phone peeking
+          below. On desktop: text stacked in the left column, phone beside it in the right. */}
       <section className="relative overflow-hidden px-4 pb-10 pt-16 sm:px-6 sm:pb-14 sm:pt-24 lg:px-8">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:items-center lg:gap-x-12 lg:gap-y-6">
           <div className="max-w-xl text-center lg:col-start-1 lg:row-start-1 lg:text-left">
@@ -124,9 +137,6 @@ export function AiReceptionistLanding({ faqs }: { faqs: { question: string; answ
             <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
               It replies to guest texts and voice notes in seconds, with live room rates and a direct booking link, 24/7.
             </p>
-          </div>
-          <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2">
-            <ChatPreview />
           </div>
           <div className="max-w-xl text-center lg:col-start-1 lg:row-start-2 lg:text-left">
             <div className="flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
@@ -140,13 +150,22 @@ export function AiReceptionistLanding({ faqs }: { faqs: { question: string; answ
               </StartTrialButton>
               <button
                 type="button"
-                onClick={scrollToDemo}
+                onClick={() => setDemoOpen(true)}
                 className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-normal rounded-lg border border-border bg-transparent px-6 text-base font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <PlayCircle className="h-5 w-5" aria-hidden="true" /> Watch 30s Demo
               </button>
             </div>
             <TrialMicrocopy className="mt-4 text-center font-mono text-xs uppercase tracking-wide text-muted-foreground lg:text-left" />
+          </div>
+          <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2">
+            <img
+              src="/screenshots/ai-receptionist-hero.webp"
+              alt="A guest books a room over WhatsApp with the PulseHub AI Receptionist: live AED rates and a direct booking link"
+              width={760}
+              height={1240}
+              className="mx-auto block h-auto w-full max-w-[17rem] rounded-[2.5rem] [filter:drop-shadow(0_24px_44px_rgb(0_0_0/0.22))] sm:max-w-[19rem]"
+            />
           </div>
         </div>
       </section>
@@ -304,6 +323,37 @@ export function AiReceptionistLanding({ faqs }: { faqs: { question: string; answ
           </StartTrialButton>
         </div>
       </div>
+
+      {/* Demo video modal, opened by "Watch 30s Demo". Click-outside or Escape closes it. */}
+      {demoOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="PulseHub AI Receptionist demo video"
+          onClick={() => setDemoOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div className="relative" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setDemoOpen(false)}
+              aria-label="Close demo"
+              className="absolute -top-11 right-0 inline-flex items-center gap-1.5 text-sm font-medium text-white/90 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <X className="h-5 w-5" aria-hidden="true" /> Close
+            </button>
+            {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+            <video
+              src="/videos/ai-receptionist-demo.mp4"
+              poster="/videos/ai-receptionist-demo-poster.jpg"
+              controls
+              autoPlay
+              playsInline
+              className="max-h-[82vh] w-auto rounded-2xl shadow-2xl"
+            />
+          </div>
+        </div>
+      ) : null}
     </>
   )
 }
