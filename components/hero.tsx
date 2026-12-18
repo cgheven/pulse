@@ -1,10 +1,10 @@
 import { StartTrialButton, WhatsAppDemoButton } from '@/components/tracked-cta'
-import { HeroWhatsAppShowcase } from '@/components/hero-whatsapp-showcase'
+import { HeroReceptionistVideo } from '@/components/hero-receptionist-video'
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden px-4 pb-14 pt-24 sm:px-6 sm:pb-16 sm:pt-28 lg:px-8">
-      <div className="mx-auto grid w-full min-w-0 max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <section className="relative overflow-hidden px-4 pb-10 pt-20 sm:px-6 sm:pb-12 sm:pt-24 lg:px-8">
+      <div className="mx-auto grid w-full min-w-0 max-w-7xl items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="min-w-0 max-w-xl text-center lg:col-span-5 lg:text-left">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             Accommodation management software
@@ -12,12 +12,11 @@ export default function Hero() {
           <h1 className="mt-5 text-balance font-display text-[clamp(2.4rem,6.2vw,4.25rem)] font-medium leading-[1.03] tracking-tight text-foreground">
             Run your entire property from <span className="text-primary">WhatsApp</span>.
           </h1>
-          <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
-            An AI Receptionist answers guest bookings 24/7, an AI Property Assistant runs your front desk by
-            message, and a full PMS keeps rooms, residents, rent and reports in order underneath. One platform
-            for guesthouses, hotels, hostels, HMOs, co-living and boarding houses.
+          <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
+            An AI Receptionist answers guest bookings on WhatsApp 24/7, while a full PMS keeps rooms, rent and
+            reports in order underneath. Built for guesthouses, hostels, HMOs and co-living.
           </p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+          <div className="mt-3 flex flex-col justify-center gap-3 sm:mt-5 sm:flex-row lg:justify-start">
             <StartTrialButton
               location="hero"
               size="lg"
@@ -25,16 +24,16 @@ export default function Hero() {
             />
             <WhatsAppDemoButton
               location="hero"
-              className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-normal rounded-lg bg-[#25D366] px-6 text-base font-semibold text-white transition-colors hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+              className="inline-flex min-h-12 items-center justify-center gap-2 whitespace-normal rounded-lg border border-[#25D366]/50 bg-transparent px-6 text-base font-semibold text-[#128C4A] transition-colors hover:bg-[#25D366]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 dark:text-[#25D366]"
             />
           </div>
-          <p className="mt-4 text-center font-mono text-xs uppercase tracking-wide text-muted-foreground lg:text-left">
+          <p className="mt-2 text-center font-mono text-xs uppercase tracking-wide text-muted-foreground sm:mt-4 lg:text-left">
             Free trial · No card required
           </p>
         </div>
 
         <div className="min-w-0 lg:col-span-7">
-          <HeroWhatsAppShowcase />
+          <HeroReceptionistVideo />
         </div>
       </div>
     </section>
