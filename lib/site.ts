@@ -12,14 +12,17 @@ export const SIGN_UP_URL = `${APP_ORIGIN}/signup`
  * Build the signup URL, optionally carrying the chosen plan state so app.yourpulse.io/signup
  * can preselect it. Keys are the agreed contract: track (ai_only | full_pms),
  * plan (ai_receptionist | basic | standard | business), billing (monthly | annual),
- * region (region code, e.g. gb). Any omitted key is simply left off. With no params this
- * returns the plain SIGN_UP_URL, so existing callers are unchanged.
+ * region (region code, e.g. gb), product (receptionist | hms). `product` sets the trial's
+ * conversion content_name in the app (empty / omitted defaults to hms), so receptionist ad
+ * traffic must pass product=receptionist. Any omitted key is simply left off. With no params
+ * this returns the plain SIGN_UP_URL, so existing callers are unchanged.
  */
 export function buildSignupUrl(params?: {
   track?: string
   plan?: string
   billing?: string
   region?: string
+  product?: string
 }): string {
   if (!params) return SIGN_UP_URL
   const query = new URLSearchParams()
@@ -27,6 +30,7 @@ export function buildSignupUrl(params?: {
   if (params.plan) query.set('plan', params.plan)
   if (params.billing) query.set('billing', params.billing)
   if (params.region) query.set('region', params.region)
+  if (params.product) query.set('product', params.product)
   const qs = query.toString()
   return qs ? `${SIGN_UP_URL}?${qs}` : SIGN_UP_URL
 }
