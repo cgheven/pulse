@@ -20,7 +20,7 @@ const PATH = routes.student
 export const metadata = pageMetadata({
   title: 'Student Accommodation Management Software',
   description:
-    'Student accommodation management software that scales from one property to a large portfolio: rooms, beds, rent, deposits and occupancy. Free 14-day trial.',
+    'Student accommodation and dormitory management software that scales from one property to a large portfolio: rooms, beds, rent and deposits. Free 14-day trial.',
   path: PATH,
 })
 
@@ -107,9 +107,9 @@ const faqs = [
       'Yes. Each property is modelled as floors, rooms and beds, so a four-bed room with three residents shows as three-quarters full. Occupancy stays true automatically: you cannot over-fill a room or delete one that still has a resident in it.',
   },
   {
-    question: 'Is this the same as student housing management software?',
+    question: 'Is this the same as student housing or dormitory management software?',
     answer:
-      'Yes. Student housing and student accommodation are two names for the same thing. PulseHub serves operators who let by the room or the bed under either name.',
+      'Yes. Student housing, student accommodation and dormitories (or halls of residence) are different names for the same thing: rooms or beds let to students. PulseHub serves operators who let by the room or the bed under any of these names, including dormitory and hostel-style blocks with many beds to a room.',
   },
   {
     question: 'How does rent and overdue tracking work?',
