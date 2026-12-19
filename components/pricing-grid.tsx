@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Check } from 'lucide-react'
 import { StartTrialButton } from '@/components/tracked-cta'
-import { trackCountrySelected, trackPricingViewed, trackUpworkSetupClicked } from '@/lib/analytics'
+import { trackCountrySelected, trackDemoRequested, trackPricingViewed } from '@/lib/analytics'
 import { routes } from '@/lib/navigation'
-import { UPWORK_SETUP_URL } from '@/lib/site'
+import { BOOK_DEMO_CALENDAR_URL } from '@/lib/site'
 import {
   aiOnlyPlan,
   aiReceptionistFeatures,
@@ -15,7 +15,6 @@ import {
   annualSaving,
   corePlanFeatures,
   DEFAULT_REGION_CODE,
-  ENTERPRISE_FROM_PROPERTIES,
   formatPrice,
   getRegion,
   META_FREE_REPLIES_NOTE,
@@ -90,7 +89,6 @@ export default function PricingGrid({
   const ai = aiOnlyPlan(region)
   const branchTiers = region.branchTiers ?? []
   const isBranchTiered = region.model === 'branch-tiered'
-  const unitPlural = unitLabel?.plural ?? 'properties'
 
   useEffect(() => {
     const node = sectionRef.current
@@ -422,13 +420,13 @@ export default function PricingGrid({
           <div className="flex flex-col items-center gap-x-4 gap-y-1 text-center sm:flex-row sm:justify-center">
             <p className="text-base font-medium text-foreground">Already have data to move?</p>
             <a
-              href={UPWORK_SETUP_URL}
+              href={BOOK_DEMO_CALENDAR_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackUpworkSetupClicked('pricing')}
+              onClick={() => trackDemoRequested('pricing')}
               className="rounded-sm text-base font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              Get migration help through Upwork →
+              Book a free 15-min onboarding call →
             </a>
           </div>
         </div>
@@ -447,17 +445,6 @@ export default function PricingGrid({
           </div>
         ) : null}
 
-        <div className="mx-auto mt-6 max-w-3xl text-center text-base text-muted-foreground sm:mt-8">
-          <p>
-            {isBranchTiered
-              ? `Running ${region.enterpriseFrom ?? 20} or more branches?`
-              : relabelUnit(`Running ${ENTERPRISE_FROM_PROPERTIES} or more ${unitPlural}?`, unitLabel)}{' '}
-            <a href={routes.contact} className="font-medium text-primary hover:underline">
-              Contact us
-            </a>{' '}
-            for an Enterprise quote.
-          </p>
-        </div>
       </div>
     </section>
   )
