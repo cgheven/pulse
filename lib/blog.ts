@@ -28,6 +28,27 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'dorm-management-software',
+    title: 'Dorm Management Software',
+    heading: 'Dorm Management Software for Private and Independent Operators',
+    description:
+      'Dorm management software for private operators: track beds and occupancy, bill by the bed, split shared costs, and chase arrears, without a campus system.',
+    excerpt:
+      'Running a private dorm, not a campus hall? Track every bed and its occupancy, bill by the bed, chase arrears automatically and let rooms online, without an enterprise campus system.',
+    category: 'Accommodation guide',
+    primaryKeyword: 'dorm management software',
+    datePublished: '2026-12-21',
+    dateModified: '2026-12-21',
+    readingMinutes: 8,
+    image: {
+      src: '/screenshots/dashboard.png',
+      width: 3020,
+      height: 1612,
+      alt: 'A PulseHub dashboard showing dorm occupancy, rent collected and outstanding by the bed',
+      label: 'PulseHub · dorm occupancy, beds & rent',
+    },
+  },
+  {
     slug: 'student-accommodation-occupancy-management',
     title: 'Student Accommodation Occupancy Management',
     heading: 'Student Accommodation Occupancy Management: Beating the Summer Void',
