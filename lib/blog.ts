@@ -49,6 +49,27 @@ export const blogPosts: BlogPost[] = [
     },
   },
   {
+    slug: 'student-accommodation-occupancy-management',
+    title: 'Student Accommodation Occupancy Management',
+    heading: 'Student Accommodation Occupancy Management: Beating the Summer Void',
+    description:
+      'How independent student operators keep beds full across the academic year: see live occupancy by bed, book next year early, and cut the summer void.',
+    excerpt:
+      'Student occupancy is not a steady number, it is a cliff: full in term, empty over summer. Here is how to see occupancy by bed, line up next year early and shorten the void.',
+    category: 'Student housing guide',
+    primaryKeyword: 'student occupancy management software',
+    datePublished: '2026-12-21',
+    dateModified: '2026-12-21',
+    readingMinutes: 8,
+    image: {
+      src: '/screenshots/dashboard.png',
+      width: 3020,
+      height: 1612,
+      alt: 'A PulseHub dashboard showing live occupancy, rent collected and outstanding for a student accommodation property',
+      label: 'PulseHub · live occupancy, collection & void view',
+    },
+  },
+  {
     slug: 'lodger-management-software',
     title: 'Lodger Management Software (UK)',
     heading: 'Lodger Management Software for Live-in Landlords',
