@@ -22,13 +22,17 @@ export default function HeaderV2() {
   return (
     <div className="head sticky z-[6]" style={{ background: C.sky, top: 'var(--promo-h)' }}>
       <header className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-3.5">
-        <Link
-          href="/"
-          className="flex items-center gap-2.5 font-gabarito text-2xl font-extrabold no-underline"
-          style={{ color: C.N }}
-        >
+        <Link href="/" className="flex items-center gap-2.5 no-underline" style={{ color: C.N }}>
           <Image src="/logo.png" alt="PulseHub" width={38} height={38} className="rounded-[10px]" priority />
-          PulseHub
+          <span className="flex flex-col leading-tight">
+            <span className="font-gabarito text-2xl font-extrabold">PulseHub</span>
+            <span
+              className="hidden font-mono text-[10px] font-medium uppercase tracking-[0.14em] sm:block"
+              style={{ color: C.muted }}
+            >
+              Accommodation Management
+            </span>
+          </span>
         </Link>
         <nav className="nav hidden items-center gap-8 text-[17px] font-semibold md:flex" aria-label="Main">
           {NAV.map((item) => (
