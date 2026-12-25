@@ -46,7 +46,7 @@ export default function ContactPage() {
           Book a demo, start a free trial, or choose an enquiry type below to email the team.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <StartTrialButton location="other" className="min-h-11 bg-primary hover:bg-primary/90" />
+          <StartTrialButton location="other" className="min-h-11" />
           <BookDemoButton location="other" className="min-h-11 border-primary text-primary hover:bg-primary/10" />
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2">

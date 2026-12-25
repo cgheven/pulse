@@ -1,24 +1,9 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Figtree, Fraunces, Gabarito, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
+import { Figtree, Gabarito, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
 import { CookieConsent } from '@/components/cookie-consent'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
-
-// Variable font: one file covers 400-700, so we drop the per-weight downloads
-// and the never-used italic axis. Keeps the critical path light for the LCP H1.
-const display = Fraunces({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-fraunces',
-})
-
-const sans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-plex-sans',
-  weight: ['400', '500', '600', '700'],
-})
 
 // Mono is only small uppercase labels/eyebrows, never the LCP, so keep it off
 // the preload list to free critical-path bandwidth; it loads with swap on use.
@@ -30,9 +15,9 @@ const mono = IBM_Plex_Mono({
   preload: false,
 })
 
-// v2 redesign type system (homepage first, rolling out page by page). Gabarito is the
-// display face, Figtree the body. Loaded globally as CSS variables but only applied
-// inside the redesigned surfaces, so un-converted pages keep Fraunces/Plex untouched.
+// v2 type system, now site-wide. Gabarito is the display face (--font-display), Figtree the
+// body (--font-sans); the old Fraunces/Plex Sans faces were removed once every surface moved
+// to these. IBM Plex Mono stays for the small uppercase eyebrow labels (--font-mono).
 const displayV2 = Gabarito({
   subsets: ['latin'],
   display: 'swap',
@@ -107,7 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      className={`${sans.variable} ${display.variable} ${mono.variable} ${displayV2.variable} ${sansV2.variable} promo-open bg-background max-w-full overflow-x-clip`}
+      className={`${mono.variable} ${displayV2.variable} ${sansV2.variable} promo-open bg-background max-w-full overflow-x-clip`}
     >
       <body className="antialiased">
         {/* No-flash: hide the announcement bar before paint for visitors who dismissed it,

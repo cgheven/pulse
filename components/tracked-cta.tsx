@@ -2,9 +2,19 @@
 
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { trackDemoRequested, trackSignIn, trackStartTrial, trackWhatsappDemo, type CtaLocation } from '@/lib/analytics'
 import { routes } from '@/lib/navigation'
 import { buildSignupUrl, SIGN_IN_URL, WHATSAPP_DEMO_URL } from '@/lib/site'
+
+/**
+ * v2 brand rule: the primary "Start free trial" conversion CTA is yellow (#ffbe1a) with
+ * navy (#0b1f4b) text, bold. Applied last so it wins over any background/hover a caller
+ * passes (legacy navy bg-primary styling), while layout classes (sizing, width) are kept.
+ * Only the filled `default` variant gets it; `outline` stays a navy secondary button.
+ */
+const PRIMARY_CTA_CLASS =
+  'bg-[#ffbe1a] font-semibold text-[#0b1f4b] hover:bg-[#ffd566]'
 
 /** Plan state carried to signup so app.yourpulse.io/signup can preselect it. */
 export type SignupParams = {
@@ -39,7 +49,7 @@ export function StartTrialButton({
     <Button
       size={size}
       variant={variant}
-      className={className}
+      className={cn(className, variant === 'default' && PRIMARY_CTA_CLASS)}
       nativeButton={false}
       render={
         <a

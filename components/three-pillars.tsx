@@ -146,7 +146,7 @@ export function TwoWaysToStart() {
             <StartTrialButton
               location="other"
               size="lg"
-              className="mt-6 min-h-12 w-full whitespace-normal bg-primary hover:bg-primary/90"
+              className="mt-6 min-h-12 w-full whitespace-normal"
               signupParams={{ track: 'full_pms' }}
             >
               Start with the full platform

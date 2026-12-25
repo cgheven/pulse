@@ -299,7 +299,7 @@ export default function PricingGrid({
                 <StartTrialButton
                   location="pricing"
                   size="lg"
-                  className="min-h-11 w-full whitespace-normal bg-primary hover:bg-primary/90"
+                  className="min-h-11 w-full whitespace-normal"
                   signupParams={{ region: region.code, billing }}
                 />
                 <p className="mt-3 text-center text-[13px] text-muted-foreground">
@@ -346,7 +346,7 @@ export default function PricingGrid({
                 <StartTrialButton
                   location="pricing"
                   size="lg"
-                  className="min-h-11 w-full whitespace-normal bg-primary hover:bg-primary/90"
+                  className="min-h-11 w-full whitespace-normal"
                   signupParams={{ track: 'ai_only', plan: 'ai_receptionist', billing, region: region.code }}
                 />
                 <p className="mt-3 text-center text-[13px] text-muted-foreground">
@@ -384,7 +384,7 @@ export default function PricingGrid({
                       location="pricing"
                       size="lg"
                       variant={plan.highlight ? 'default' : 'outline'}
-                      className={`min-h-11 w-full whitespace-normal ${plan.highlight ? 'bg-primary hover:bg-primary/90' : 'border-primary text-primary hover:bg-primary/10'}`}
+                      className={`min-h-11 w-full whitespace-normal ${plan.highlight ? '' : 'border-primary text-primary hover:bg-primary/10'}`}
                       signupParams={{ track: 'full_pms', plan: plan.id, billing, region: region.code }}
                     />
                   </div>

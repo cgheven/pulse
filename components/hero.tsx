@@ -20,7 +20,7 @@ export default function Hero() {
             <StartTrialButton
               location="hero"
               size="lg"
-              className="min-h-12 whitespace-normal bg-primary px-6 text-base hover:bg-primary/90"
+              className="min-h-12 whitespace-normal px-6 text-base"
             />
             <WhatsAppDemoButton
               location="hero"

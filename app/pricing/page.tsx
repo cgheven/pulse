@@ -44,7 +44,7 @@ export default function PricingPage() {
       <div className="bg-muted/30 px-4 pb-2 pt-24 sm:px-6 sm:pt-28 lg:px-8">
         <Link
           href={routes.lifetime}
-          className="group mx-auto flex max-w-6xl flex-col items-center justify-center gap-x-3 gap-y-1 rounded-2xl border-2 border-primary bg-primary/5 px-5 py-4 text-center transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row"
+          className="group mx-auto flex max-w-6xl flex-col items-center justify-center gap-x-3 gap-y-1 rounded-3xl border border-primary/20 bg-primary/5 px-6 py-5 text-center shadow-sm ring-1 ring-primary/5 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row"
         >
           <span className="inline-flex items-center gap-2 text-base font-semibold text-primary">
             <Sparkles className="h-4 w-4" aria-hidden="true" />

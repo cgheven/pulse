@@ -132,11 +132,11 @@ export default function Header() {
               size="sm"
               className="min-h-9 border-primary px-3 text-primary hover:bg-primary/10"
             />
-            <StartTrialButton location="header" size="sm" className="min-h-9 bg-primary px-3 hover:bg-primary/90" />
+            <StartTrialButton location="header" size="sm" className="min-h-9 px-3" />
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
-            <StartTrialButton location="header" size="sm" className="min-h-9 bg-primary px-3 hover:bg-primary/90">
+            <StartTrialButton location="header" size="sm" className="min-h-9 px-3">
               Free Trial
             </StartTrialButton>
             <button
@@ -213,7 +213,7 @@ export default function Header() {
               </ul>
               <div className="mt-4 flex flex-col gap-2.5">
                 <BookDemoButton location="header" className="min-h-12 border-primary text-primary hover:bg-primary/10" />
-                <StartTrialButton location="header" className="min-h-12 bg-primary hover:bg-primary/90" />
+                <StartTrialButton location="header" className="min-h-12" />
               </div>
               <p className="mt-3 text-center font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                 14-day free trial · no card required

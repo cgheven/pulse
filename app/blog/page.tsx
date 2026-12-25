@@ -77,7 +77,7 @@ export default function BlogIndexPage() {
       {/* Featured (latest) post as a full-width, two-column card. */}
       {featured ? (
         <section className="px-4 py-8 sm:px-6 lg:px-8">
-          <article className="mx-auto grid max-w-6xl items-center gap-8 rounded-2xl border border-border bg-card p-5 sm:p-7 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:p-9">
+          <article className="mx-auto grid max-w-6xl items-center gap-8 rounded-3xl border border-border bg-card p-5 shadow-[0_24px_60px_-40px_rgb(11_31_75/0.35)] sm:p-7 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:p-9">
             <Link href={postPath(featured.slug)} className="group block">
               <ProductScreenshot
                 src={featured.image.src}
@@ -148,15 +148,15 @@ export default function BlogIndexPage() {
       ) : null}
 
       {/* Browse by use case: useful internal links while the blog is small. */}
-      <section className="px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl border-t border-border pt-10">
+      <section className="mt-6 bg-muted px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl">
           <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Browse by use case</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {useCaseLinks.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="group flex items-center justify-between rounded-xl border border-border bg-card px-5 py-4 transition-colors hover:border-primary/40"
+                className="group flex items-center justify-between rounded-2xl border border-border bg-card px-5 py-4 transition-colors hover:border-primary/40 hover:shadow-[0_16px_40px_-32px_rgb(11_31_75/0.4)]"
               >
                 <span className="font-medium">{item.label}</span>
                 <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
