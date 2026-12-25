@@ -20,7 +20,7 @@ import {
   usd,
 } from '@/components/home-v2/data'
 import { trackFaqOpened, trackStartTrial, trackWhatsappDemo } from '@/lib/analytics'
-import { TRIAL_DAYS } from '@/lib/pricing'
+import { ENTERPRISE_FROM_PROPERTIES, TRIAL_DAYS } from '@/lib/pricing'
 import { buildSignupUrl, buildWhatsAppUrl, BOOK_DEMO_CALENDAR_URL } from '@/lib/site'
 
 function Paths({ list }: { list: PathSpec[] }) {
@@ -333,17 +333,10 @@ export default function HomeV2() {
 
   const roof = ROOFS[s.type]
 
-  // ---- pricing shared-state setters ----
+  // ---- pricing shared-state setters (pricing is per property, so these only move p) ----
   const lessProperty = () => patch({ p: Math.max(1, s.p - 1) })
-  const moreProperty = () => {
-    const q = Math.min(20, s.p + 1)
-    if (q > n) setS((prev) => ({ ...prev, p: q, n: q, act: {}, sel: 2 }))
-    else patch({ p: q })
-  }
-  const pickProperties = (q: number) => {
-    if (q > n) setS((prev) => ({ ...prev, p: q, n: q, act: {}, sel: 2 }))
-    else patch({ p: q })
-  }
+  const moreProperty = () => patch({ p: Math.min(ENTERPRISE_FROM_PROPERTIES, s.p + 1) })
+  const pickProperties = (q: number) => patch({ p: q })
 
   const scoped = `
 .homev2 .cta{transition:transform .15s}.homev2 .cta:hover{transform:translateY(-2px)}
@@ -844,13 +837,9 @@ export default function HomeV2() {
       {/* ===== PRICING (real data) ===== */}
       <PricingV2
         p={s.p}
-        n={n}
         yearly={s.yearly}
-        unit={unit}
-        one={one}
         roof={roof}
         setYearly={(y) => patch({ yearly: y })}
-        setRooms={setRooms}
         lessProperty={lessProperty}
         moreProperty={moreProperty}
         pickProperties={pickProperties}
