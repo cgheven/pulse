@@ -595,7 +595,7 @@ export default function HomeV2() {
                 Details saved for your team
               </div>
             </div>
-            <div className="text-base">It reads messages and voice notes in these languages.</div>
+            <div className="text-base">It reads messages and voice notes in 40+ languages, including these.</div>
           </div>
 
           {/* Ask Pulse */}

@@ -209,6 +209,30 @@ export const TALK: Record<string, { code: string; dir: 'ltr' | 'rtl'; label: str
       (n ? '40 dollar fi raat' : '250 dollar mahana') +
       ' hai. Yeh tasveerein dekhein. Aap ka naam kya hai?',
   },
+  fil: {
+    code: 'fil',
+    dir: 'ltr',
+    label: 'Filipino',
+    q: (b) => 'Hi po, may bakante po ba kayong ' + (b ? 'kama' : 'kwarto') + '? Magkano po?',
+    a: (n, b) =>
+      'Hello po! Oo, may bakanteng ' +
+      (b ? 'kama' : 'single room') +
+      '. ' +
+      (n ? '$40 kada gabi' : '$250 kada buwan') +
+      '. Narito ang mga litrato. Ano po ang pangalan ninyo?',
+  },
+  ceb: {
+    code: 'ceb',
+    dir: 'ltr',
+    label: 'Cebuano',
+    q: (b) => 'Hi, naa pa ba moy bakante nga ' + (b ? 'higdaanan' : 'kwarto') + '? Pila man?',
+    a: (n, b) =>
+      'Hello! Oo, naa pay bakante nga ' +
+      (b ? 'higdaanan' : 'single room') +
+      '. ' +
+      (n ? '$40 kada gabii' : '$250 kada bulan') +
+      '. Ania ang mga litrato. Unsa imong ngalan?',
+  },
 }
 
 /** The "one building, one day" timeline. */
