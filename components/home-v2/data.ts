@@ -185,18 +185,6 @@ export const TALK: Record<string, { code: string; dir: 'ltr' | 'rtl'; label: str
     a: (n, b) =>
       'Hello! Yes, a ' + (b ? 'bed' : 'single room') + ' is free. It is ' + (n ? '$40 a night' : '$250 a month') + '. Here are the photos. What is your name?',
   },
-  ur: {
-    code: 'ur',
-    dir: 'rtl',
-    label: 'اردو',
-    q: (b) => 'السلام علیکم، کیا کوئی ' + (b ? 'بیڈ' : 'کمرہ') + ' خالی ہے؟ کرایہ کتنا ہے؟',
-    a: (n, b) =>
-      'وعلیکم السلام! جی ہاں، ایک ' +
-      (b ? 'بیڈ' : 'سنگل کمرہ') +
-      ' خالی ہے۔ کرایہ ' +
-      (n ? '40 ڈالر فی رات' : '250 ڈالر ماہانہ') +
-      ' ہے۔ یہ تصاویر دیکھیں۔ آپ کا نام کیا ہے؟',
-  },
   ru: {
     code: 'ur-Latn',
     dir: 'ltr',
