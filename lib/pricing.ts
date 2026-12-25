@@ -180,7 +180,9 @@ export const regions: Region[] = [
   tiered('za', 'South Africa', 'ZAR', 'R', [749, 1399, 2499], 399, [449, 269], [9999, 18999, 32999]),
   tiered('bd', 'Bangladesh', 'USD', '$', [39, 69, 109], 17, [19, 12], [549, 899, 1499]),
   tiered('np', 'Nepal', 'USD', '$', [39, 69, 109], 17, [19, 12], [549, 899, 1499]),
-  tiered('ph', 'Philippines', 'USD', '$', [39, 69, 109], 17, [19, 12], [549, 899, 1499]),
+  // Philippines shares BD/NP's PMS and lifetime prices, but the AI Receptionist-only
+  // track is priced like the default market ($29 base / $19 per extra), not BD/NP's $19/$12.
+  tiered('ph', 'Philippines', 'USD', '$', [39, 69, 109], 17, [29, 19], [549, 899, 1499]),
   {
     code: 'pk',
     label: 'Pakistan',
