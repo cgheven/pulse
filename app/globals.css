@@ -41,9 +41,12 @@
   --color-ink-muted: var(--ink-muted);
   --color-ink-accent: var(--ink-accent);
   --color-ink-border: var(--ink-border);
-  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* v2 reskin: body in Figtree, headings/display in Gabarito, site-wide. These wrap the
+     next/font variables set on <html>. The homepage uses the scoped font-gabarito/font-figtree
+     utilities directly, so it is unaffected by these two. */
+  --font-sans: var(--ff-figtree), 'Figtree', 'Segoe UI', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', monospace;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, 'Times New Roman', serif;
+  --font-display: var(--ff-gabarito), 'Gabarito', ui-sans-serif, system-ui, sans-serif;
   /* v2 redesign type system (homepage first). Wraps the next/font variables
      (--ff-gabarito / --ff-figtree set on <html>), mirroring how --font-display wraps
      --font-fraunces. Utilities generated: font-gabarito, font-figtree. */
@@ -60,43 +63,47 @@
 
 :root {
   color-scheme: light;
-  --background: oklch(0.985 0.006 75);
-  --foreground: oklch(0.17 0.012 60);
-  --card: oklch(0.998 0.003 75);
-  --ink: oklch(0.18 0.012 65);
-  --ink-foreground: oklch(0.97 0.005 75);
-  --ink-muted: oklch(0.74 0.02 75);
-  --ink-accent: oklch(0.8 0.15 68);
-  --ink-border: oklch(1 0 0 / 12%);
-  --card-foreground: oklch(0.15 0.01 280);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.01 280);
-  --primary: oklch(0.54 0.167 45);
-  --primary-foreground: oklch(0.98 0.001 280);
-  --secondary: oklch(0.15 0.01 280);
-  --secondary-foreground: oklch(0.98 0.001 280);
-  --muted: oklch(0.92 0.001 280);
-  --muted-foreground: oklch(0.48 0.01 280);
-  --accent: oklch(0.54 0.167 45);
-  --accent-foreground: oklch(1 0 0);
+  /* v2 reskin palette: navy ink (#0b1f4b), sky/mist surfaces, accent blue (#1d4ed8),
+     yellow (#ffbe1a) reserved for primary CTAs. secondary/ink stay dark (now navy) so
+     existing dark sections keep their contrast instead of inverting. The .homev2 homepage
+     is scoped and uses its own inline colors, so it is unaffected by these tokens. */
+  --background: #ffffff;
+  --foreground: #0b1f4b;
+  --card: #ffffff;
+  --ink: #0b1f4b;
+  --ink-foreground: #eaf2ff;
+  --ink-muted: #9fb6da;
+  --ink-accent: #ffbe1a;
+  --ink-border: oklch(1 0 0 / 14%);
+  --card-foreground: #0b1f4b;
+  --popover: #ffffff;
+  --popover-foreground: #0b1f4b;
+  --primary: #0b1f4b;
+  --primary-foreground: #ffffff;
+  --secondary: #0b1f4b;
+  --secondary-foreground: #ffffff;
+  --muted: #eef4fb;
+  --muted-foreground: #46557c;
+  --accent: #1d4ed8;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.008 70);
-  --input: oklch(0.95 0.006 70);
-  --ring: oklch(0.54 0.167 45);
-  --chart-1: oklch(0.54 0.167 45);
-  --chart-2: oklch(0.15 0.01 280);
-  --chart-3: oklch(0.48 0.01 280);
-  --chart-4: oklch(0.65 0.1 280);
-  --chart-5: oklch(0.92 0.001 280);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.98 0.001 280);
-  --sidebar-foreground: oklch(0.15 0.01 280);
-  --sidebar-primary: oklch(0.54 0.167 45);
-  --sidebar-primary-foreground: oklch(0.98 0.001 280);
-  --sidebar-accent: oklch(0.54 0.167 45);
-  --sidebar-accent-foreground: oklch(1 0 0);
-  --sidebar-border: oklch(0.93 0.001 280);
-  --sidebar-ring: oklch(0.54 0.167 45);
+  --border: #d7e3f5;
+  --input: #eef4fb;
+  --ring: #1d4ed8;
+  --chart-1: #1d4ed8;
+  --chart-2: #0b1f4b;
+  --chart-3: #12804a;
+  --chart-4: #ffbe1a;
+  --chart-5: #bfe0ff;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b1f4b;
+  --sidebar-primary: #0b1f4b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1d4ed8;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #d7e3f5;
+  --sidebar-ring: #1d4ed8;
 }
 
 .dark {
