@@ -284,6 +284,24 @@ export function DollarMarketPage({ content }: { content: DollarMarketContent }) 
         </div>
       </section>
 
+      {/* In-body internal links to every segment this market serves, with descriptive
+          anchors, so the market pages pass relevance to the solution pages (not just via
+          the header/footer). */}
+      <section className="px-4 pb-2 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-border bg-muted/30 p-6 sm:p-8">
+          <h2 className="font-display text-[clamp(1.4rem,3vw,2rem)] font-medium leading-tight tracking-tight">
+            Built for every kind of shared accommodation in {country}
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+            Whatever you run, it is one platform for rooms, residents, rent and occupancy:{' '}
+            <A href={routes.sharedHousing}>HMOs and shared houses</A>, <A href={routes.hostel}>hostels</A>,{' '}
+            <A href={routes.student}>student accommodation</A>, <A href={routes.coliving}>co-living spaces</A>,{' '}
+            <A href={routes.pg}>PG and paying-guest housing</A> and <A href={routes.guesthouse}>guesthouses</A>. It also
+            answers resident and booking enquiries 24/7 with the <A href={routes.aiReceptionist}>WhatsApp AI receptionist</A>.
+          </p>
+        </div>
+      </section>
+
       <CtaBand
         heading={content.ctaHeading}
         text={content.ctaText}
