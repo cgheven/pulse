@@ -1,15 +1,6 @@
-import { AskPulseSection } from '@/components/ask-pulse'
-import Cta from '@/components/cta'
-import { DemoSection } from '@/components/demo-section'
-import Hero from '@/components/hero'
-import HomeFaq, { homeFaqs } from '@/components/home-faq'
-import MemberLedgerShowcase from '@/components/member-ledger-showcase'
-import Portfolio from '@/components/portfolio'
-import PricingGrid from '@/components/pricing-grid'
-import { RegionSuggestion } from '@/components/region-suggestion'
-import SiteShell from '@/components/site-shell'
-import { ThreePillars, TwoWaysToStart } from '@/components/three-pillars'
-import UseCases from '@/components/use-cases'
+import HomeV2 from '@/components/home-v2/home-v2'
+import { HOME_V2_FAQS } from '@/components/home-v2/data'
+import ShellV2 from '@/components/home-v2/shell-v2'
 import { getRegion, regionPlans } from '@/lib/pricing'
 import { jsonLdScript, marketHreflang, pageMetadata } from '@/lib/seo'
 import {
@@ -112,7 +103,7 @@ const jsonLd = {
     },
     {
       '@type': 'FAQPage',
-      mainEntity: homeFaqs.map((item) => ({
+      mainEntity: HOME_V2_FAQS.map((item) => ({
         '@type': 'Question',
         name: item.question,
         acceptedAnswer: { '@type': 'Answer', text: item.answer },
@@ -123,24 +114,9 @@ const jsonLd = {
 
 export default function Page() {
   return (
-    <SiteShell>
+    <ShellV2>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
-      <Hero />
-      <ThreePillars />
-      <DemoSection />
-      <UseCases />
-      <MemberLedgerShowcase />
-      <AskPulseSection />
-      <Portfolio />
-      <PricingGrid
-        heading="Pricing that grows with your portfolio"
-        subtitle="Two ways to buy: the AI Receptionist on its own, or the full PMS with it built in. Free trial, no card required. Annual billing saves 2 months."
-        geoAware
-      />
-      <TwoWaysToStart />
-      <HomeFaq />
-      <Cta />
-      <RegionSuggestion />
-    </SiteShell>
+      <HomeV2 />
+    </ShellV2>
   )
 }

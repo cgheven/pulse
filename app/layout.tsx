@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
+import { Figtree, Fraunces, Gabarito, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 import './globals.css'
 import { CookieConsent } from '@/components/cookie-consent'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site'
@@ -28,6 +28,23 @@ const mono = IBM_Plex_Mono({
   variable: '--font-plex-mono',
   weight: ['400', '500', '600'],
   preload: false,
+})
+
+// v2 redesign type system (homepage first, rolling out page by page). Gabarito is the
+// display face, Figtree the body. Loaded globally as CSS variables but only applied
+// inside the redesigned surfaces, so un-converted pages keep Fraunces/Plex untouched.
+const displayV2 = Gabarito({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--ff-gabarito',
+  weight: ['600', '700', '800'],
+})
+
+const sansV2 = Figtree({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--ff-figtree',
+  weight: ['400', '500', '600', '700'],
 })
 
 export const metadata: Metadata = {
@@ -90,7 +107,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      className={`${sans.variable} ${display.variable} ${mono.variable} promo-open bg-background max-w-full overflow-x-clip`}
+      className={`${sans.variable} ${display.variable} ${mono.variable} ${displayV2.variable} ${sansV2.variable} promo-open bg-background max-w-full overflow-x-clip`}
     >
       <body className="antialiased">
         {/* No-flash: hide the announcement bar before paint for visitors who dismissed it,

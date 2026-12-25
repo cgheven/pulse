@@ -44,6 +44,11 @@
   --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', monospace;
   --font-display: var(--font-fraunces), ui-serif, Georgia, 'Times New Roman', serif;
+  /* v2 redesign type system (homepage first). Wraps the next/font variables
+     (--ff-gabarito / --ff-figtree set on <html>), mirroring how --font-display wraps
+     --font-fraunces. Utilities generated: font-gabarito, font-figtree. */
+  --font-gabarito: var(--ff-gabarito), 'Gabarito', ui-sans-serif, system-ui, sans-serif;
+  --font-figtree: var(--ff-figtree), 'Figtree', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
