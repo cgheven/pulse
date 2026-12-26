@@ -518,9 +518,6 @@ export default function HomeV2() {
                 </a>
               )}
               </div>
-              <div className="text-center text-[13px]" style={{ color: C.muted }}>
-                Illustrative conversation.
-              </div>
             </div>
             <svg aria-hidden="true" viewBox="0 0 500 64" className="block w-full">
               <Paths list={roof} />
