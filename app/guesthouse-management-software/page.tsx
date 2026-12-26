@@ -17,7 +17,7 @@ import { SITE_NAME, SITE_URL } from '@/lib/site'
 const PATH = routes.guesthouse
 
 export const metadata = pageMetadata({
-  title: 'Guesthouse Management Software with AI Receptionist',
+  title: 'Guesthouse Software with AI Receptionist',
   description:
     'Guesthouse management software that answers and books guests 24/7 on WhatsApp, with one bill per guest and direct bookings. For guesthouses and small hotels.',
   path: PATH,

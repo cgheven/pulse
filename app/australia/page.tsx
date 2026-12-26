@@ -8,10 +8,10 @@ const PATH = routes.australia
 const NAME = 'Rooming House & Co-Living Management Software for Australia'
 
 export const metadata = pageMetadata({
-  title: 'Rooming House & Co-Living Management Software (Australia)',
+  title: 'Rooming House & Co-Living Software (Australia)',
   languages: marketHreflang,
   description:
-    'Rooming house, co-living and share house management software for Australia: rent by the room and bed, split utilities, deposits and every property, in one platform.',
+    'Rooming house, co-living and share house management software for Australia: rent by room and bed, split utilities, deposits and every property.',
   path: PATH,
 })
 

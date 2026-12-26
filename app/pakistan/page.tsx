@@ -29,7 +29,7 @@ import { SITE_URL } from '@/lib/site'
 const PATH = routes.pakistan
 
 export const metadata = pageMetadata({
-  title: 'Hostel & Accommodation Management Software in Pakistan',
+  title: 'Hostel Management Software in Pakistan',
   languages: marketHreflang,
   description:
     'Hostel management software for Pakistan. Manage rooms, residents, rent, payments, receipts and multiple branches in PKR with PulseHub.',

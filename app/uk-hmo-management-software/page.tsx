@@ -9,7 +9,7 @@ import { ClipboardList, CreditCard, Eye, ShieldCheck } from 'lucide-react'
 export const metadata = pageMetadata({
   title: 'HMO Management Software for UK Property Operators',
   description:
-    'Track HMO rooms, per-room rent, occupancy and safety-certificate compliance (gas, EICR, EPC, fire, HMO licence) across your portfolio with PulseHub. Plans from £25/month.',
+    'Track HMO rooms, per-room rent, occupancy and safety-certificate compliance (gas, EICR, EPC, fire, HMO licence) across your portfolio. Plans from £25/month.',
   path: routes.hmo,
 })
 

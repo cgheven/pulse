@@ -9,7 +9,7 @@ const PATH = routes.malaysia
 const NAME = 'Room Rental & Co-Living Management Software for Malaysia'
 
 export const metadata = pageMetadata({
-  title: 'Room Rental & Co-Living Management Software (Malaysia)',
+  title: 'Room Rental & Co-Living Software (Malaysia)',
   languages: marketHreflang,
   description:
     'Room rental, co-living and student accommodation software for Malaysia: rent by the room and bed, split utilities, deposits and every property, in one platform.',

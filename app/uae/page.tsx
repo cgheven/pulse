@@ -9,7 +9,7 @@ const PATH = routes.uae
 const NAME = 'Co-Living & Bedspace Management Software for the UAE'
 
 export const metadata = pageMetadata({
-  title: 'Co-Living & Bedspace Management Software (UAE)',
+  title: 'Co-Living & Bedspace Software (UAE)',
   languages: marketHreflang,
   description:
     'Co-living, bedspace and staff accommodation software for the UAE: rent by the room and bed, split electricity, deposits and every property, in one platform.',

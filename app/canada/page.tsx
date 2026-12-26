@@ -8,10 +8,10 @@ const PATH = routes.canada
 const NAME = 'Rooming House & Student Housing Management Software for Canada'
 
 export const metadata = pageMetadata({
-  title: 'Rooming House & Student Housing Management Software (Canada)',
+  title: 'Rooming House Management Software (Canada)',
   languages: marketHreflang,
   description:
-    'Rooming house, student housing and shared accommodation software for Canada: rent by the room and bed, split utilities, deposits and every property, in one platform.',
+    'Rooming house, student housing and shared accommodation software for Canada: rent by room and bed, split utilities, deposits and every property.',
   path: PATH,
 })
 

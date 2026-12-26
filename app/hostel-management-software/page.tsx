@@ -17,7 +17,7 @@ import { SITE_NAME, SITE_URL } from '@/lib/site'
 const PATH = routes.hostel
 
 export const metadata = pageMetadata({
-  title: 'Hostel Management Software for Dorm Beds & Rooms',
+  title: 'Hostel Software for Dorm Beds & Rooms',
   description:
     'Hostel management software for dorm beds and private rooms, let by the night or the month: one bill per guest, direct bookings and every hostel in one view.',
   path: PATH,

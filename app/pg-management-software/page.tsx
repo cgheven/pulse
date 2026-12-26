@@ -19,7 +19,7 @@ const PATH = routes.pg
 export const metadata = pageMetadata({
   title: 'PG Management Software',
   description:
-    'PG management software for paying-guest operators in India: rooms and beds, one bill per resident for rent, food and metered electricity, kitchen costs and every PG in one view.',
+    'PG management software for paying-guest operators in India: rooms and beds, one bill per resident for rent, food and electricity, and every PG in one view.',
   path: PATH,
 })
 

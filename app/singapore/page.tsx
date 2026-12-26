@@ -8,10 +8,10 @@ const PATH = routes.singapore
 const NAME = 'Co-Living & Room Rental Management Software for Singapore'
 
 export const metadata = pageMetadata({
-  title: 'Co-Living & Room Rental Management Software (Singapore)',
+  title: 'Co-Living & Room Rental Software (Singapore)',
   languages: marketHreflang,
   description:
-    'Co-living, student hostel and room rental management software for Singapore: rent by the room and bed, split utilities, deposits and every property, in one platform.',
+    'Co-living, student hostel and room rental management software for Singapore: rent by room and bed, split utilities, deposits and every property.',
   path: PATH,
 })
 

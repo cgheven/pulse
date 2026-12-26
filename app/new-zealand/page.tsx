@@ -8,10 +8,10 @@ const PATH = routes.newZealand
 const NAME = 'Boarding House & Student Accommodation Software for New Zealand'
 
 export const metadata = pageMetadata({
-  title: 'Boarding House & Student Accommodation Software (New Zealand)',
+  title: 'Boarding House Software (New Zealand)',
   languages: marketHreflang,
   description:
-    'Boarding house, flatting and student accommodation software for New Zealand: rent by the room and bed, split utilities, bonds and every property, in one platform.',
+    'Boarding house, flatting and student accommodation software for New Zealand: rent by room and bed, split utilities, bonds and every property.',
   path: PATH,
 })
 

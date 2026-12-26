@@ -19,10 +19,10 @@ import { SITE_URL } from '@/lib/site'
 const PATH = routes.philippines
 
 export const metadata = pageMetadata({
-  title: 'Dormitory & Bedspace Management Software for the Philippines',
+  title: 'Dormitory & Bedspace Software (Philippines)',
   languages: marketHreflang,
   description:
-    'Dormitory, boarding house and bedspace management software for the Philippines. Manage rooms, beds, tenants, rent, deposits and multiple branches in USD with PulseHub.',
+    'Dormitory, boarding house and bedspace management software for the Philippines. Manage rooms, beds, tenants, rent and deposits in USD with PulseHub.',
   path: PATH,
 })
 
