@@ -161,10 +161,28 @@ export default function HomeV2() {
 
   type Chat = { who1: string; msg1: string; who2: string; msg2: string; btn: string; go: () => void; flip?: boolean }
   let chat: Chat
+  const payer = night ? 'guests' : 'residents'
+  const payer1 = night ? 'guest' : 'resident'
+  const dueN = by.due.length
   if (k === 'due' && a !== 'sent')
-    chat = { who1: 'You', msg1: "Who hasn't paid?", who2: 'Ask Pulse', msg2: `${One} ${num} owes ${usd(P)}. Shall I remind them?`, btn: 'Send reminder', go: act(sel, 'sent') }
+    chat = {
+      who1: 'You',
+      msg1: night ? 'How much is still owed from stays?' : 'How much rent is outstanding this month?',
+      who2: 'Ask Pulse',
+      msg2: `${dueN} ${dueN === 1 ? payer1 + ' has' : payer + ' have'} not paid yet. Total pending: ${usd(dueN * P)}. Shall I send ${dueN === 1 ? 'a reminder' : 'reminders'}?`,
+      btn: dueN === 1 ? 'Send reminder' : 'Send reminders',
+      // Mark every due room as reminded, so "sent to all" matches what the building shows.
+      go: () => setS((prev) => ({ ...prev, act: { ...prev.act, ...Object.fromEntries(by.due.map((i) => [i, 'sent'])) } })),
+    }
   else if (k === 'due')
-    chat = { who1: `${One} ${num}`, msg1: 'Thanks. I just gave you the cash.', who2: 'Sent from your number', msg2: `Hi, your ${dueWord} of ${usd(P)} is due.`, btn: 'Record the payment', go: act(sel, 'paid'), flip: true }
+    chat = {
+      who1: 'You',
+      msg1: dueN === 1 ? 'Yes, send it.' : 'Yes, send reminders.',
+      who2: 'Ask Pulse',
+      msg2: `Reminders sent to all ${dueN} ${dueN === 1 ? payer1 : payer}.`,
+      btn: 'Record a payment',
+      go: act(sel, 'paid'),
+    }
   else if (a === 'paid')
     chat = { who1: 'You', msg1: `${One} ${num} paid ${usd(P)}.`, who2: 'Ask Pulse', msg2: 'Recorded. The receipt is on its way to them.', btn: next !== undefined ? `Next: ${one} ${no(next)}` : by.free.length ? `Now fill a free ${one}` : '', go: set({ sel: next !== undefined ? next : by.free[0] }) }
   else if (k === 'free' && a !== 'visit')
@@ -177,6 +195,8 @@ export default function HomeV2() {
   const sideAlign = (o: boolean) => (o ? 'flex-end' : 'flex-start')
   const sideBg = (o: boolean) => (o ? C.greenSent : W)
   const chatEnd = !chat.btn
+  // The AI party in the current exchange, shown in the chat header so it reads as a real thread.
+  const assistant = [chat.who1, chat.who2].includes('AI Receptionist') ? 'AI Receptionist' : 'Ask Pulse'
 
   const setRooms = (v: number) => {
     const q = Math.max(3, s.p, Math.min(100, v))
@@ -189,11 +209,12 @@ export default function HomeV2() {
       patch({ sel: l[(l.indexOf(sel) + 1) % l.length] })
     }
   }
-  const keys = ([
-    ['paid', 'Paid'],
-    ['due', 'Due'],
-    ['free', 'Free'],
-  ] as const).map(([x, l]) => ({ label: `${by[x].length} ${l}`, dot: fill[x], on: k === x, bg: k === x ? C.sky : C.mist, pick: cyc(by[x]) }))
+  // At-a-glance status summary for the building: count, label and status colour per state.
+  const glance = ([
+    ['paid', 'Paid', '#9a7a12'],
+    ['due', night ? 'Owing' : 'Rent due', C.R],
+    ['free', 'Free', C.muted2],
+  ] as const).map(([x, label, color]) => ({ count: by[x].length, label, color, on: k === x, pick: cyc(by[x]) }))
 
   const nm = s.name.trim()
   const sign = nm || (s.type ? `Your ${s.type === 'Co-living' ? 'co-living space' : s.type === 'HMO' || s.type === 'PG' ? s.type : s.type.toLowerCase()}` : 'Your property')
@@ -220,7 +241,7 @@ export default function HomeV2() {
   const finale = nm ? `Open ${nm} today` : 'Open your doors today'
   const hint = !by.due.length
     ? 'Everyone has paid. Imagine that in your own building.'
-    : `Yellow is paid, orange owes ${night ? 'money' : 'rent'}, dark is free. ${k !== 'due' ? 'Tap an orange one.' : a === 'sent' ? 'Now record the payment and turn the light on.' : 'Tap "Send reminder".'}`
+    : `Yellow is paid, orange owes ${night ? 'money' : 'rent'}, dark is free. ${k !== 'due' ? 'Tap an orange one.' : a === 'sent' ? 'Reminders are out. Now record a payment.' : `Tap "${dueN === 1 ? 'Send reminder' : 'Send reminders'}".`}`
 
   // ---- day scene ----
   const h = s.hour
@@ -455,7 +476,26 @@ export default function HomeV2() {
 
           {/* interactive building */}
           <div className="mx-auto flex min-w-0 w-full max-w-[560px] flex-col justify-end" style={{ gridArea: 'build' }}>
-            <div aria-live="polite" className="mb-3.5 flex min-h-[176px] flex-col justify-end gap-2 text-base leading-[1.35]">
+            <div className="mb-3.5 flex flex-col gap-2.5">
+              {/* WhatsApp-style chat header, so the exchange reads as a real thread */}
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full" style={{ background: G }}>
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
+                    <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z" />
+                  </svg>
+                </span>
+                <span className="flex min-w-0 flex-col leading-tight">
+                  <span className="font-gabarito text-[17px] font-extrabold">{assistant}</span>
+                  <span className="text-[13px]" style={{ color: C.muted }}>
+                    WhatsApp assistant
+                  </span>
+                </span>
+                <span className="ml-auto flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-bold" style={{ background: C.greenPale, color: '#14583a' }}>
+                  <span className="h-2 w-2 rounded-full" style={{ background: G }} />
+                  Online
+                </span>
+              </div>
+              <div aria-live="polite" className="flex min-h-[150px] flex-col justify-end gap-2 text-base leading-[1.35]">
               <div style={{ alignSelf: sideAlign(mine(chat.who1)), maxWidth: '84%', background: sideBg(mine(chat.who1)), borderRadius: 16, padding: '9px 15px' }}>
                 <div className="text-[14px] font-bold" style={{ color: C.muted2 }}>
                   {chat.who1}
@@ -477,6 +517,10 @@ export default function HomeV2() {
                   {endLabel}
                 </a>
               )}
+              </div>
+              <div className="text-center text-[13px]" style={{ color: C.muted }}>
+                Illustrative conversation.
+              </div>
             </div>
             <svg aria-hidden="true" viewBox="0 0 500 64" className="block w-full">
               <Paths list={roof} />
@@ -484,6 +528,26 @@ export default function HomeV2() {
             <div className="flex flex-col gap-3 bg-white px-4 pt-3">
               <div className="[overflow-wrap:anywhere] rounded-lg px-3 py-[5px] text-center font-gabarito text-[20px] font-bold leading-[1.3] text-white" style={{ background: N }}>
                 {sign}
+              </div>
+              {/* At a glance: big status numbers so the building reads as a live status board */}
+              <div className="grid grid-cols-3 gap-2">
+                {glance.map((g) => (
+                  <button
+                    key={g.label}
+                    type="button"
+                    onClick={g.pick}
+                    aria-pressed={g.on}
+                    className="rounded-xl py-2 text-center transition-colors"
+                    style={{ background: g.on ? C.sky : C.mist }}
+                  >
+                    <div className="font-gabarito text-[26px] font-extrabold leading-none" style={{ color: g.color }}>
+                      {g.count}
+                    </div>
+                    <div className="mt-1 text-[13px] font-semibold" style={{ color: C.muted2 }}>
+                      {g.label}
+                    </div>
+                  </button>
+                ))}
               </div>
               <div className="grid" style={{ gridTemplateColumns: `repeat(${c}, minmax(0, 1fr))`, gap: small ? '6px' : '10px' }}>
                 {windows.map((r, i) => (
@@ -511,13 +575,8 @@ export default function HomeV2() {
                   <circle cx="44" cy="44" r="3.5" fill="#ffbe1a" />
                   <path d="M16 18h28v14H16Z" fill={C.sky} />
                 </svg>
-                <div className="grid min-w-0 flex-1 grid-cols-3 gap-2 pb-3">
-                  {keys.map((kk2, i) => (
-                    <button key={i} type="button" onClick={kk2.pick} aria-pressed={kk2.on} className="flex min-h-[46px] items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-0.5 py-1.5 text-[15px] font-bold" style={{ background: kk2.bg, color: N }}>
-                      <span className="win-v2 h-[13px] w-[13px] flex-none rounded" style={{ background: kk2.dot }} />
-                      {kk2.label}
-                    </button>
-                  ))}
+                <div className="min-w-0 flex-1 pb-3 text-[15px] font-semibold leading-snug" style={{ color: C.muted2 }}>
+                  Tap a room, or a status above, to see what PulseHub shows you.
                 </div>
               </div>
             </div>
