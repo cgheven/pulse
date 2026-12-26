@@ -291,7 +291,7 @@ export default function GuidePage() {
               caption="The three required steps sit at the top: property details, pricing and payment methods. Everything below them is optional."
             />
 
-            <Card title="Step 1 — Property details (required)">
+            <Card title="Step 1: Property details (required)">
               <p>
                 Name, address, city, area, phone, email, capacity, and who can live here. This is what appears on
                 receipts and your public pages, so write the name as residents would recognise it.
@@ -299,7 +299,7 @@ export default function GuidePage() {
             </Card>
             <Shot src="/guide/04-settings-property.png" alt="The property details step" label="Property details" />
 
-            <Card title="Step 2 — Package pricing & charges (required)">
+            <Card title="Step 2: Package pricing & charges (required)">
               <p>
                 <strong>Seater Pricing</strong> is the quick way: set a rent and deposit per seat count, for a 1 seater,
                 2 seater, and so on, and every room prices itself. You never price a room by hand.
@@ -331,7 +331,7 @@ export default function GuidePage() {
               caption="Seater Pricing. Leave a deposit blank and it falls back to the Default Security Deposit set further down."
             />
 
-            <Card title="Step 3 — Payment methods (required)">
+            <Card title="Step 3: Payment methods (required)">
               <p>
                 The accounts you want residents to pay into. These are printed on rent reminders, and when you record a
                 payment you pick which of them the money landed in, which is what makes your reconciliation tie back to a
