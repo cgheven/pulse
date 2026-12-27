@@ -2,7 +2,7 @@
 
 import { C } from '@/components/home-v2/data'
 import { trackStartTrial, trackWhatsappDemo } from '@/lib/analytics'
-import { buildSignupUrl, WHATSAPP_DEMO_URL } from '@/lib/site'
+import { buildSignupUrl, WHATSAPP_SETUP_URL } from '@/lib/site'
 
 /** Mobile-only sticky bottom CTA bar (the mockup's `.bar`), hidden on md+ where the
  *  floating WhatsApp button and header CTAs take over. */
@@ -21,7 +21,7 @@ export default function StickyCtaV2() {
         Start free trial
       </a>
       <a
-        href={WHATSAPP_DEMO_URL}
+        href={WHATSAPP_SETUP_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Set up on WhatsApp"

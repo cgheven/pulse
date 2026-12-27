@@ -74,6 +74,14 @@ export const WHATSAPP_URL = buildWhatsAppUrl('Hi PulseHub, I would like to know 
 export const WHATSAPP_DEMO_MESSAGE = 'Do you have a room this weekend?'
 export const WHATSAPP_DEMO_URL = buildWhatsAppUrl(WHATSAPP_DEMO_MESSAGE)
 
+/**
+ * Owner-intent opener for "Set up on WhatsApp" CTAs. Unlike the guest-style demo
+ * message above, this is what a property owner (the site visitor) sends to start
+ * with PulseHub, so the pre-filled text matches the button's intent.
+ */
+export const WHATSAPP_SETUP_MESSAGE = 'Hi PulseHub, set up my property.'
+export const WHATSAPP_SETUP_URL = buildWhatsAppUrl(WHATSAPP_SETUP_MESSAGE)
+
 /** Official brand profiles. Used for Organization sameAs (entity disambiguation) and the footer. */
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/yourpulse-io'
 export const YOUTUBE_URL = 'https://www.youtube.com/@PulsehubSoftwares'

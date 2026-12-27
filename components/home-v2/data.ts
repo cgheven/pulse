@@ -55,6 +55,7 @@ export const ROOFS: Record<string, PathSpec[]> = {
     sh('M0 50h500v14H0Z', R),
   ],
   Hostel: [TANK, sh('M410 50V8M410 12h34M410 22h24', '', N, 5), sh('M0 48h500v16H0Z', R)],
+  Dormitory: [TANK, sh('M410 50V8M410 12h34M410 22h24', '', N, 5), sh('M0 48h500v16H0Z', R)],
   PG: [
     TANK,
     sh('M190 50V8M430 50V8M190 12q120 10 240 0', '', N, 4),
@@ -84,7 +85,7 @@ export const ART: Record<string, PathSpec[]> = {
   visit: [sh('M46 4h30v24H46Z', Y), sh('m54 16 5 5 9-10', '', N, 3.5)],
 }
 
-export type PropertyType = '' | 'HMO' | 'Co-living' | 'Hostel' | 'PG' | 'Guesthouse'
+export type PropertyType = '' | 'HMO' | 'Co-living' | 'Hostel' | 'Dormitory' | 'PG' | 'Guesthouse'
 
 export const TYPES: Record<PropertyType, { sub: string; on: string[]; many: string }> = {
   '': {
@@ -106,6 +107,11 @@ export const TYPES: Record<PropertyType, { sub: string; on: string[]; many: stri
     sub: 'Beds, fees, meals and attendance on your phone. AI answers new residents day and night.',
     on: ['rooms', 'rent', 'meals'],
     many: 'Hostel owners',
+  },
+  Dormitory: {
+    sub: 'Beds, fees, meals and attendance on your phone. AI answers new residents day and night.',
+    on: ['rooms', 'rent', 'meals'],
+    many: 'Dormitory owners',
   },
   PG: {
     sub: 'Beds, rent, deposits and food on your phone. AI answers new residents day and night.',

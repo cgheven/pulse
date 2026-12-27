@@ -103,7 +103,7 @@ export default function HomeV2() {
   // ---- derived values (ported from the mockup's renderVals) ----
   const T = TYPES[s.type]
   const night = s.type === 'Guesthouse'
-  const bunks = s.type === 'Hostel' || s.type === 'PG'
+  const bunks = s.type === 'Hostel' || s.type === 'PG' || s.type === 'Dormitory'
   const P = night ? 40 : 250
   const rate = night ? '$40 a night' : '$250 a month'
   const dueWord = night ? 'stay' : 'rent'
@@ -220,7 +220,7 @@ export default function HomeV2() {
   const sign = nm || (s.type ? `Your ${s.type === 'Co-living' ? 'co-living space' : s.type === 'HMO' || s.type === 'PG' ? s.type : s.type.toLowerCase()}` : 'Your property')
   const touchedState = n !== 15 || s.type
   const waText =
-    'Hi, I want to start.' +
+    'Hi PulseHub, set up my property.' +
     (nm ? ` Property: ${nm}.` : '') +
     (s.type ? ` Type: ${s.type}.` : '') +
     (touchedState || nm ? `${bunks ? ' Beds: ' : ' Rooms: '}${n}.` : '') +
@@ -237,7 +237,7 @@ export default function HomeV2() {
   ]
 
   const waLabel = nm ? `Set up ${nm}` : touchedState ? `Set up my ${n} ${unit}` : 'Set up on WhatsApp'
-  const endLabel = nm ? `Set up ${nm}` : `Set up my ${s.type ? { HMO: 'HMO', 'Co-living': 'co-living space', Hostel: 'hostel', PG: 'PG', Guesthouse: 'guesthouse' }[s.type] : 'property'}`
+  const endLabel = nm ? `Set up ${nm}` : `Set up my ${s.type ? { HMO: 'HMO', 'Co-living': 'co-living space', Hostel: 'hostel', Dormitory: 'dormitory', PG: 'PG', Guesthouse: 'guesthouse' }[s.type] : 'property'}`
   const finale = nm ? `Open ${nm} today` : 'Open your doors today'
   const hint = !by.due.length
     ? 'Everyone has paid. Imagine that in your own building.'
@@ -362,6 +362,7 @@ export default function HomeV2() {
   const scoped = `
 .homev2 .cta{transition:transform .15s}.homev2 .cta:hover{transform:translateY(-2px)}
 .homev2 .win-v2{transition:background .45s}.homev2 .sky-v2{transition:background .6s}
+.homev2 .floor-v2{grid-template-columns:repeat(4,minmax(0,1fr))}
 .homev2 button:focus-visible,.homev2 a:focus-visible,.homev2 summary:focus-visible,.homev2 input:focus-visible,.homev2 select:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
 .homev2 .slide-v2{accent-color:#0b1f4b;height:44px;width:100%;margin:0;cursor:pointer}
 .homev2 .hero-v2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"copy build" "form build" "cta build";grid-template-rows:auto auto 1fr;column-gap:64px;row-gap:26px}
@@ -776,7 +777,7 @@ export default function HomeV2() {
             <svg aria-hidden="true" viewBox="0 0 500 64" className="block max-h-[150px] w-full">
               <Paths list={roof} />
             </svg>
-            <div className="floor-v2 grid gap-2 p-2" style={{ background: N, gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
+            <div className="floor-v2 grid gap-2 p-2" style={{ background: N }}>
               {ROOM_CARDS.map((card) => {
                 const state = kk[card.key]
                 return (
@@ -795,7 +796,7 @@ export default function HomeV2() {
                       ))}
                     </svg>
                     <span>
-                      <b className="block font-gabarito text-[21px] leading-[1.15]">{card.title}</b>
+                      <b className="block font-gabarito text-[21px] leading-[1.15] break-words">{card.title}</b>
                       <span className="fline">{card.line}</span>
                     </span>
                   </button>
