@@ -44,7 +44,7 @@ export default function HeaderV2() {
         </nav>
         <div className="flex items-center gap-2.5">
           <Link
-            className="hidden whitespace-nowrap rounded-xl border-2 px-[16px] py-[9px] text-base font-bold no-underline sm:inline-block"
+            className="inline-block whitespace-nowrap rounded-xl border-2 px-[16px] py-[9px] text-base font-bold no-underline"
             style={{ borderColor: C.N, color: C.N }}
             href={routes.bookDemo}
             onClick={() => trackDemoRequested('header')}
@@ -52,7 +52,7 @@ export default function HeaderV2() {
             Book a Demo
           </Link>
           <a
-            className="cta whitespace-nowrap rounded-xl px-[18px] py-[11px] text-base font-bold text-white no-underline"
+            className="cta hidden whitespace-nowrap rounded-xl px-[18px] py-[11px] text-base font-bold text-white no-underline sm:inline-block"
             style={{ background: C.N }}
             href={buildSignupUrl()}
             onClick={() => trackStartTrial('header')}

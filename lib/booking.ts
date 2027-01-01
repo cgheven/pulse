@@ -10,7 +10,13 @@
  * local time.
  */
 
-export const SLOT_MINUTES = 30
+export const SLOT_MINUTES = 15
+
+/**
+ * Accommodation types offered in the booking form. Shared by the client picker
+ * and the server-side validation so the two lists can never drift apart.
+ */
+export const PROPERTY_TYPES = ['Hostel', 'Dormitory', 'PG', 'Guesthouse', 'HMO', 'Other'] as const
 
 /**
  * Host availability window, in the host timezone. Editable here (or override the
@@ -20,7 +26,7 @@ export const SLOT_MINUTES = 30
 export const HOST_TIMEZONE = 'Europe/London'
 export const WORK_DAYS = [1, 2, 3, 4, 5] // Mon–Fri
 export const WORK_START_HOUR = 9 // 09:00 host local
-export const WORK_END_HOUR = 17 // 17:00 host local (last slot starts 16:30)
+export const WORK_END_HOUR = 17 // 17:00 host local (last slot starts 16:45)
 
 /** Booking window: earliest notice and how far ahead visitors can book. */
 export const MIN_LEAD_MINUTES = 120 // no slots sooner than 2 hours from now

@@ -10,7 +10,7 @@
  * visitor off to an external Google booking page.
  */
 
-import { slotsForHostDate, hostDateKey } from '@/lib/booking'
+import { PROPERTY_TYPES, slotsForHostDate, hostDateKey } from '@/lib/booking'
 import {
   BookingConfigError,
   createDemoEvent,
@@ -22,7 +22,6 @@ import { APP_ORIGIN, CONTACT_EMAIL } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
-const PROPERTY_TYPES = ['HMO', 'Dormitory', 'PG', 'Hostel', 'Guesthouse', 'Other']
 const ROLES = ['Owner', 'Manager', 'Employee', 'Other']
 const ADD_MEET = true // matches the "Yes, add Google Meet" decision
 
@@ -58,12 +57,13 @@ export async function POST(request: Request) {
   const slotStart = str('slotStart')
   const slotEnd = str('slotEnd')
 
+  // Lean form: only name, WhatsApp, email and property type are required.
+  // businessName / role / city / propertyCount / message are optional extras.
   if (!contactName) return bad('Please tell us your name.')
-  if (!businessName) return bad('Please add your business or property name.')
   if (!email || !EMAIL_RE.test(email)) return bad('Please add a valid email for the calendar invite.')
   if (!phone) return bad('Please add a phone or WhatsApp number.')
-  if (!PROPERTY_TYPES.includes(propertyType)) return bad('Please choose what you are running.')
-  if (!ROLES.includes(role)) return bad('Please choose your role.')
+  if (!(PROPERTY_TYPES as readonly string[]).includes(propertyType)) return bad('Please choose what you are running.')
+  if (role && !ROLES.includes(role)) return bad('Please choose a valid role.')
   if (!slotStart || !slotEnd) return bad('Please pick a time for your demo.')
 
   const start = new Date(slotStart)
@@ -97,8 +97,11 @@ export async function POST(request: Request) {
     }
 
     // 3. Create the event; Google sends invites to both parties.
+    const who = businessName
+      ? `${contactName}${role ? ` (${role})` : ''} from ${businessName}`
+      : `${contactName}${role ? ` (${role})` : ''}`
     const descriptionLines = [
-      `PulseHub demo with ${contactName} (${role}) from ${businessName}.`,
+      `PulseHub demo with ${who}.`,
       propertyType ? `Running: ${propertyType}` : '',
       propertyCount ? `Properties: ${propertyCount}` : '',
       city ? `Location: ${city}` : '',
@@ -112,7 +115,7 @@ export async function POST(request: Request) {
       endIso: end.toISOString(),
       attendeeEmail: email,
       attendeeName: contactName,
-      summary: `PulseHub demo · ${businessName}`,
+      summary: `PulseHub demo · ${businessName || contactName}`,
       description: descriptionLines.join('\n'),
       addMeet: ADD_MEET,
     })

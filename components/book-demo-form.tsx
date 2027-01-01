@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, ChevronDown, ChevronLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { trackDemoSubmitted } from '@/lib/analytics'
-import type { Slot } from '@/lib/booking'
+import { PROPERTY_TYPES, type Slot } from '@/lib/booking'
 import { BOOK_DEMO_ENDPOINT, CONTACT_EMAIL } from '@/lib/site'
 
 type Step = 'details' | 'slot' | 'booked'
@@ -12,14 +12,9 @@ type Status = 'idle' | 'submitting' | 'error'
 
 type Details = {
   contactName: string
-  businessName: string
   propertyType: string
-  role: string
-  city: string
   phone: string
   email: string
-  propertyCount: string
-  message: string
   contactRef2: string
 }
 
@@ -31,21 +26,13 @@ const selectClass =
   'w-full appearance-none rounded-lg border border-border bg-card py-2.5 pl-3.5 pr-10 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const labelClass = 'mb-1.5 block text-sm font-medium text-foreground/80'
 
-const PROPERTY_TYPES = ['HMO', 'Dormitory', 'PG', 'Hostel', 'Guesthouse', 'Other'] as const
-const ROLES = ['Owner', 'Manager', 'Employee', 'Other'] as const
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const emptyDetails: Details = {
   contactName: '',
-  businessName: '',
   propertyType: '',
-  role: '',
-  city: '',
   phone: '',
   email: '',
-  propertyCount: '',
-  message: '',
   contactRef2: '',
 }
 
@@ -223,12 +210,10 @@ export function BookDemoForm() {
 
   function validateDetails(): string | null {
     if (!details.contactName.trim()) return 'Please tell us your name.'
-    if (!details.businessName.trim()) return 'Please add your business or property name.'
+    if (!details.phone.trim()) return 'Please add a WhatsApp or phone number.'
     if (!EMAIL_RE.test(details.email.trim())) return 'Please add a valid email for the calendar invite.'
-    if (!details.phone.trim()) return 'Please add a phone or WhatsApp number.'
     if (!PROPERTY_TYPES.includes(details.propertyType as (typeof PROPERTY_TYPES)[number]))
       return 'Please choose what you are running.'
-    if (!ROLES.includes(details.role as (typeof ROLES)[number])) return 'Please choose your role.'
     return null
   }
 
@@ -382,7 +367,7 @@ export function BookDemoForm() {
 
         <div>
           <h2 className="font-display text-xl font-medium tracking-tight">Pick a time</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Times are shown in your timezone. A 30-minute demo.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Times are shown in your timezone. A quick 15-minute walkthrough.</p>
         </div>
 
         <div>
@@ -480,7 +465,7 @@ export function BookDemoForm() {
                 : 'Pick a time to confirm'}
           </Button>
           <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
-            Invite sent to both of us · Google Meet included
+            Invite sent to both of us · 15 min · Google Meet included
           </p>
         </div>
       </div>
@@ -493,11 +478,15 @@ export function BookDemoForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contactName" className={labelClass}>Your name <span className="text-primary">*</span></label>
-          <input id="contactName" name="contactName" type="text" required maxLength={100} autoComplete="name" className={fieldClass} placeholder="e.g. James Smith" value={details.contactName} onChange={(e) => setField('contactName', e.target.value)} />
+          <input id="contactName" name="contactName" type="text" required maxLength={100} autoComplete="name" className={fieldClass} placeholder="Your full name" value={details.contactName} onChange={(e) => setField('contactName', e.target.value)} />
         </div>
         <div>
-          <label htmlFor="businessName" className={labelClass}>Business or property name <span className="text-primary">*</span></label>
-          <input id="businessName" name="businessName" type="text" required maxLength={150} autoComplete="organization" className={fieldClass} placeholder="e.g. Oakwood House" value={details.businessName} onChange={(e) => setField('businessName', e.target.value)} />
+          <label htmlFor="phone" className={labelClass}>WhatsApp number <span className="text-primary">*</span></label>
+          <input id="phone" name="phone" type="tel" required maxLength={30} autoComplete="tel" className={fieldClass} placeholder="e.g. +63 917 123 4567" value={details.phone} onChange={(e) => setField('phone', e.target.value)} />
+        </div>
+        <div>
+          <label htmlFor="email" className={labelClass}>Email <span className="text-primary">*</span></label>
+          <input id="email" name="email" type="email" required maxLength={254} autoComplete="email" className={fieldClass} placeholder="you@example.com" value={details.email} onChange={(e) => setField('email', e.target.value)} />
         </div>
         <div>
           <label htmlFor="propertyType" className={labelClass}>What are you running? <span className="text-primary">*</span></label>
@@ -511,39 +500,6 @@ export function BookDemoForm() {
             <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           </div>
         </div>
-        <div>
-          <label htmlFor="role" className={labelClass}>Your role <span className="text-primary">*</span></label>
-          <div className="relative">
-            <select id="role" name="role" required value={details.role} onChange={(e) => setField('role', e.target.value)} className={selectClass}>
-              <option value="" disabled>Select one</option>
-              {ROLES.map((role) => (
-                <option key={role} value={role}>{role}</option>
-              ))}
-            </select>
-            <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          </div>
-        </div>
-        <div>
-          <label htmlFor="city" className={labelClass}>City or country</label>
-          <input id="city" name="city" type="text" maxLength={100} className={fieldClass} placeholder="e.g. Manchester, UK" value={details.city} onChange={(e) => setField('city', e.target.value)} />
-        </div>
-        <div>
-          <label htmlFor="phone" className={labelClass}>Phone or WhatsApp <span className="text-primary">*</span></label>
-          <input id="phone" name="phone" type="tel" required autoComplete="tel" className={fieldClass} placeholder="e.g. 07700 900123" value={details.phone} onChange={(e) => setField('phone', e.target.value)} />
-        </div>
-        <div>
-          <label htmlFor="email" className={labelClass}>Email <span className="text-primary">*</span></label>
-          <input id="email" name="email" type="email" required maxLength={254} autoComplete="email" className={fieldClass} placeholder="you@example.com" value={details.email} onChange={(e) => setField('email', e.target.value)} />
-        </div>
-        <div>
-          <label htmlFor="propertyCount" className={labelClass}>Number of properties</label>
-          <input id="propertyCount" name="propertyCount" type="number" min={1} max={999} className={fieldClass} placeholder="e.g. 3" value={details.propertyCount} onChange={(e) => setField('propertyCount', e.target.value)} />
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="message" className={labelClass}>Anything you would like us to know?</label>
-        <textarea id="message" name="message" rows={4} maxLength={1000} className={fieldClass} placeholder="e.g. Managing 3 HMOs, around 24 rooms." value={details.message} onChange={(e) => setField('message', e.target.value)} />
       </div>
 
       {/* Honeypot: hidden and off-screen, must stay empty. */}
@@ -572,7 +528,7 @@ export function BookDemoForm() {
               : 'Continue to pick a time'}
         </Button>
         <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
-          {configured === false ? 'No card required · a real person will follow up' : 'No card required · 30-minute demo'}
+          {configured === false ? 'No card required · we will follow up' : 'No card required · 15 min'}
         </p>
       </div>
     </form>
