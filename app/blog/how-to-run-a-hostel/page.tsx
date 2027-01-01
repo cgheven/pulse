@@ -253,7 +253,8 @@ export default function HowToRunAHostelPost() {
             <A href="/blog/what-is-a-property-management-system">what a property management system is</A>, or see the
             product for a single market, such as{' '}
             <A href="/blog/hostel-management-software-nigeria">Nigeria</A> or{' '}
-            <A href="/blog/hostel-management-software-pakistan">Pakistan</A>.
+            <A href="/blog/hostel-management-software-pakistan">Pakistan</A>. For a backpacker hostel specifically, see{' '}
+            <A href="/blog/backpacker-hostel-management-software">backpacker hostel management software</A>.
           </P>
 
           <Box title="In short">

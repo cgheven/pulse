@@ -20,7 +20,7 @@ const PATH = routes.student
 export const metadata = pageMetadata({
   title: 'Student Accommodation Management Software',
   description:
-    'Student accommodation and dormitory management software that scales from one property to a large portfolio: rooms, beds, rent and deposits. Free 14-day trial.',
+    'Student accommodation and student housing software that scales from one property to a large portfolio: rooms, beds, rent and deposits. Free 14-day trial.',
   path: PATH,
 })
 
@@ -564,6 +564,12 @@ export default function StudentPage() {
             New to running accommodation on software? Read our guide to{' '}
             <A href="/blog/student-accommodation-management">student accommodation management</A>, or compare your
             options with <A href="/blog/how-to-choose-student-accommodation-management-software">how to choose student accommodation management software</A>.
+          </p>
+          <p className="text-base leading-relaxed text-muted-foreground">
+            Going deeper: keep beds full across the academic year with{' '}
+            <A href="/blog/student-accommodation-occupancy-management">student accommodation occupancy management</A>,
+            chase arrears with <A href="/blog/student-accommodation-rent-collection">student accommodation rent collection</A>,
+            or see the larger-scale angle in <A href="/blog/pbsa-management-software">PBSA management software</A>.
           </p>
         </div>
       </section>

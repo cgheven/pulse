@@ -1,15 +1,15 @@
+import { Check } from 'lucide-react'
 import { CtaBand } from '@/components/cta-band'
 import { CardGrid } from '@/components/card-grid'
-import { ProductScreenshot } from '@/components/feature-showcase'
+import { ProductScreenshot, PhoneShot } from '@/components/feature-showcase'
 import { featureGroups } from '@/components/features'
 import { PageHero } from '@/components/page-hero'
-import { DashboardImage } from '@/components/product-visual'
 import { ProductVideo } from '@/components/product-video'
 import { PublicWebsiteSection } from '@/components/public-website-section'
 import SiteShell from '@/components/site-shell'
 import { jsonLdScript, pageMetadata } from '@/lib/seo'
 import { routes } from '@/lib/navigation'
-import { screenshots } from '@/lib/screenshots'
+import { screenshots, ukScreenshots } from '@/lib/screenshots'
 import { SITE_URL } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import type { ReactNode } from 'react'
@@ -112,32 +112,72 @@ export default function FeaturesPage() {
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
       <PageHero
+        split
         eyebrow="The platform"
-        heading="Accommodation operations in one platform"
-        text="Rooms, residents, rent, maintenance and multiple properties, for HMO, student, co-living and hostel operators."
+        heading="Every accommodation management feature, in one platform"
+        text="Rooms, residents, rent, maintenance, accounts and multiple properties, plus a WhatsApp AI receptionist, for HMO, student, co-living and hostel operators."
         visual={
-          <figure className="min-w-0">
-            <DashboardImage priority label="Portfolio overview" sizes="(max-width: 1023px) calc(100vw - 2rem), 42rem" />
-            <figcaption className="mt-3 font-mono text-xs uppercase tracking-wide text-muted-foreground">
-              Collections · occupancy · deposits · pending payments · expenses
+          <figure className="relative m-0 min-w-0 pb-10 pr-2 sm:pb-12">
+            <ProductScreenshot
+              src={ukScreenshots.dashboard.src}
+              alt={ukScreenshots.dashboard.alt}
+              width={ukScreenshots.dashboard.width}
+              height={ukScreenshots.dashboard.height}
+              priority
+              label="Portfolio · collections, occupancy & profit"
+              sizes="(max-width: 1023px) calc(100vw - 2rem), 40rem"
+            />
+            <PhoneShot
+              src={ukScreenshots.mobileDashboard.src}
+              alt={ukScreenshots.mobileDashboard.alt}
+              width={ukScreenshots.mobileDashboard.width}
+              height={ukScreenshots.mobileDashboard.height}
+              priority
+              className="absolute -bottom-2 right-0 w-[40%] max-w-[11.5rem] sm:-bottom-4"
+              sizes="(max-width: 1023px) 36vw, 11.5rem"
+            />
+            <figcaption className="absolute bottom-0 left-0 font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+              The same dashboard, desktop and phone
             </figcaption>
           </figure>
         }
       />
+
+      <section aria-label="What is in the platform" className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div className="mx-auto max-w-5xl">
+          <p className="mb-5 text-center font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Seven connected modules, one login
+          </p>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {featureGroups.map((group) => (
+              <li key={group.id}>
+                <a
+                  href={`#${group.id}`}
+                  className="flex h-full items-center gap-2.5 rounded-xl border border-border bg-card px-4 py-3.5 text-sm font-semibold leading-snug shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                >
+                  <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span>{group.heading}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {featureGroups.map((group, index) => {
         const visual = groupVisuals[group.id]
         return (
           <section
             key={group.id}
             id={group.id}
-            className={cn('scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16 lg:px-8', index > 0 && 'border-t border-border')}
+            className={cn('scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8', index % 2 === 1 && 'bg-muted/40')}
           >
             <div className="mx-auto max-w-7xl">
-              <div className="mb-6 max-w-3xl sm:mb-8">
+              <div className="mb-7 max-w-3xl sm:mb-9">
                 <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
                   {String(index + 1).padStart(2, '0')}
                 </p>
-                <h2 className="font-display text-[clamp(1.5rem,3vw,2.25rem)] font-medium leading-[1.1] tracking-tight">{group.heading}</h2>
+                <h2 className="font-display text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold leading-[1.08] tracking-tight">{group.heading}</h2>
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">{group.subtitle}</p>
               </div>
               <CardGrid items={group.items} columns={group.columns} size="comfortable" />

@@ -223,7 +223,9 @@ export default function HowToManageAnHmoPost() {
           </P>
           <P>
             Software like <A href={routes.hmo}>PulseHub</A> helps you run the business day to day, but it does not replace
-            legal, tax or licensing advice, and local rules vary. Treat everything here as general information and check the
+            legal, tax or licensing advice, and local rules vary. For the day-to-day specifics, see{' '}
+            <A href="/blog/hmo-maintenance-management-software">HMO maintenance management software</A> and{' '}
+            <A href="/blog/hmo-compliance-software">HMO compliance software</A>. Treat everything here as general information and check the
             specifics with your council and a qualified adviser.
           </P>
 

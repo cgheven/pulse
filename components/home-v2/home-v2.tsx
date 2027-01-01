@@ -20,8 +20,9 @@ import {
   usd,
 } from '@/components/home-v2/data'
 import { trackFaqOpened, trackStartTrial, trackWhatsappDemo } from '@/lib/analytics'
+import { routes } from '@/lib/navigation'
 import { ENTERPRISE_FROM_PROPERTIES, TRIAL_DAYS } from '@/lib/pricing'
-import { buildSignupUrl, buildWhatsAppUrl, BOOK_DEMO_CALENDAR_URL } from '@/lib/site'
+import { buildSignupUrl, buildWhatsAppUrl } from '@/lib/site'
 
 function Paths({ list }: { list: PathSpec[] }) {
   return (
@@ -928,7 +929,7 @@ export default function HomeV2() {
                   {i === 1 ? (
                     <>
                       Yes. You can import residents from Excel, or{' '}
-                      <a href={BOOK_DEMO_CALENDAR_URL} target="_blank" rel="noopener noreferrer" className="font-bold" style={{ color: C.accent }}>
+                      <a href={routes.bookDemo} className="font-bold" style={{ color: C.accent }}>
                         book a free 15-minute call
                       </a>{' '}
                       and we will help you move.

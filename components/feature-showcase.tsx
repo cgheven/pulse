@@ -68,3 +68,49 @@ export function ProductScreenshot({
     </div>
   )
 }
+
+/**
+ * A real PulseHub mobile screenshot seated in a navy phone frame, matching the
+ * homepage's device styling. Use alongside a ProductScreenshot to show the same
+ * surface on desktop and on a phone.
+ */
+export function PhoneShot({
+  src,
+  alt,
+  width,
+  height,
+  priority = false,
+  className,
+  label,
+  sizes = '(max-width: 639px) 60vw, 18rem',
+}: {
+  src: string
+  alt: string
+  width: number
+  height: number
+  priority?: boolean
+  className?: string
+  label?: string
+  sizes?: string
+}) {
+  return (
+    <figure className={cn('m-0 w-full min-w-0', className)}>
+      <div className="overflow-hidden rounded-[2rem] border-[3px] border-white bg-white shadow-[0_34px_70px_-22px_rgb(11_31_75/0.65)] ring-1 ring-foreground/10">
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          className="block h-auto w-full"
+          sizes={sizes}
+          priority={priority}
+        />
+      </div>
+      {label ? (
+        <figcaption className="mt-3 text-center font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+          {label}
+        </figcaption>
+      ) : null}
+    </figure>
+  )
+}

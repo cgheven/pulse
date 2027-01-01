@@ -666,3 +666,71 @@ export const ghanaScreenshots = {
     alt: 'PulseHub All Properties view comparing occupancy, collections, pending dues, deposits, costs and net profit across several Ghanaian hostels in cedis',
   },
 } as const
+
+/**
+ * Real UK operator screenshots (Kestrel Living demo, Dec 2026): £ currency, English
+ * property names, and the England compliance tracker. Used for first-hand evidence in
+ * UK-facing blog posts. Desktop renders are 2880x1800.
+ */
+export const ukScreenshots = {
+  compliance: {
+    src: '/screenshots/uk-compliance.png',
+    width: 2880,
+    height: 1800,
+    alt: 'PulseHub Compliance screen for a UK HMO tracking gas safety, EICR, EPC, fire risk assessment, fire alarm and emergency lighting deadlines, with overdue, expiring soon and up-to-date counts and a not-legal-advice note',
+  },
+  dashboard: {
+    src: '/screenshots/uk-dashboard.png',
+    width: 2880,
+    height: 1800,
+    alt: 'PulseHub dashboard for a UK HMO in pounds showing rent collected, outstanding, occupancy and profit this month',
+  },
+  complaints: {
+    src: '/screenshots/uk-complaints.png',
+    width: 2880,
+    height: 1800,
+    alt: 'PulseHub Complaints screen showing maintenance requests and issues with open, in-progress and resolved status, each tagged to a room and resident with resolution notes',
+  },
+  spaces: {
+    src: '/screenshots/uk-spaces.png',
+    width: 2880,
+    height: 1800,
+    alt: 'PulseHub Spaces screen showing rooms and beds in a UK HMO with occupancy and per-bed rent',
+  },
+  mobileDashboard: {
+    src: '/screenshots/uk-m-dashboard.png',
+    width: 1170,
+    height: 2532,
+    alt: 'PulseHub dashboard on a phone for a UK HMO in pounds, showing rent collected, outstanding, occupancy and profit this month',
+  },
+  mobilePayments: {
+    src: '/screenshots/uk-m-payments.png',
+    width: 1170,
+    height: 2532,
+    alt: 'PulseHub rent and payments screen on a phone, showing who has paid and who is outstanding with remind and record actions',
+  },
+  mobileResidents: {
+    src: '/screenshots/uk-m-residents.png',
+    width: 1170,
+    height: 2532,
+    alt: 'PulseHub residents screen on a phone, listing current residents with room, status and balance',
+  },
+  mobileComplaints: {
+    src: '/screenshots/uk-m-complaints.png',
+    width: 1170,
+    height: 2532,
+    alt: 'PulseHub complaints screen on a phone, showing maintenance requests tagged to rooms and residents with open, in-progress and resolved status',
+  },
+  mobileCompliance: {
+    src: '/screenshots/uk-m-compliance.png',
+    width: 1170,
+    height: 2532,
+    alt: 'PulseHub compliance screen on a phone for a UK HMO, tracking gas safety, EICR, EPC and fire safety deadlines',
+  },
+  mobileSpaces: {
+    src: '/screenshots/uk-m-spaces.png',
+    width: 1170,
+    height: 2532,
+    alt: 'PulseHub spaces screen on a phone, showing rooms and beds in a UK HMO with occupancy and per-bed rent',
+  },
+} as const

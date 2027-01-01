@@ -557,7 +557,8 @@ export default function HostelManagementSoftwarePost() {
             on the <A href={routes.pricing}>pricing page</A>, or start a free trial and set up your first hostel
             in minutes. New to the software? Our guide to{' '}
             <A href={postPath('how-to-set-up-a-hostel')}>setting up a hostel step by step</A> walks the whole
-            configuration.
+            configuration. Running a backpacker hostel in particular? See{' '}
+            <A href="/blog/backpacker-hostel-management-software">backpacker hostel management software</A>.
           </P>
           <div className="mt-6">
             <StartTrialButton

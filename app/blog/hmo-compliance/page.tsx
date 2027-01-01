@@ -521,7 +521,7 @@ export default function HmoCompliancePost() {
             inspections or qualified professionals. You can see the wider platform on the{' '}
             <A href={routes.hmo}>HMO management software</A> page and how it is set up for{' '}
             <A href={routes.uk}>UK operators</A>, or read the companion guide to{' '}
-            <A href={postPath('hmo-management-software')}>what HMO management software is and how to choose</A>.
+            <A href={postPath('hmo-management-software')}>what HMO management software is and how to choose</A>. For the tool that tracks every certificate and deadline, see <A href="/blog/hmo-compliance-software">HMO compliance software</A>.
           </P>
 
           <H2 id="checklist">The HMO compliance checklist</H2>

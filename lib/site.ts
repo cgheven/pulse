@@ -39,16 +39,12 @@ export const PRIVACY_URL = `${APP_ORIGIN}/privacy`
 export const TERMS_URL = `${APP_ORIGIN}/terms`
 
 /**
- * Book-a-demo lead capture. Lives in the Pulse app; called client-side from the
- * marketing site (CORS is pre-allowed for the yourpulse.io origins). No API key.
+ * Book-a-demo CRM lead capture in the Pulse app. The on-site scheduler
+ * (app/api/book-demo) forwards confirmed bookings here server-side, and the
+ * demo form falls back to posting here directly if the live scheduler is not
+ * configured yet. No API key.
  */
 export const BOOK_DEMO_ENDPOINT = `${APP_ORIGIN}/api/book-demo`
-
-/**
- * Google Calendar Appointment Schedule. Shown in the demo-form success state so
- * leads self-book a slot (both parties get an automatic calendar invite).
- */
-export const BOOK_DEMO_CALENDAR_URL = 'https://calendar.app.google/YuHA1aZFPmEarjhF9'
 
 /** Optional done-for-you data migration / setup service, offered via Upwork. */
 export const UPWORK_SETUP_URL =

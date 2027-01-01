@@ -15,7 +15,8 @@ import {
   type RegionCode,
   type TierId,
 } from '@/lib/pricing'
-import { BOOK_DEMO_CALENDAR_URL, buildSignupUrl, buildWhatsAppUrl } from '@/lib/site'
+import { routes } from '@/lib/navigation'
+import { buildSignupUrl, buildWhatsAppUrl } from '@/lib/site'
 
 export type PricingV2Props = {
   p: number
@@ -252,9 +253,7 @@ export default function PricingV2({ p, yearly, roof, setYearly, lessProperty, mo
               <a
                 className="cta rounded-[14px] p-[18px] text-center text-[20px] font-bold text-white no-underline"
                 style={{ background: C.N }}
-                href={BOOK_DEMO_CALENDAR_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={routes.bookDemo}
                 onClick={() => trackDemoRequested('pricing')}
               >
                 Book a 15-min call

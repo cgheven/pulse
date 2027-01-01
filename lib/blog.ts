@@ -28,6 +28,69 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'hmo-compliance-software',
+    title: 'HMO Compliance Software (UK)',
+    heading: 'HMO Compliance Software: Track Every Certificate and Deadline',
+    description:
+      'HMO compliance software for UK operators: track gas safety, EICR, EPC and fire certificate deadlines, store evidence per property, and get renewal reminders.',
+    excerpt:
+      'Gas safety, EICR, EPC, fire risk, licences: one slipped date is a real risk. See how to track every HMO and student-housing certificate, deadline and evidence file in one place.',
+    category: 'HMO guide',
+    primaryKeyword: 'HMO compliance software',
+    datePublished: '2026-12-27',
+    dateModified: '2026-12-27',
+    readingMinutes: 9,
+    image: {
+      src: '/screenshots/uk-compliance.png',
+      width: 2880,
+      height: 1800,
+      alt: 'PulseHub Compliance screen tracking gas safety, EICR, EPC and fire certificate deadlines for a UK HMO',
+      label: 'PulseHub · HMO certificate & deadline tracker',
+    },
+  },
+  {
+    slug: 'hmo-maintenance-management-software',
+    title: 'HMO Maintenance Management Software',
+    heading: 'HMO Maintenance and Task Management in One List',
+    description:
+      'HMO maintenance management software: log repairs and complaints, track each from open to resolved by room and resident, and keep every job in one list.',
+    excerpt:
+      'Repairs, complaints and safety deadlines get lost across messages and notebooks. Here is how to log every HMO maintenance request, track it to resolved, and keep the whole portfolio in one list.',
+    category: 'HMO guide',
+    primaryKeyword: 'HMO maintenance management software',
+    datePublished: '2026-12-27',
+    dateModified: '2026-12-27',
+    readingMinutes: 8,
+    image: {
+      src: '/screenshots/uk-complaints.png',
+      width: 2880,
+      height: 1800,
+      alt: 'PulseHub Complaints screen tracking HMO maintenance requests from open to resolved by room and resident',
+      label: 'PulseHub · maintenance requests & issues',
+    },
+  },
+  {
+    slug: 'backpacker-hostel-management-software',
+    title: 'Backpacker Hostel Management Software',
+    heading: 'Backpacker Hostel Management Software for Independent Operators',
+    description:
+      'Backpacker hostel management software for independent operators: manage dorm beds, bill by the night or month, and fill beds from a live listing page.',
+    excerpt:
+      'A backpacker hostel is a bed business with a fast front desk. Here is how to manage dorm beds, bill by the night or the month, chase payments and fill beds, and where booking sites still fit.',
+    category: 'Hostel guide',
+    primaryKeyword: 'backpacker hostel management software',
+    datePublished: '2026-12-27',
+    dateModified: '2026-12-27',
+    readingMinutes: 9,
+    image: {
+      src: '/screenshots/uk-dashboard.png',
+      width: 2880,
+      height: 1800,
+      alt: 'PulseHub dashboard for a backpacker hostel showing bed occupancy, rent collected and outstanding',
+      label: 'PulseHub · hostel bed occupancy & payments',
+    },
+  },
+  {
     slug: 'dorm-management-software',
     title: 'Dorm Management Software',
     heading: 'Dorm Management Software for Private and Independent Operators',

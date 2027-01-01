@@ -3,7 +3,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { C } from '@/components/home-v2/data'
-import { trackStartTrial } from '@/lib/analytics'
+import { trackDemoRequested, trackStartTrial } from '@/lib/analytics'
+import { routes } from '@/lib/navigation'
 import { buildSignupUrl } from '@/lib/site'
 
 const NAV = [
@@ -41,14 +42,24 @@ export default function HeaderV2() {
             </a>
           ))}
         </nav>
-        <a
-          className="cta whitespace-nowrap rounded-xl px-[18px] py-[11px] text-base font-bold text-white no-underline"
-          style={{ background: C.N }}
-          href={buildSignupUrl()}
-          onClick={() => trackStartTrial('header')}
-        >
-          Start free
-        </a>
+        <div className="flex items-center gap-2.5">
+          <Link
+            className="hidden whitespace-nowrap rounded-xl border-2 px-[16px] py-[9px] text-base font-bold no-underline sm:inline-block"
+            style={{ borderColor: C.N, color: C.N }}
+            href={routes.bookDemo}
+            onClick={() => trackDemoRequested('header')}
+          >
+            Book a Demo
+          </Link>
+          <a
+            className="cta whitespace-nowrap rounded-xl px-[18px] py-[11px] text-base font-bold text-white no-underline"
+            style={{ background: C.N }}
+            href={buildSignupUrl()}
+            onClick={() => trackStartTrial('header')}
+          >
+            Start free
+          </a>
+        </div>
       </header>
     </div>
   )

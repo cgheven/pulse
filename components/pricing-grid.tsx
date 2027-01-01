@@ -6,7 +6,6 @@ import { Check } from 'lucide-react'
 import { StartTrialButton } from '@/components/tracked-cta'
 import { trackCountrySelected, trackDemoRequested, trackPricingViewed } from '@/lib/analytics'
 import { routes } from '@/lib/navigation'
-import { BOOK_DEMO_CALENDAR_URL } from '@/lib/site'
 import {
   aiOnlyPlan,
   aiReceptionistFeatures,
@@ -420,9 +419,7 @@ export default function PricingGrid({
           <div className="flex flex-col items-center gap-x-4 gap-y-1 text-center sm:flex-row sm:justify-center">
             <p className="text-base font-medium text-foreground">Already have data to move?</p>
             <a
-              href={BOOK_DEMO_CALENDAR_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={routes.bookDemo}
               onClick={() => trackDemoRequested('pricing')}
               className="rounded-sm text-base font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
