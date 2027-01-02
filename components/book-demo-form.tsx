@@ -24,9 +24,13 @@ const fieldClass =
   'w-full rounded-lg border border-border bg-card px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 const selectClass =
   'w-full appearance-none rounded-lg border border-border bg-card py-2.5 pl-3.5 pr-10 text-base text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
-const labelClass = 'mb-1.5 block text-sm font-medium text-foreground/80'
+const labelClass = 'mb-1 block text-sm font-medium text-foreground/80 sm:mb-1.5'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// How many day chips to show before the "show more days" toggle. 9 fills the
+// 3-column grid perfectly (3x3), no orphan chip.
+const DATE_LIMIT = 9
 
 const emptyDetails: Details = {
   contactName: '',
@@ -34,25 +38,6 @@ const emptyDetails: Details = {
   phone: '',
   email: '',
   contactRef2: '',
-}
-
-/** Every IANA timezone the browser supports, visitor's own zone first. */
-function timezoneOptions(detected: string): string[] {
-  let all: string[] = []
-  try {
-    // Supported in all modern browsers; gives the full ~400-zone IANA list.
-    all = (Intl as unknown as { supportedValuesOf?: (k: string) => string[] }).supportedValuesOf?.('timeZone') ?? []
-  } catch {
-    all = []
-  }
-  if (all.length === 0) {
-    all = [
-      'Europe/London', 'Europe/Dublin', 'America/New_York', 'America/Chicago',
-      'America/Denver', 'America/Los_Angeles', 'Asia/Dubai', 'Asia/Karachi',
-      'Asia/Kolkata', 'Asia/Singapore', 'Australia/Sydney', 'Pacific/Auckland',
-    ]
-  }
-  return Array.from(new Set([detected, ...all]))
 }
 
 function tzLabel(tz: string, sample: Date): string {
@@ -87,6 +72,15 @@ function formatDateHeading(dateKey: string, tz: string): string {
   }).format(at)
 }
 
+/** Compact two-line chip label, e.g. { weekday: "Mon", date: "5 Jan" }. */
+function formatDateChip(dateKey: string, tz: string): { weekday: string; date: string } {
+  const [y, m, d] = dateKey.split('-').map(Number)
+  const at = new Date(Date.UTC(y, m - 1, d, 12))
+  const fmt = (opts: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...opts }).format(at)
+  return { weekday: fmt({ weekday: 'short' }), date: fmt({ day: 'numeric', month: 'short' }) }
+}
+
 function formatTime(iso: string, tz: string): string {
   return new Intl.DateTimeFormat('en-US', {
     timeZone: tz,
@@ -111,6 +105,7 @@ export function BookDemoForm() {
   const [tz, setTz] = useState('UTC')
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
   const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null)
+  const [showAllDates, setShowAllDates] = useState(false)
 
   const topRef = useRef<HTMLDivElement>(null)
 
@@ -202,7 +197,6 @@ export function BookDemoForm() {
     setSelectedDate((prev) => (prev && availableDates.includes(prev) ? prev : availableDates[0]))
   }, [availableDates])
 
-  const tzOptions = useMemo(() => timezoneOptions(tz), [tz])
 
   function setField<K extends keyof Details>(key: K, value: string) {
     setDetails((d) => ({ ...d, [key]: value }))
@@ -367,27 +361,9 @@ export function BookDemoForm() {
 
         <div>
           <h2 className="font-display text-xl font-medium tracking-tight">Pick a time</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Times are shown in your timezone. A quick 15-minute walkthrough.</p>
-        </div>
-
-        <div>
-          <label htmlFor="tz" className={labelClass}>Timezone</label>
-          <div className="relative">
-            <select
-              id="tz"
-              value={tz}
-              onChange={(e) => {
-                setTz(e.target.value)
-                setSelectedSlot(null)
-              }}
-              className={selectClass}
-            >
-              {tzOptions.map((zone) => (
-                <option key={zone} value={zone}>{tzLabel(zone, new Date())}</option>
-              ))}
-            </select>
-            <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          </div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Times are shown in your timezone: {tzLabel(tz, new Date())}. A quick 15-minute walkthrough.
+          </p>
         </div>
 
         {availableDates.length === 0 ? (
@@ -397,50 +373,72 @@ export function BookDemoForm() {
           </p>
         ) : (
           <>
-            {/* Date selector */}
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {availableDates.map((dateKey) => {
-                const active = dateKey === selectedDate
-                return (
-                  <button
-                    key={dateKey}
-                    type="button"
-                    onClick={() => {
-                      setSelectedDate(dateKey)
-                      setSelectedSlot(null)
-                    }}
-                    className={`shrink-0 rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
-                      active
-                        ? 'border-primary bg-primary/10 text-primary'
-                        : 'border-border bg-card text-foreground/80 hover:border-primary/40'
-                    }`}
-                  >
-                    {formatDateHeading(dateKey, tz)}
-                  </button>
-                )
-              })}
+            {/* Date selector: a wrapping grid (no horizontal scrolling), capped
+                with a "show more" toggle so it stays compact. */}
+            <div>
+              <p className="mb-2 text-sm font-medium text-foreground/80">Choose a day</p>
+              <div className="grid grid-cols-3 gap-2">
+                {(showAllDates ? availableDates : availableDates.slice(0, DATE_LIMIT)).map((dateKey) => {
+                  const active = dateKey === selectedDate
+                  const chip = formatDateChip(dateKey, tz)
+                  return (
+                    <button
+                      key={dateKey}
+                      type="button"
+                      onClick={() => {
+                        setSelectedDate(dateKey)
+                        setSelectedSlot(null)
+                      }}
+                      className={`flex flex-col items-center rounded-lg border px-2 py-2 text-center leading-tight transition-colors ${
+                        active
+                          ? 'border-primary bg-primary/10 text-primary'
+                          : 'border-border bg-card text-foreground/80 hover:border-primary/40'
+                      }`}
+                    >
+                      <span className="text-xs uppercase tracking-wide text-muted-foreground">{chip.weekday}</span>
+                      <span className="text-sm font-semibold">{chip.date}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              {availableDates.length > DATE_LIMIT ? (
+                <button
+                  type="button"
+                  onClick={() => setShowAllDates((v) => !v)}
+                  className="mt-2 text-sm font-medium text-primary hover:underline"
+                >
+                  {showAllDates ? 'Show fewer days' : `Show more days (${availableDates.length - DATE_LIMIT})`}
+                </button>
+              ) : null}
             </div>
 
             {/* Time slots for the selected date */}
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-              {(selectedDate ? slotsByDate.get(selectedDate) ?? [] : []).map((slot) => {
-                const active = selectedSlot?.start === slot.start
-                return (
-                  <button
-                    key={slot.start}
-                    type="button"
-                    onClick={() => setSelectedSlot(slot)}
-                    className={`rounded-lg border px-2 py-2.5 text-sm font-medium tabular-nums transition-colors ${
-                      active
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border bg-card text-foreground/85 hover:border-primary/50'
-                    }`}
-                  >
-                    {formatTime(slot.start, tz)}
-                  </button>
-                )
-              })}
-            </div>
+            {selectedDate ? (
+              <div>
+                <p className="mb-2 text-sm font-medium text-foreground/80">
+                  Times on {formatDateHeading(selectedDate, tz)}
+                </p>
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                  {(slotsByDate.get(selectedDate) ?? []).map((slot) => {
+                    const active = selectedSlot?.start === slot.start
+                    return (
+                      <button
+                        key={slot.start}
+                        type="button"
+                        onClick={() => setSelectedSlot(slot)}
+                        className={`rounded-lg border px-2 py-2.5 text-sm font-medium tabular-nums transition-colors ${
+                          active
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'border-border bg-card text-foreground/85 hover:border-primary/50'
+                        }`}
+                      >
+                        {formatTime(slot.start, tz)}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ) : null}
           </>
         )}
 
@@ -474,8 +472,8 @@ export function BookDemoForm() {
 
   // ---- Details step ----
   return (
-    <form onSubmit={onDetailsContinue} noValidate className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onDetailsContinue} noValidate className="space-y-4 sm:space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
         <div>
           <label htmlFor="contactName" className={labelClass}>Your name <span className="text-primary">*</span></label>
           <input id="contactName" name="contactName" type="text" required maxLength={100} autoComplete="name" className={fieldClass} placeholder="Your full name" value={details.contactName} onChange={(e) => setField('contactName', e.target.value)} />

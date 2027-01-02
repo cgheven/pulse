@@ -69,23 +69,27 @@ export default function BookDemoPage() {
     <SiteShell focus>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
 
-      <section className="px-4 pb-16 pt-20 sm:px-6 sm:pt-28 lg:px-8">
+      <section className="px-4 pb-16 pt-16 sm:px-6 sm:pt-28 lg:px-8">
         <div className="mx-auto max-w-6xl">
           {/* Top: intro on the left, booking form on the right. */}
-          <div className="grid gap-7 sm:gap-10 lg:grid-cols-2 lg:items-center lg:gap-x-16">
+          <div className="grid gap-5 sm:gap-10 lg:grid-cols-2 lg:items-center lg:gap-x-16">
             <div className="min-w-0">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Book a demo</p>
-              <h1 className="mt-4 font-display text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[1.06] tracking-tight">
+              <h1 className="mt-3 font-display text-[clamp(2rem,5vw,3.25rem)] font-medium leading-[1.06] tracking-tight sm:mt-4">
                 See PulseHub with your properties in mind
               </h1>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              {/* Short on phones so the whole form fits one screen; full copy from md up. */}
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg md:hidden">
+                15-min walkthrough for hostels, dorms, guesthouses, boarding houses &amp; HMOs.
+              </p>
+              <p className="mt-5 hidden text-lg leading-relaxed text-muted-foreground md:block">
                 In 15 minutes, we&rsquo;ll show you how PulseHub automates enquiries, rooms, rent, and payments
-                for hostels, dorms, guesthouses, and rental properties like yours.
+                for hostels, dorms, guesthouses, boarding houses, and HMOs like yours.
               </p>
             </div>
 
             <div className="min-w-0">
-              <div className="rounded-2xl border border-border bg-muted/30 p-5 sm:p-7">
+              <div className="rounded-2xl border border-border bg-muted/30 p-4 sm:p-7">
                 <BookDemoForm />
               </div>
             </div>
